@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exp4 - Spring MVC Form Handling</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #e2e8f0;
+            line-height: 1.7;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            transition: box-shadow 0.3s;
+        }
+        .card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 6px;
+        }
+        h2 {
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #334155;
+        }
+        h3 {
+            color: #93c5fd;
+            margin: 18px 0 10px;
+            font-size: 1.1rem;
+        }
+        p, li { color: #cbd5e1; }
+        ul, ol { padding-left: 24px; margin: 10px 0; }
+        li { margin-bottom: 6px; }
+        pre {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 18px;
+            overflow-x: auto;
+            font-size: 0.88rem;
+            color: #e2e8f0;
+            margin: 12px 0;
+        }
+        code { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+        p code { background: #334155; padding: 2px 6px; border-radius: 4px; font-size: 0.88rem; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th {
+            background: #1e40af;
+            color: #fff;
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 10px 14px;
+            border-top: 1px solid #334155;
+        }
+        tr:nth-child(even) td { background: #1a2332; }
+        .example {
+            border-left: 5px solid #22c55e;
+            background: rgba(34,197,94,0.08);
+            padding: 14px 18px;
+            border-radius: 0 12px 12px 0;
+            margin: 14px 0;
+        }
+        .highlight {
+            border-left: 5px solid #f59e0b;
+            background: rgba(245,158,11,0.08);
+            padding: 14px 18px;
+            border-radius: 0 12px 12px 0;
+            margin: 14px 0;
+        }
+        .hack {
+            border-left: 5px solid #ef4444;
+            background: rgba(239,68,68,0.08);
+            padding: 14px 18px;
+            border-radius: 0 12px 12px 0;
+            margin: 14px 0;
+        }
+        .qa {
+            border-left: 5px solid #818cf8;
+            background: rgba(129,140,248,0.08);
+            padding: 14px 18px;
+            border-radius: 0 12px 12px 0;
+            margin: 14px 0;
+        }
+        .qa strong { color: #a5b4fc; display: block; margin-bottom: 4px; }
+        .qa p { margin: 0; }
+        .trick-box {
+            border: 2px solid #f59e0b;
+            background: rgba(245,158,11,0.06);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin: 14px 0;
+        }
+        .trick-box strong { color: #fbbf24; }
+        .video-link {
+            display: inline-block;
+            background: #4f46e5;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 6px 8px 6px 0;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79,70,229,0.4);
+        }
+        .video-link.hindi {
+            background: #7c3aed;
+        }
+        .video-link.hindi:hover {
+            box-shadow: 0 6px 20px rgba(124,58,237,0.4);
+        }
+        .video-group { margin: 14px 0; }
+        .subtitle {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+        .badge {
+            display: inline-block;
+            background: #1e40af;
+            color: #bfdbfe;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-right: 6px;
+        }
+        .badge.co { background: #7c3aed; color: #ddd6fe; }
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            .card { padding: 18px; }
+            h1 { font-size: 1.5rem; }
+            pre { font-size: 0.78rem; padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="card" style="text-align:center;border-bottom:3px solid #60a5fa;">
+        <h1>Experiment 4: Application to Handle Form Data in Spring MVC</h1>
+        <p class="subtitle"><span class="badge">IT3508 - Programming Lab II</span><span class="badge co">CO1 - Apply Spring Framework concepts</span></p>
+    </div>
+
+    <div class="card">
+        <h2>Objective</h2>
+        <p>To build a Spring MVC web application that handles form submission, performs server-side validation using Bean Validation annotations, binds form data to model objects, and displays results using Thymeleaf templates.</p>
+    </div>
+
+    <div class="card">
+        <h2>Theory</h2>
+        <p>Spring MVC follows the <strong>Model-View-Controller</strong> design pattern. The <code>@Controller</code> annotation marks a class as a web controller. Form data is bound to model objects using <code>@ModelAttribute</code>. Validation is triggered with <code>@Valid</code> and errors are captured in <code>BindingResult</code>. Custom data binding is configured with <code>@InitBinder</code>. Thymeleaf is the preferred template engine.</p>
+
+        <table>
+            <tr><th>Annotation / Component</th><th>Purpose</th></tr>
+            <tr><td>@Controller</td><td>Marks class as Spring MVC controller</td></tr>
+            <tr><td>@RequestMapping</td><td>Maps HTTP requests to handler methods</td></tr>
+            <tr><td>@ModelAttribute</td><td>Binds form data to a model object / adds reference data</td></tr>
+            <tr><td>@Valid</td><td>Triggers Bean Validation on a model object</td></tr>
+            <tr><td>BindingResult</td><td>Holds validation errors after @Valid validation</td></tr>
+            <tr><td>@InitBinder</td><td>Customizes property editors and data binding</td></tr>
+            <tr><td>@SessionAttributes</td><td>Stores model attributes in HTTP session across requests</td></tr>
+            <tr><td>Thymeleaf</td><td>Server-side Java template engine for HTML views</td></tr>
+        </table>
+
+        <div class="highlight">
+            <strong>Key Concept:</strong> The <code>@Valid</code> annotation tells Spring to validate the model object before executing the handler method. If validation fails, errors land in <code>BindingResult</code> — always declare it right next to the <code>@Valid</code> parameter.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Program Code: User Registration with Spring MVC</h2>
+
+        <h3>1. User.java (Model with Bean Validation)</h3>
+        <pre>
+import jakarta.validation.constraints.*;
+
+public class User {
+
+    @NotBlank(message = "Name is required")
+    @Size(min = 2, max = 50, message = "Name must be 2-50 characters")
+    private String name;
+
+    @NotBlank(message = "Email is required")
+    @Email(message = "Please provide a valid email address")
+    private String email;
+
+    @NotNull(message = "Age is required")
+    @Min(value = 18, message = "You must be at least 18")
+    @Max(value = 120, message = "Age must be under 120")
+    private Integer age;
+
+    @NotBlank(message = "Phone is required")
+    @Pattern(regexp = "^\\d{10}$", message = "Phone must be 10 digits")
+    private String phone;
+
+    @NotBlank(message = "Gender is required")
+    private String gender;
+
+    private String country;
+    private boolean subscribe;
+
+    public User() {}
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public Integer getAge() { return age; }
+    public void setAge(Integer age) { this.age = age; }
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+    public String getGender() { return gender; }
+    public void setGender(String gender) { this.gender = gender; }
+    public String getCountry() { return country; }
+    public void setCountry(String country) { this.country = country; }
+    public boolean isSubscribe() { return subscribe; }
+    public void setSubscribe(boolean subscribe) { this.subscribe = subscribe; }
+}</pre>
+
+        <h3>2. UserController.java</h3>
+        <pre>
+import jakarta.validation.Valid;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Arrays;
+import java.util.List;
+
+@Controller
+@RequestMapping("/user")
+public class UserController {
+
+    @ModelAttribute("countries")
+    public List&lt;String&gt; populateCountries() {
+        return Arrays.asList("India", "USA", "UK", "Canada", "Australia", "Germany");
+    }
+
+    @GetMapping("/register")
+    public String showRegistrationForm(Model model) {
+        model.addAttribute("user", new User());
+        return "registration-form";
+    }
+
+    @PostMapping("/register")
+    public String processRegistration(
+            @Valid @ModelAttribute("user") User user,
+            BindingResult bindingResult,
+            Model model) {
+
+        if (bindingResult.hasErrors()) {
+            return "registration-form";
+        }
+
+        model.addAttribute("message", "Registration Successful!");
+        return "registration-success";
+    }
+}</pre>
+
+        <h3>3. registration-form.html (Thymeleaf)</h3>
+        <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;&lt;title&gt;User Registration&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;User Registration Form&lt;/h2&gt;
+
+    &lt;form th:action="@{/user/register}" th:object="${user}" method="post"&gt;
+
+        &lt;div&gt;
+            &lt;label&gt;Name:&lt;/label&gt;
+            &lt;input type="text" th:field="*{name}" /&gt;
+            &lt;span th:if="${#fields.hasErrors('name')}"
+                  th:errors="*{name}" style="color:red"&gt;&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;div&gt;
+            &lt;label&gt;Email:&lt;/label&gt;
+            &lt;input type="text" th:field="*{email}" /&gt;
+            &lt;span th:if="${#fields.hasErrors('email')}"
+                  th:errors="*{email}" style="color:red"&gt;&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;div&gt;
+            &lt;label&gt;Age:&lt;/label&gt;
+            &lt;input type="number" th:field="*{age}" /&gt;
+            &lt;span th:if="${#fields.hasErrors('age')}"
+                  th:errors="*{age}" style="color:red"&gt;&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;div&gt;
+            &lt;label&gt;Phone:&lt;/label&gt;
+            &lt;input type="text" th:field="*{phone}" /&gt;
+            &lt;span th:if="${#fields.hasErrors('phone')}"
+                  th:errors="*{phone}" style="color:red"&gt;&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;div&gt;
+            &lt;label&gt;Gender:&lt;/label&gt;
+            &lt;input type="radio" th:field="*{gender}" value="Male" /&gt; Male
+            &lt;input type="radio" th:field="*{gender}" value="Female" /&gt; Female
+            &lt;span th:if="${#fields.hasErrors('gender')}"
+                  th:errors="*{gender}" style="color:red"&gt;&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;div&gt;
+            &lt;label&gt;Country:&lt;/label&gt;
+            &lt;select th:field="*{country}"&gt;
+                &lt;option value=""&gt;-- Select --&lt;/option&gt;
+                &lt;option th:each="c : ${countries}"
+                        th:value="${c}" th:text="${c}"&gt;&lt;/option&gt;
+            &lt;/select&gt;
+        &lt;/div&gt;
+
+        &lt;div&gt;
+            &lt;label&gt;Subscribe to newsletter:&lt;/label&gt;
+            &lt;input type="checkbox" th:field="*{subscribe}" /&gt;
+        &lt;/div&gt;
+
+        &lt;button type="submit"&gt;Register&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+        <h3>4. registration-success.html (Thymeleaf)</h3>
+        <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;&lt;title&gt;Registration Success&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2 th:text="${message}"&gt;Success&lt;/h2&gt;
+    &lt;h3&gt;Registered Details:&lt;/h3&gt;
+    &lt;p&gt;Name: &lt;span th:text="${user.name}"&gt;&lt;/span&gt;&lt;/p&gt;
+    &lt;p&gt;Email: &lt;span th:text="${user.email}"&gt;&lt;/span&gt;&lt;/p&gt;
+    &lt;p&gt;Age: &lt;span th:text="${user.age}"&gt;&lt;/span&gt;&lt;/p&gt;
+    &lt;p&gt;Phone: &lt;span th:text="${user.phone}"&gt;&lt;/span&gt;&lt;/p&gt;
+    &lt;p&gt;Gender: &lt;span th:text="${user.gender}"&gt;&lt;/span&gt;&lt;/p&gt;
+    &lt;p&gt;Country: &lt;span th:text="${user.country}"&gt;&lt;/span&gt;&lt;/p&gt;
+    &lt;p&gt;Subscribed: &lt;span th:text="${user.subscribe ? 'Yes' : 'No'}"&gt;&lt;/span&gt;&lt;/p&gt;
+    &lt;a th:href="@{/user/register}"&gt;Register Another&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+        <h3>5. WebConfig.java (Validation Configuration)</h3>
+        <pre>
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
+import org.springframework.web.servlet.config.annotation.EnableWebMvc;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+@Configuration
+@EnableWebMvc
+public class WebConfig implements WebMvcConfigurer {
+
+    @Bean
+    public LocalValidatorFactoryBean validator() {
+        return new LocalValidatorFactoryBean();
+    }
+}</pre>
+    </div>
+
+    <div class="card">
+        <h2>Output</h2>
+        <pre>
+=== Form Display ===
+URL: http://localhost:8080/user/register
+
+--- Registration Form Fields ---
+Name: [________]
+Email: [________]
+Age: [____]
+Phone: [__________]
+Gender: o Male  o Female
+Country: [-- Select -- ▼]
+Subscribe: [☐]
+
+=== After Successful Registration ===
+Registration Successful!
+
+Registered Details:
+Name: John Doe
+Email: john@example.com
+Age: 25
+Phone: 9876543210
+Gender: Male
+Country: India
+Subscribed: Yes
+
+=== Validation Error Scenarios ===
+1. Empty name → "Name is required"
+2. Invalid email "abc" → "Please provide a valid email address"
+3. Age 15 → "You must be at least 18"
+4. Phone "123" → "Phone must be 10 digits"</pre>
+
+        <div class="example">
+            <strong>Sample Output:</strong> When a valid form is submitted, the success page displays all user details. If validation fails, each invalid field shows a red error message right below it.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Use in Real Life</h2>
+        <p>Spring MVC form handling is the backbone of enterprise Java web applications. Below are real-world use cases:</p>
+        <table>
+            <tr><th>Application</th><th>How Spring MVC Form Handling Is Used</th></tr>
+            <tr><td>User Registration / Signup</td><td>Collects name, email, password with @NotBlank, @Email, @Size validation before account creation</td></tr>
+            <tr><td>Feedback & Survey Forms</td><td>Radio buttons, checkboxes, dropdowns for rating — bound with @ModelAttribute</td></tr>
+            <tr><td>Employee Onboarding Portal</td><td>Multi-page forms with @SessionAttributes to persist data across steps</td></tr>
+            <tr><td>E-commerce Checkout</td><td>Address, payment, order summary — validated with @Valid and custom validators</td></tr>
+            <tr><td>Data Entry Applications</td><td>Admin dashboards with CRUD forms using @InitBinder for custom date/number formatting</td></tr>
+            <tr><td>Banking Applications</td><td>Fund transfer forms with @Pattern for IFSC codes, @Min/@Max for amounts</td></tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Viva Questions & Answers</h2>
+
+        <div class="qa">
+            <strong>Q1: What is the role of @ModelAttribute in Spring MVC?</strong>
+            <p>A1: @ModelAttribute binds a method parameter or method return value to a named model attribute. When used on a method parameter, it binds form data to the model object. When used on a method, it adds reference data (like dropdown lists) to the model for every request in the controller.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q2: Why must BindingResult be declared immediately after @Valid in method parameters?</strong>
+            <p>A2: If BindingResult is not the next parameter after @Valid, Spring may throw an exception when validation fails. The BindingResult captures validation errors so the handler method can check <code>bindingResult.hasErrors()</code> and return the form view instead of proceeding.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q3: What is the difference between @Valid and @Validated?</strong>
+            <p>A3: @Valid is a standard JSR-303/Jakarta Bean Validation annotation that triggers validation. @Validated is a Spring-specific variant that supports validation groups — allowing different validation rules for the same object in different contexts (e.g., create vs update).</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q4: What Thymeleaf attributes are used for form binding?</strong>
+            <p>A4: Key attributes: <code>th:field</code> binds input to a model property, <code>th:object</code> sets the form backing object, <code>th:errors</code> displays validation errors, <code>th:each</code> iterates collections (e.g., dropdown options), <code>th:if</code> conditionally shows error spans.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q5: Explain @InitBinder with an example.</strong>
+            <p>A5: @InitBinder configures data binding for a controller. For example, to register a custom date editor: <code>@InitBinder public void initBinder(WebDataBinder binder) { binder.registerCustomEditor(Date.class, new CustomDateEditor(new SimpleDateFormat("yyyy-MM-dd"), false)); }</code></p>
+        </div>
+
+        <div class="qa">
+            <strong>Q6: What annotations are used for Bean Validation in Jakarta EE?</strong>
+            <p>A6: Common annotations: @NotBlank (string not null/empty/whitespace), @NotNull (any object not null), @Email (valid email format), @Size (string/collection length), @Min/@Max (numeric range), @Pattern (regex match), @Positive/@Negative, @Future/@Past (date validation).</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q7: How does Thymeleaf differ from JSP?</strong>
+            <p>A7: Thymeleaf templates are natural HTML — they can be viewed in a browser without a server. JSP requires translation to servlets. Thymeleaf uses <code>th:*</code> attributes while JSP uses <code>&lt;c:forEach&gt;</code> tags. Thymeleaf has better Spring integration and is the recommended view technology in Spring Boot.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q8: What happens if @Valid is used but BindingResult is omitted?</strong>
+            <p>A8: If validation fails and BindingResult is missing, Spring throws a <code>MethodArgumentNotValidException</code>. This triggers a 400 Bad Request response unless a custom exception handler (like @ExceptionHandler or @ControllerAdvice) catches it.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>YouTube Reference Links</h2>
+        <div class="video-group">
+            <a class="video-link" href="https://youtu.be/0L6xR7g2A8o" target="_blank">Spring MVC Full Course</a>
+            <a class="video-link" href="https://youtu.be/5EgnNx5O3Qc" target="_blank">Spring Form Handling Tutorial</a>
+            <a class="video-link hindi" href="https://youtu.be/UHS2C3zMFgg" target="_blank">Spring MVC Form Handling (Hindi)</a>
+            <a class="video-link" href="https://youtu.be/4bFj5OeF1eI" target="_blank">Bean Validation in Spring Boot</a>
+            <a class="video-link hindi" href="https://youtu.be/7CqJlxBYj-M" target="_blank">Thymeleaf with Spring Boot (Hindi)</a>
+            <a class="video-link" href="https://youtu.be/Ifx7M53cSsI" target="_blank">Thymeleaf Form Binding Tutorial</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Tricks to Remember</h2>
+
+        <div class="trick-box">
+            <strong>Mnemonic — VIBES:</strong> <code>@Valid</code> → <code>BindingResult</code> → <code>Errors</code> → <code>hasErrors()</code> → <code>return "form-view"</code> || <code>Success</code>. Always in that order!
+        </div>
+
+        <div class="trick-box">
+            <strong>Thymeleaf Shortcut:</strong> <code>th:field="*{prop}"</code> = <code>th:name + th:value + th:id</code> all at once. Use <code>${}</code> for server-side expressions, <code>*{}</code> for selections on the current <code>th:object</code>.
+        </div>
+
+        <div class="trick-box">
+            <strong>Quick Tip — Validation Order:</strong> @NotBlank → @Size → @Pattern. Apply from general to specific. @NotBlank catches empty strings first, @Size checks length, @Pattern checks format.
+        </div>
+
+        <div class="trick-box">
+            <strong>Debugging Trick:</strong> Add <code>bindingResult.getAllErrors().forEach(e -> System.out.println(e.getDefaultMessage()));</code> in the controller to print all validation errors to the console during development.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Conclusion</h2>
+        <p>Successfully implemented a Spring MVC web application with complete form handling capabilities. The project demonstrates the use of <code>@Controller</code> for request mapping, <code>@ModelAttribute</code> for data binding, Jakarta Bean Validation annotations (<code>@NotBlank</code>, <code>@Email</code>, <code>@Pattern</code>, <code>@Min</code>, <code>@Max</code>) for server-side validation, <code>BindingResult</code> for error handling, and Thymeleaf templates for view rendering with conditional error display. This pattern is widely used in real-world enterprise applications for secure, validated data collection.</p>
+    </div>
+
+</div>
+</body>
+</html>

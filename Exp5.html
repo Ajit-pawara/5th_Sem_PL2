@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exp5 - Email Validation using Struts</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #e2e8f0;
+            line-height: 1.7;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            transition: box-shadow 0.3s;
+        }
+        .card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 6px;
+        }
+        h2 {
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #334155;
+        }
+        h3 {
+            color: #93c5fd;
+            margin: 18px 0 10px;
+            font-size: 1.1rem;
+        }
+        p, li { color: #cbd5e1; }
+        ul, ol { padding-left: 24px; margin: 10px 0; }
+        li { margin-bottom: 6px; }
+        pre {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 18px;
+            overflow-x: auto;
+            font-size: 0.88rem;
+            color: #e2e8f0;
+            margin: 12px 0;
+        }
+        code { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+        p code { background: #334155; padding: 2px 6px; border-radius: 4px; font-size: 0.88rem; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th {
+            background: #1e40af;
+            color: #fff;
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 10px 14px;
+            border-top: 1px solid #334155;
+        }
+        tr:nth-child(even) td { background: #1a2332; }
+        .example {
+            border-left: 5px solid #22c55e;
+            background: rgba(34,197,94,0.08);
+            padding: 14px 18px;
+            border-radius: 0 12px 12px 0;
+            margin: 14px 0;
+        }
+        .highlight {
+            border-left: 5px solid #f59e0b;
+            background: rgba(245,158,11,0.08);
+            padding: 14px 18px;
+            border-radius: 0 12px 12px 0;
+            margin: 14px 0;
+        }
+        .hack {
+            border-left: 5px solid #ef4444;
+            background: rgba(239,68,68,0.08);
+            padding: 14px 18px;
+            border-radius: 0 12px 12px 0;
+            margin: 14px 0;
+        }
+        .qa {
+            border-left: 5px solid #818cf8;
+            background: rgba(129,140,248,0.08);
+            padding: 14px 18px;
+            border-radius: 0 12px 12px 0;
+            margin: 14px 0;
+        }
+        .qa strong { color: #a5b4fc; display: block; margin-bottom: 4px; }
+        .qa p { margin: 0; }
+        .trick-box {
+            border: 2px solid #f59e0b;
+            background: rgba(245,158,11,0.06);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin: 14px 0;
+        }
+        .trick-box strong { color: #fbbf24; }
+        .video-link {
+            display: inline-block;
+            background: #4f46e5;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 6px 8px 6px 0;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79,70,229,0.4);
+        }
+        .video-link.hindi {
+            background: #7c3aed;
+        }
+        .video-link.hindi:hover {
+            box-shadow: 0 6px 20px rgba(124,58,237,0.4);
+        }
+        .video-group { margin: 14px 0; }
+        .subtitle {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+        .badge {
+            display: inline-block;
+            background: #1e40af;
+            color: #bfdbfe;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-right: 6px;
+        }
+        .badge.co { background: #7c3aed; color: #ddd6fe; }
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            .card { padding: 18px; }
+            h1 { font-size: 1.5rem; }
+            pre { font-size: 0.78rem; padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="card" style="text-align:center;border-bottom:3px solid #60a5fa;">
+        <h1>Experiment 5: Email Validation using Struts Framework</h1>
+        <p class="subtitle"><span class="badge">IT3508 - Programming Lab II</span><span class="badge co">CO2 - Form handling & validation using Struts</span></p>
+    </div>
+
+    <div class="card">
+        <h2>Objective</h2>
+        <p>To implement email validation in a Struts Framework web application using both programmatic validation (in ActionForm's <code>validate()</code> method) and declarative validation (via the Struts Validator Framework with XML configuration).</p>
+    </div>
+
+    <div class="card">
+        <h2>Theory</h2>
+        <p>Struts Framework provides two approaches for input validation. The <strong>programmatic approach</strong> overrides <code>ActionForm.validate()</code> to return <code>ActionErrors</code>. The <strong>declarative approach</strong> uses <code>validation.xml</code> with predefined rules from <code>validator-rules.xml</code>. The <code>ActionErrors</code> object holds <code>ActionMessage</code> instances keyed by property name. The <code>&lt;html:errors&gt;</code> tag in JSP displays these messages.</p>
+
+        <table>
+            <tr><th>Component / File</th><th>Purpose</th></tr>
+            <tr><td>ActionForm</td><td>Form bean that holds submitted data; can override validate()</td></tr>
+            <tr><td>ActionErrors</td><td>Collection of validation error messages</td></tr>
+            <tr><td>ActionMessage</td><td>Single error message (keyed from resource bundle)</td></tr>
+            <tr><td>validation.xml</td><td>Declarative validation rules mapping to form beans</td></tr>
+            <tr><td>validator-rules.xml</td><td>Predefined validators: required, email, mask, validwhen, etc.</td></tr>
+            <tr><td>ValidatorPlugIn</td><td>Struts plug-in that loads validator rules at startup</td></tr>
+            <tr><td>struts-config.xml</td><td>Main Struts configuration mapping actions to forms</td></tr>
+            <tr><td>ApplicationResources.properties</td><td>Message bundle for labels and error messages</td></tr>
+        </table>
+
+        <div class="highlight">
+            <strong>Key Insight:</strong> When using the Struts Validator Framework, set <code>validate="true"</code> in the action mapping and provide an <code>input</code> attribute pointing to the form JSP. The framework automatically invokes validation and returns to the input page on errors.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Program Code: Email Validation using Struts</h2>
+
+        <h3>1. EmailForm.java (ActionForm with Programmatic Validation)</h3>
+        <pre>
+import org.apache.struts.action.ActionForm;
+import org.apache.struts.action.ActionErrors;
+import org.apache.struts.action.ActionMapping;
+import org.apache.struts.action.ActionMessage;
+import javax.servlet.http.HttpServletRequest;
+
+public class EmailForm extends ActionForm {
+
+    private String email;
+    private String confirmEmail;
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public String getConfirmEmail() { return confirmEmail; }
+    public void setConfirmEmail(String confirmEmail) { this.confirmEmail = confirmEmail; }
+
+    @Override
+    public ActionErrors validate(ActionMapping mapping, HttpServletRequest request) {
+        ActionErrors errors = new ActionErrors();
+
+        if (email == null || email.trim().isEmpty()) {
+            errors.add("email", new ActionMessage("error.email.required"));
+        } else if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
+            errors.add("email", new ActionMessage("error.email.invalid"));
+        }
+
+        if (confirmEmail == null || confirmEmail.trim().isEmpty()) {
+            errors.add("confirmEmail", new ActionMessage("error.confirmEmail.required"));
+        } else if (!email.equals(confirmEmail)) {
+            errors.add("confirmEmail", new ActionMessage("error.email.nomatch"));
+        }
+
+        return errors;
+    }
+}</pre>
+
+        <h3>2. EmailAction.java</h3>
+        <pre>
+import org.apache.struts.action.*;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+public class EmailAction extends Action {
+
+    @Override
+    public ActionForward execute(ActionMapping mapping, ActionForm form,
+            HttpServletRequest request, HttpServletResponse response) throws Exception {
+
+        EmailForm emailForm = (EmailForm) form;
+        String email = emailForm.getEmail();
+
+        request.getSession().setAttribute("validatedEmail", email);
+        request.setAttribute("message", "Email validated successfully!");
+
+        return mapping.findForward("success");
+    }
+}</pre>
+
+        <h3>3. validation.xml (Declarative Validator Rules)</h3>
+        <pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE form-validation PUBLIC
+    "-//Apache Software Foundation//DTD Commons Validator Rules Configuration 1.3//EN"
+    "http://jakarta.apache.org/commons/dtds/validator_1_3.dtd"&gt;
+
+&lt;form-validation&gt;
+    &lt;formset&gt;
+        &lt;form name="emailForm"&gt;
+            &lt;field property="email" depends="required,email"&gt;
+                &lt;arg0 key="prompt.email"/&gt;
+                &lt;msg name="required" key="error.email.required"/&gt;
+                &lt;msg name="email" key="error.email.invalid"/&gt;
+            &lt;/field&gt;
+
+            &lt;field property="confirmEmail" depends="required,validwhen"&gt;
+                &lt;arg0 key="prompt.confirmEmail"/&gt;
+                &lt;var&gt;
+                    &lt;var-name&gt;test&lt;/var-name&gt;
+                    &lt;var-value&gt;(*this* == email)&lt;/var-value&gt;
+                &lt;/var&gt;
+                &lt;msg name="required" key="error.confirmEmail.required"/&gt;
+                &lt;msg name="validwhen" key="error.email.nomatch"/&gt;
+            &lt;/field&gt;
+        &lt;/form&gt;
+    &lt;/formset&gt;
+&lt;/form-validation&gt;</pre>
+
+        <h3>4. struts-config.xml</h3>
+        <pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE struts-config PUBLIC
+    "-//Apache Software Foundation//DTD Struts Configuration 1.3//EN"
+    "http://jakarta.apache.org/struts/dtds/struts-config_1_3.dtd"&gt;
+
+&lt;struts-config&gt;
+    &lt;form-beans&gt;
+        &lt;form-bean name="emailForm" type="com.example.EmailForm"/&gt;
+    &lt;/form-beans&gt;
+
+    &lt;action-mappings&gt;
+        &lt;action path="/emailValidation"
+                type="com.example.EmailAction"
+                name="emailForm"
+                scope="request"
+                validate="true"
+                input="/email-form.jsp"&gt;
+            &lt;forward name="success" path="/email-success.jsp"/&gt;
+        &lt;/action&gt;
+
+        &lt;action path="/showEmailForm"
+                forward="/email-form.jsp"/&gt;
+    &lt;/action-mappings&gt;
+
+    &lt;message-resources parameter="ApplicationResources"/&gt;
+
+    &lt;plug-in className="org.apache.struts.validator.ValidatorPlugIn"&gt;
+        &lt;set-property property="pathnames"
+            value="/WEB-INF/validator-rules.xml,/WEB-INF/validation.xml"/&gt;
+    &lt;/plug-in&gt;
+&lt;/struts-config&gt;</pre>
+
+        <h3>5. email-form.jsp</h3>
+        <pre>
+&lt;%@ taglib uri="http://struts.apache.org/tags-html" prefix="html" %&gt;
+&lt;%@ taglib uri="http://struts.apache.org/tags-bean" prefix="bean" %&gt;
+
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Email Validation&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;Email Validation Form&lt;/h2&gt;
+
+    &lt;html:form action="/emailValidation"&gt;
+        &lt;table&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Email Address:&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;html:text property="email" size="30"/&gt;
+                    &lt;html:errors property="email"/&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Confirm Email:&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;html:text property="confirmEmail" size="30"/&gt;
+                    &lt;html:errors property="confirmEmail"/&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td colspan="2"&gt;
+                    &lt;html:submit value="Validate Email"/&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/table&gt;
+    &lt;/html:form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+        <h3>6. email-success.jsp</h3>
+        <pre>
+&lt;%@ taglib uri="http://struts.apache.org/tags-bean" prefix="bean" %&gt;
+
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Email Validation Success&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;Email Validation Successful&lt;/h2&gt;
+    &lt;p&gt;&lt;bean:write name="message" /&gt;&lt;/p&gt;
+    &lt;p&gt;Validated Email: &lt;strong&gt;&lt;%= session.getAttribute("validatedEmail") %&gt;&lt;/strong&gt;&lt;/p&gt;
+    &lt;a href="showEmailForm.do"&gt;Validate Another Email&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+        <h3>7. ApplicationResources.properties</h3>
+        <pre>
+prompt.email=Email Address
+prompt.confirmEmail=Confirm Email
+error.email.required=Email address is required.
+error.email.invalid=Please enter a valid email address.
+error.confirmEmail.required=Please confirm your email address.
+error.email.nomatch=Email addresses do not match.</pre>
+    </div>
+
+    <div class="card">
+        <h2>Output</h2>
+        <pre>
+=== Validation Scenarios ===
+
+1. Both fields empty
+   → "Email address is required."
+   → "Please confirm your email address."
+
+2. Invalid email format "abc@"
+   → "Please enter a valid email address."
+
+3. Email: "user@test.com", Confirm: "user@wrong.com"
+   → "Email addresses do not match."
+
+4. Email: "user@example.com", Confirm: "user@example.com"
+   → "Email validated successfully!"
+   → Validated Email: user@example.com</pre>
+
+        <div class="example">
+            <strong>Sample Run:</strong> Enter "john.doe@gmail.com" in both fields and click Validate. The success page displays the validated email. If you enter mismatched values, the form page reappears with red error messages beside the respective fields.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Use in Real Life</h2>
+        <p>Email validation is a critical feature in almost every web application. Struts validation patterns are still relevant in legacy enterprise systems and provide a blueprint for understanding modern validation frameworks.</p>
+        <table>
+            <tr><th>Application</th><th>Validation Use Case</th></tr>
+            <tr><td>User Registration Systems</td><td>Validate email format and confirm email match before account creation</td></tr>
+            <tr><td>Newsletter Signup Forms</td><td>Ensure valid email addresses before adding to mailing lists</td></tr>
+            <tr><td>Contact / Feedback Forms</td><td>Validate sender email so replies can be sent</td></tr>
+            <tr><td>Password Reset Flows</td><td>Verify email existence and format before sending reset link</td></tr>
+            <tr><td>E-commerce Checkout</td><td>Validate billing and shipping contact email addresses</td></tr>
+            <tr><td>Job Application Portals</td><td>Ensure applicant email is valid for further communication</td></tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Viva Questions & Answers</h2>
+
+        <div class="qa">
+            <strong>Q1: What is the difference between programmatic and declarative validation in Struts?</strong>
+            <p>A1: Programmatic validation overrides <code>ActionForm.validate()</code> with Java code, giving full control over logic. Declarative validation uses <code>validation.xml</code> with predefined rules — no Java code is needed, making it easier to maintain but limited to built-in validators like required, email, mask, validwhen, date, etc.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q2: How does ActionErrors work in Struts?</strong>
+            <p>A2: <code>ActionErrors</code> is a collection of <code>ActionMessage</code> objects. Each error is added with a property key (matching the form field name) and a message key from the resource bundle. The <code>&lt;html:errors property="fieldName"&gt;</code> tag in JSP displays errors for that specific field.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q3: What is the role of validation.xml and validator-rules.xml?</strong>
+            <p>A3: <code>validator-rules.xml</code> contains predefined validation rule definitions (required, email, mask, etc.) shipped with Struts. <code>validation.xml</code> is application-specific — it maps those rules to specific form beans and fields. The ValidatorPlugIn loads both files at startup.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q4: Explain the "validwhen" validator with an example.</strong>
+            <p>A4: <code>validwhen</code> validates a field based on a condition involving other fields. Syntax: <code>(*this* == otherField)</code>. For confirm email validation, it checks if the current field value equals the "email" field value. The condition expression supports AND (&amp;&amp;), OR (||), comparison operators.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q5: What happens when validate="true" and validation fails?</strong>
+            <p>A5: Struts calls <code>ActionForm.validate()</code> (and/or the XML validators if ValidatorPlugIn is configured). If <code>ActionErrors</code> is non-empty, Struts forwards to the <code>input</code> page specified in the action mapping. The <code>execute()</code> method of the Action is never called. Errors are accessible via <code>&lt;html:errors&gt;</code>.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q6: What is the purpose of ApplicationResources.properties?</strong>
+            <p>A6: It stores key-value pairs for labels (<code>prompt.email=Email Address</code>) and error messages (<code>error.email.invalid=Please enter a valid email</code>). This supports internationalization (i18n) — you can have <code>ApplicationResources_hi.properties</code> for Hindi, etc. Struts resolves keys from the resource bundle at runtime.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q7: Can programmatic and declarative validation be used together?</strong>
+            <p>A7: Yes. If both <code>validate()</code> override and ValidatorPlugIn are configured, Struts runs both. First the XML validators run (if using <code>ValidatorForm</code> instead of <code>ActionForm</code>), then the <code>validate()</code> method. Errors from both are merged into the same <code>ActionErrors</code> object.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q8: What is the difference between ActionForm and ValidatorForm?</strong>
+            <p>A8: <code>ActionForm</code> is the base form bean class. <code>ValidatorForm</code> extends <code>ActionForm</code> and integrates with the Struts Validator Framework. When using <code>ValidatorForm</code>, you do not need to manually call validation — the framework automatically runs XML-defined rules before <code>validate()</code>.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>YouTube Reference Links</h2>
+        <div class="video-group">
+            <a class="video-link" href="https://youtu.be/9bC1h8nM1Vg" target="_blank">Struts Framework Tutorial</a>
+            <a class="video-link" href="https://youtu.be/o5iGp_JzX2g" target="_blank">Struts Validation Framework Guide</a>
+            <a class="video-link hindi" href="https://youtu.be/j3XbKQJChmQ" target="_blank">Struts Validation (Hindi)</a>
+            <a class="video-link" href="https://youtu.be/3y0HH-WqwLU" target="_blank">Email Validation in Java Web Apps</a>
+            <a class="video-link hindi" href="https://youtu.be/Wt3gJ_3mP04" target="_blank">Struts Form Handling Tutorial (Hindi)</a>
+            <a class="video-link" href="https://youtu.be/HLyT6bMRSdQ" target="_blank">Struts ActionForm & Validation Explained</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Tricks to Remember</h2>
+
+        <div class="trick-box">
+            <strong>Mnemonic — 4 Steps of Struts Validation:</strong> <strong>F</strong>orm Bean → <strong>V</strong>alidate → <strong>A</strong>ctionErrors → <strong>E</strong>rrors Display. "FVAE = Fave" — your favorite validation pattern!
+        </div>
+
+        <div class="trick-box">
+            <strong>Regex Shortcut for Email:</strong> <code>^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$</code> — Think: <code>username@domain.tld</code>. Local part allows letters, digits, +, _, ., - before @. Domain allows letters, digits, ., -. TLD must be at least 2 letters.
+        </div>
+
+        <div class="trick-box">
+            <strong>Quick Tip — ActionErrors Key Mapping:</strong> The key used in <code>errors.add("email", ...)</code> must match the property name in <code>&lt;html:errors property="email"&gt;</code>. Use the same string for both to display errors at the correct field location.
+        </div>
+
+        <div class="trick-box">
+            <strong>Debugging Trick:</strong> Add <code>errors.add(ActionErrors.GLOBAL_MESSAGE, new ActionMessage("error.global"));</code> to create global (non-field-specific) messages, displayed using <code>&lt;html:errors /&gt;</code> (without property attribute).
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Conclusion</h2>
+        <p>Successfully implemented email validation in the Struts Framework using both programmatic validation (overriding <code>ActionForm.validate()</code> with regex pattern matching) and declarative validation (via <code>validation.xml</code> with required, email, and validwhen validators). The application demonstrates key Struts concepts including ActionForm, ActionErrors, ActionMessage, ValidatorPlugIn configuration, and resource bundle-based error messages. This dual-approach validation pattern is widely used in enterprise Java web applications built with Struts.</p>
+    </div>
+
+</div>
+</body>
+</html>

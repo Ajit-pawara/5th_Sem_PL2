@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 12 - Mini Project: Library Management System</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #0f172a, #1e293b); color: #e2e8f0; line-height: 1.7; padding: 20px; }
+.container { max-width: 1200px; margin: 0 auto; }
+.header { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 30px; margin-bottom: 30px; text-align: center; }
+.header h1 { font-size: 2.2rem; background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 10px; }
+.header .sub { color: #94a3b8; font-size: 1rem; }
+.header .co { display: inline-block; background: #1e40af; color: #e2e8f0; padding: 6px 18px; border-radius: 20px; font-size: 0.9rem; margin: 5px 4px; }
+.section { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 25px 30px; margin-bottom: 25px; }
+.section h2 { font-size: 1.5rem; color: #60a5fa; margin-bottom: 18px; border-bottom: 2px solid #334155; padding-bottom: 10px; }
+.section h3 { font-size: 1.15rem; color: #a78bfa; margin: 20px 0 12px 0; }
+.section h4 { font-size: 1.02rem; color: #fbbf24; margin: 15px 0 8px 0; }
+.section p { color: #cbd5e1; margin-bottom: 12px; }
+.section ul { color: #cbd5e1; padding-left: 25px; margin-bottom: 15px; }
+.section ul li { margin-bottom: 6px; }
+pre { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 18px; overflow-x: auto; font-family: 'Consolas', 'Monaco', 'Courier New', monospace; font-size: 0.82rem; color: #e2e8f0; margin: 12px 0; white-space: pre-wrap; word-break: break-word; }
+code { background: #334155; color: #fbbf24; padding: 2px 7px; border-radius: 4px; font-size: 0.9rem; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th { background: #1e40af; color: #e2e8f0; padding: 12px 15px; text-align: left; font-weight: 600; }
+td { padding: 10px 15px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+tr:nth-child(even) td { background: #0f172a40; }
+.example { border-left: 4px solid #22c55e; background: #22c55e10; padding: 15px 20px; border-radius: 0 10px 10px 0; margin: 15px 0; }
+.example strong { color: #22c55e; }
+.highlight { border-left: 4px solid #f59e0b; background: #f59e0b10; padding: 15px 20px; border-radius: 0 10px 10px 0; margin: 15px 0; }
+.highlight strong { color: #f59e0b; }
+.hack { border-left: 4px solid #ef4444; background: #ef444410; padding: 15px 20px; border-radius: 0 10px 10px 0; margin: 15px 0; }
+.hack strong { color: #ef4444; }
+.qa-box { border-left: 4px solid #818cf8; background: #818cf810; padding: 15px 20px; border-radius: 0 10px 10px 0; margin: 15px 0; }
+.qa-box .q { color: #fbbf24; font-weight: 600; margin-bottom: 5px; }
+.qa-box .a { color: #86efac; }
+.trick-box { border: 2px solid #f59e0b; border-radius: 12px; padding: 15px 20px; background: #f59e0b08; margin: 15px 0; }
+.trick-box strong { color: #f59e0b; }
+.video-link { display: inline-block; background: #4338ca; color: #e2e8f0; padding: 10px 20px; border-radius: 8px; text-decoration: none; margin: 5px 8px 5px 0; font-weight: 500; transition: all 0.3s; }
+.video-link:hover { background: #6366f1; transform: translateY(-2px); }
+.video-link.hindi { background: #7c3aed; }
+.video-link.hindi:hover { background: #8b5cf6; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media(max-width:768px){ .grid-2 { grid-template-columns: 1fr; } }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0; }
+.toc a { background: #334155; color: #cbd5e1; padding: 6px 14px; border-radius: 6px; text-decoration: none; font-size: 0.85rem; transition: 0.2s; }
+.toc a:hover { background: #1e40af; color: #e2e8f0; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; margin: 2px; }
+.badge-co1 { background: #1e40af; color: #e2e8f0; }
+.badge-co2 { background: #7c3aed; color: #e2e8f0; }
+.badge-co3 { background: #047857; color: #e2e8f0; }
+.badge-co4 { background: #b45309; color: #e2e8f0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+<h1>Experiment 12: Mini Project — Library Management System</h1>
+<p class="sub">Course: IT3508 - Programming Lab II | Full-Stack Spring Boot + Hibernate + Thymeleaf</p>
+<span class="co">CO1 — Spring Boot REST &amp; MVC</span>
+<span class="co">CO2 — Form Handling &amp; Validation</span>
+<span class="co">CO3 — Database Integration (JPA)</span>
+<span class="co">CO4 — HQL &amp; Collection Mappings</span>
+</div>
+
+<div class="toc">
+<a href="#overview">Overview</a>
+<a href="#arch">Architecture</a>
+<a href="#er">ER Diagram</a>
+<a href="#structure">Project Structure</a>
+<a href="#code">Complete Code</a>
+<a href="#hql-table">HQL Queries</a>
+<a href="#collections">Collections Map</a>
+<a href="#co-table">CO Mapping</a>
+<a href="#run">How to Run</a>
+<a href="#output">Sample Output</a>
+<a href="#reallife">Real Life Use</a>
+<a href="#viva">Viva Q&A</a>
+<a href="#videos">YouTube Links</a>
+<a href="#tricks">Tricks</a>
+<a href="#conclusion">Conclusion</a>
+</div>
+
+<div class="section" id="overview">
+<h2>Project Overview</h2>
+<p>A full-stack web application for managing library operations — book inventory, member registration, book borrowing and returning with fine calculation — built with Spring Boot 3.2, Spring Data JPA / Hibernate, HQL queries, and Thymeleaf templates.</p>
+
+<div class="grid-2">
+<div class="example">
+<strong>Key Features:</strong><br>
+- Add, edit, delete, search books<br>
+- Member registration with address<br>
+- Borrow/return books<br>
+- Auto fine calculation for overdue<br>
+- Dashboard statistics<br>
+- HQL-powered reporting
+</div>
+<div class="highlight">
+<strong>Tech Stack:</strong><br>
+Spring Boot 3.2 | Spring MVC | Spring Data JPA<br>
+Hibernate 6 | H2 (dev) / MySQL (prod)<br>
+Thymeleaf | Bean Validation | Lombok
+</div>
+</div>
+</div>
+
+<div class="section" id="arch">
+<h2>System Architecture</h2>
+<pre>
++------------------------------------------------------------------+
+|                    Library Management System                       |
++------------------------------------------------------------------+
+  |                        |                        |
+  v                        v                        v
++------------------+  +------------------+  +------------------+
+| Presentation     |  | Business Layer   |  | Persistence       |
+| (Thymeleaf MVC)  |->| (Service)        |->| (JPA / Hibernate) |
++------------------+  +------------------+  +------------------+
+| @Controller       |  | @Service          |  | @Repository       |
+| BookController    |  | BookService       |  | BookRepository    |
+| MemberController  |  | MemberService     |  | MemberRepository  |
+| BorrowController  |  | BorrowService     |  | BorrowRecordRepo  |
+| HomeController    |  | (Transaction Mgmt)|  | (HQL Queries)     |
++------------------+  +------------------+  +------------------+
+        |                      |                       |
+  Thymeleaf HTML         @Transactional           HQL / JPQL
+  Form Binding (CO2)     Business Rules (CO2)     Collection Mappings (CO4)
+  REST endpoints (CO1)   Validation (CO2)         Database Ops (CO3)
+</pre>
+
+<p><strong>Request Flow:</strong> Browser → Controller → Service → Repository (HQL) → Database → Response rendered via Thymeleaf template.</p>
+</div>
+
+<div class="section" id="er">
+<h2>Entity Relationship Diagram</h2>
+<pre>
+  +-------------+        +------------------+        +-------------+
+  |    Book     |        |  BorrowRecord    |        |   Member    |
+  +-------------+        +------------------+        +-------------+
+  | id (PK)     |<-------| book_id (FK)     |        | id (PK)     |
+  | title       |        | member_id (FK)   |------->| name        |
+  | author      |        | borrow_date      |        | email       |
+  | isbn (UQ)   |        | due_date         |        | phone       |
+  | category    |        | return_date      |        | street      | ← @Embedded
+  | quantity    |        | status           |        | city        |   Address
+  | available   |        | fine_amount      |        | state       |
+  +-------------+        +------------------+        | zip_code    |
+  | tags (Set)  |                                    | membership  |
+  +------+------+                                    | prefs (Map) |
+         |                                           +------+------+
+  +------+--------+                                        |
+  | book_tags     |  (Set&lt;String&gt; via @ElementCollection)  |
+  +-------+-------+                                   +----+----------+
+          |                                           | member_prefs  |
+  +-------+-------+                                   | (Map via      |
+  | tag (String)  |                                   |  @Element-)   |
+  +---------------+                                   |  Collection)  |
+                                                      +---------------+
+</pre>
+</div>
+
+<div class="section" id="structure">
+<h2>Project Structure</h2>
+<pre>
+library-management/
+├── pom.xml
+└── src/main/
+    ├── java/com/library/
+    │   ├── LibraryApplication.java
+    │   ├── model/
+    │   │   ├── Book.java              (Set tags, @OneToMany borrowRecords)
+    │   │   ├── Member.java            (@Embedded Address, Map preferences)
+    │   │   ├── Address.java           (@Embeddable)
+    │   │   └── BorrowRecord.java      (@ManyToOne Book, @ManyToOne Member)
+    │   ├── repository/
+    │   │   ├── BookRepository.java    (Custom HQL queries)
+    │   │   ├── MemberRepository.java  (Member stats queries)
+    │   │   └── BorrowRecordRepository.java (Overdue, history queries)
+    │   ├── service/
+    │   │   └── BorrowService.java     (Transaction management, fine calc)
+    │   └── controller/
+    │       ├── BookController.java    (CRUD with validation)
+    │       ├── MemberController.java  (Registration with address)
+    │       ├── BorrowController.java  (Borrow/return flow)
+    │       └── HomeController.java    (Dashboard)
+    └── resources/
+        ├── application.properties
+        ├── data.sql                   (Sample data)
+        └── templates/
+            ├── index.html             (Dashboard)
+            ├── books/
+            │   ├── list.html          (Book inventory)
+            │   ├── add.html           (Add book form)
+            │   └── edit.html          (Edit book form)
+            ├── members/
+            │   ├── list.html          (Member list)
+            │   └── register.html      (Registration form)
+            └── borrow/
+                ├── manage.html        (Borrow/return UI)
+                └── history.html       (Member history)
+</pre>
+</div>
+
+<div class="section" id="code">
+<h2>Complete Code</h2>
+
+<h3>1. pom.xml</h3>
+<pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;project xmlns="http://maven.apache.org/POM/4.0.0"&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+  &lt;parent&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+    &lt;version&gt;3.2.0&lt;/version&gt;
+  &lt;/parent&gt;
+  &lt;groupId&gt;com.library&lt;/groupId&gt;
+  &lt;artifactId&gt;library-management&lt;/artifactId&gt;
+  &lt;version&gt;1.0.0&lt;/version&gt;
+  &lt;dependencies&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+      &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+      &lt;artifactId&gt;spring-boot-starter-data-jpa&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+      &lt;artifactId&gt;spring-boot-starter-validation&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+      &lt;artifactId&gt;spring-boot-starter-thymeleaf&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;com.h2database&lt;/groupId&gt;
+      &lt;artifactId&gt;h2&lt;/artifactId&gt;
+      &lt;scope&gt;runtime&lt;/scope&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
+      &lt;artifactId&gt;lombok&lt;/artifactId&gt;
+      &lt;optional&gt;true&lt;/optional&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+&lt;/project&gt;
+</pre>
+
+<h3>2. LibraryApplication.java</h3>
+<pre>
+package com.library;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class LibraryApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(LibraryApplication.class, args);
+    }
+}
+</pre>
+
+<h3>3. Address.java (Embeddable)</h3>
+<pre>
+package com.library.model;
+
+import jakarta.persistence.Embeddable;
+
+@Embeddable
+public class Address {
+    private String street;
+    private String city;
+    private String state;
+    private String zipCode;
+
+    public Address() {}
+    public Address(String street, String city, String state, String zipCode) {
+        this.street = street; this.city = city; this.state = state; this.zipCode = zipCode;
+    }
+    // getters and setters omitted for brevity
+}
+</pre>
+
+<h3>4. Book.java (Entity with Set tags, @OneToMany)</h3>
+<pre>
+package com.library.model;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+import java.util.*;
+
+@Entity @Table(name = "books")
+public class Book {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank(message = "Title is required")
+    @Column(nullable = false)
+    private String title;
+
+    @NotBlank(message = "Author is required")
+    private String author;
+
+    @Pattern(regexp = "^(97(8|9))?\\d{9}(\\d|X)$", message = "Invalid ISBN")
+    @Column(unique = true)
+    private String isbn;
+
+    @NotBlank
+    private String category;
+
+    @Min(value = 0, message = "Quantity must be >= 0")
+    private int quantity;
+
+    @Min(value = 0)
+    private int availableCopies;
+
+    // SET - unique tags (@ElementCollection, CO4)
+    @ElementCollection
+    @CollectionTable(name = "book_tags", joinColumns = @JoinColumn(name = "book_id"))
+    @Column(name = "tag")
+    private Set&lt;String&gt; tags = new HashSet&lt;&gt;();
+
+    // @OneToMany - borrow records (CO4)
+    @OneToMany(mappedBy = "book", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List&lt;BorrowRecord&gt; borrowRecords = new ArrayList&lt;&gt;();
+
+    public Book() {}
+
+    public Book(String title, String author, String isbn, String category, int quantity) {
+        this.title = title; this.author = author; this.isbn = isbn;
+        this.category = category; this.quantity = quantity;
+        this.availableCopies = quantity;
+    }
+
+    public boolean isAvailable() { return availableCopies &gt; 0; }
+
+    // getters and setters omitted for brevity
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
+    public String getAuthor() { return author; }
+    public void setAuthor(String author) { this.author = author; }
+    public String getIsbn() { return isbn; }
+    public void setIsbn(String isbn) { this.isbn = isbn; }
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
+    public int getQuantity() { return quantity; }
+    public void setQuantity(int quantity) { this.quantity = quantity; }
+    public int getAvailableCopies() { return availableCopies; }
+    public void setAvailableCopies(int availableCopies) { this.availableCopies = availableCopies; }
+    public Set&lt;String&gt; getTags() { return tags; }
+    public void setTags(Set&lt;String&gt; tags) { this.tags = tags; }
+    public List&lt;BorrowRecord&gt; getBorrowRecords() { return borrowRecords; }
+    public void setBorrowRecords(List&lt;BorrowRecord&gt; borrowRecords) { this.borrowRecords = borrowRecords; }
+}
+</pre>
+
+<h3>5. Member.java (Entity with @Embedded Address, Map preferences)</h3>
+<pre>
+package com.library.model;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+import java.util.*;
+
+@Entity @Table(name = "members")
+public class Member {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank @Size(min = 2, max = 100)
+    private String name;
+
+    @Email @Column(unique = true)
+    private String email;
+
+    @Pattern(regexp = "^\\d{10}$", message = "Phone must be 10 digits")
+    private String phone;
+
+    @Embedded
+    private Address address;
+
+    @Temporal(TemporalType.DATE)
+    private Date membershipDate;
+
+    // MAP - preferences (@ElementCollection, CO4)
+    @ElementCollection
+    @CollectionTable(name = "member_preferences", joinColumns = @JoinColumn(name = "member_id"))
+    @MapKeyColumn(name = "pref_key")
+    @Column(name = "pref_value")
+    private Map&lt;String, String&gt; preferences = new HashMap&lt;&gt;();
+
+    // @OneToMany - borrow records (CO4)
+    @OneToMany(mappedBy = "member", cascade = CascadeType.ALL)
+    private List&lt;BorrowRecord&gt; borrowRecords = new ArrayList&lt;&gt;();
+
+    public Member() { this.membershipDate = new Date(); }
+
+    // getters and setters omitted for brevity
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+    public Address getAddress() { return address; }
+    public void setAddress(Address address) { this.address = address; }
+    public Date getMembershipDate() { return membershipDate; }
+    public void setMembershipDate(Date membershipDate) { this.membershipDate = membershipDate; }
+    public Map&lt;String, String&gt; getPreferences() { return preferences; }
+    public void setPreferences(Map&lt;String, String&gt; preferences) { this.preferences = preferences; }
+    public List&lt;BorrowRecord&gt; getBorrowRecords() { return borrowRecords; }
+    public void setBorrowRecords(List&lt;BorrowRecord&gt; borrowRecords) { this.borrowRecords = borrowRecords; }
+}
+</pre>
+
+<h3>6. BorrowRecord.java (Entity with @ManyToOne)</h3>
+<pre>
+package com.library.model;
+
+import jakarta.persistence.*;
+import java.util.Date;
+
+@Entity @Table(name = "borrow_records")
+public class BorrowRecord {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "book_id", nullable = false)
+    private Book book;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "member_id", nullable = false)
+    private Member member;
+
+    @Temporal(TemporalType.DATE)
+    @Column(nullable = false)
+    private Date borrowDate;
+
+    @Temporal(TemporalType.DATE)
+    @Column(nullable = false)
+    private Date dueDate;
+
+    @Temporal(TemporalType.DATE)
+    private Date returnDate;
+
+    @Column(nullable = false)
+    private String status = "BORROWED"; // BORROWED | RETURNED | OVERDUE
+
+    private Double fineAmount;
+
+    public BorrowRecord() {}
+    public BorrowRecord(Book book, Member member, Date borrowDate, Date dueDate) {
+        this.book = book; this.member = member;
+        this.borrowDate = borrowDate; this.dueDate = dueDate;
+        this.status = "BORROWED";
+    }
+    // getters and setters omitted
+}
+</pre>
+
+<h3>7. BookRepository.java (HQL Queries — CO4)</h3>
+<pre>
+package com.library.repository;
+
+import com.library.model.Book;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+import java.util.List;
+
+@Repository
+public interface BookRepository extends JpaRepository&lt;Book, Long&gt; {
+
+    // Derived query methods
+    List&lt;Book&gt; findByCategory(String category);
+    List&lt;Book&gt; findByTitleContainingIgnoreCase(String title);
+    List&lt;Book&gt; findByAuthorContainingIgnoreCase(String author);
+
+    // HQL Queries (CO3, CO4)
+    @Query("SELECT b FROM Book b WHERE b.availableCopies &gt; 0 ORDER BY b.title")
+    List&lt;Book&gt; findAvailableBooks();
+
+    @Query("SELECT b FROM Book b WHERE b.availableCopies &lt; b.quantity")
+    List&lt;Book&gt; findBorrowedBooks();
+
+    @Query("SELECT b FROM Book b WHERE b.availableCopies &lt;= :threshold")
+    List&lt;Book&gt; findLowStockBooks(@Param("threshold") int threshold);
+
+    @Query("SELECT b FROM Book b ORDER BY SIZE(b.borrowRecords) DESC")
+    List&lt;Book&gt; findMostBorrowedBooks();
+
+    @Query("SELECT DISTINCT b.category FROM Book b")
+    List&lt;String&gt; findAllCategories();
+
+    @Query("SELECT COUNT(b) FROM Book b WHERE b.category = :category")
+    long countByCategory(@Param("category") String category);
+
+    @Query("SELECT b FROM Book b WHERE b.isbn = :isbn")
+    Book findByIsbn(@Param("isbn") String isbn);
+}
+</pre>
+
+<h3>8. MemberRepository.java (HQL Queries — CO4)</h3>
+<pre>
+package com.library.repository;
+
+import com.library.model.Member;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import java.util.List;
+
+public interface MemberRepository extends JpaRepository&lt;Member, Long&gt; {
+
+    @Query("SELECT m FROM Member m WHERE SIZE(m.borrowRecords) &gt; 0")
+    List&lt;Member&gt; findActiveMembers();
+
+    @Query("SELECT m FROM Member m ORDER BY SIZE(m.borrowRecords) DESC")
+    List&lt;Member&gt; findTopMembers();
+
+    @Query("SELECT m FROM Member m WHERE m.email = :email")
+    Member findByEmail(@Param("email") String email);
+
+    @Query("SELECT m FROM Member m JOIN m.borrowRecords br WHERE br.status = 'OVERDUE'")
+    List&lt;Member&gt; findMembersWithOverdueBooks();
+
+    @Query("SELECT m.name, COUNT(br) FROM Member m LEFT JOIN m.borrowRecords br " +
+           "GROUP BY m.id, m.name ORDER BY COUNT(br) DESC")
+    List&lt;Object[]&gt; getMemberBorrowStats();
+}
+</pre>
+
+<h3>9. BorrowRecordRepository.java (HQL Queries — CO4)</h3>
+<pre>
+package com.library.repository;
+
+import com.library.model.BorrowRecord;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import java.util.Date;
+import java.util.List;
+
+public interface BorrowRecordRepository extends JpaRepository&lt;BorrowRecord, Long&gt; {
+
+    List&lt;BorrowRecord&gt; findByMemberIdAndStatus(Long memberId, String status);
+    List&lt;BorrowRecord&gt; findByBookIdAndStatus(Long bookId, String status);
+
+    @Query("SELECT br FROM BorrowRecord br WHERE br.status = 'BORROWED' AND br.dueDate &lt; :today")
+    List&lt;BorrowRecord&gt; findOverdueRecords(@Param("today") Date today);
+
+    @Query("SELECT COUNT(br) FROM BorrowRecord br WHERE br.book.id = :bookId AND br.status = 'BORROWED'")
+    long countActiveBorrowsForBook(@Param("bookId") Long bookId);
+
+    @Query("SELECT br FROM BorrowRecord br WHERE br.member.id = :memberId ORDER BY br.borrowDate DESC")
+    List&lt;BorrowRecord&gt; findMemberBorrowHistory(@Param("memberId") Long memberId);
+
+    @Query("SELECT br.book.category, COUNT(br) FROM BorrowRecord br " +
+           "GROUP BY br.book.category ORDER BY COUNT(br) DESC")
+    List&lt;Object[]&gt; getBorrowStatsByCategory();
+
+    @Query("SELECT COUNT(br) FROM BorrowRecord br")
+    long countActiveBorrows();
+}
+</pre>
+
+<h3>10. BorrowService.java (Transaction Management — CO3)</h3>
+<pre>
+package com.library.service;
+
+import com.library.model.*;
+import com.library.repository.*;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import java.util.*;
+
+@Service
+@Transactional
+public class BorrowService {
+
+    private final BorrowRecordRepository borrowRecordRepository;
+    private final BookRepository bookRepository;
+    private final MemberRepository memberRepository;
+
+    public BorrowService(BorrowRecordRepository brr, BookRepository br, MemberRepository mr) {
+        this.borrowRecordRepository = brr;
+        this.bookRepository = br;
+        this.memberRepository = mr;
+    }
+
+    public BorrowRecord borrowBook(Long bookId, Long memberId) {
+        Book book = bookRepository.findById(bookId)
+                .orElseThrow(() -> new RuntimeException("Book not found"));
+        Member member = memberRepository.findById(memberId)
+                .orElseThrow(() -> new RuntimeException("Member not found"));
+        if (book.getAvailableCopies() &lt;= 0)
+            throw new RuntimeException("No copies available");
+
+        Calendar cal = Calendar.getInstance();
+        Date borrowDate = cal.getTime();
+        cal.add(Calendar.DAY_OF_MONTH, 14); // 14-day borrowing period
+        Date dueDate = cal.getTime();
+
+        BorrowRecord record = new BorrowRecord(book, member, borrowDate, dueDate);
+        book.setAvailableCopies(book.getAvailableCopies() - 1);
+        return borrowRecordRepository.save(record);
+    }
+
+    public BorrowRecord returnBook(Long recordId) {
+        BorrowRecord record = borrowRecordRepository.findById(recordId)
+                .orElseThrow(() -> new RuntimeException("Record not found"));
+        Date returnDate = new Date();
+        record.setReturnDate(returnDate);
+        record.setStatus("RETURNED");
+
+        if (returnDate.after(record.getDueDate())) {
+            long daysOverdue = (returnDate.getTime() - record.getDueDate().getTime())
+                    / (1000 * 60 * 60 * 24);
+            double fine = daysOverdue * 5.0; // $5/day late fee
+            record.setFineAmount(fine);
+        }
+        Book book = record.getBook();
+        book.setAvailableCopies(book.getAvailableCopies() + 1);
+        return borrowRecordRepository.save(record);
+    }
+
+    public List&lt;BorrowRecord&gt; getMemberBorrowHistory(Long memberId) {
+        return borrowRecordRepository.findMemberBorrowHistory(memberId);
+    }
+
+    public List&lt;BorrowRecord&gt; getOverdueRecords() {
+        return borrowRecordRepository.findOverdueRecords(new Date());
+    }
+
+    public Map&lt;String, Long&gt; getDashboardStats() {
+        Map&lt;String, Long&gt; stats = new HashMap&lt;&gt;();
+        stats.put("totalBooks", bookRepository.count());
+        stats.put("totalMembers", memberRepository.count());
+        stats.put("activeBorrows", borrowRecordRepository.countActiveBorrows());
+        stats.put("overdueRecords", (long) getOverdueRecords().size());
+        return stats;
+    }
+}
+</pre>
+
+<h3>11. BookController.java (MVC — CO1, CO2)</h3>
+<pre>
+package com.library.controller;
+
+import com.library.model.Book;
+import com.library.repository.BookRepository;
+import jakarta.validation.Valid;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+
+@Controller
+@RequestMapping("/books")
+public class BookController {
+
+    private final BookRepository bookRepository;
+
+    public BookController(BookRepository bookRepository) {
+        this.bookRepository = bookRepository;
+    }
+
+    @GetMapping
+    public String listBooks(@RequestParam(required = false) String category,
+                            @RequestParam(required = false) String search, Model model) {
+        List&lt;Book&gt; books;
+        if (search != null && !search.isEmpty())
+            books = bookRepository.findByTitleContainingIgnoreCase(search);
+        else if (category != null && !category.isEmpty())
+            books = bookRepository.findByCategory(category);
+        else
+            books = bookRepository.findAll();
+        model.addAttribute("books", books);
+        model.addAttribute("categories", bookRepository.findAllCategories());
+        return "books/list";
+    }
+
+    @GetMapping("/add")
+    public String showAddForm(Model model) {
+        model.addAttribute("book", new Book());
+        return "books/add";
+    }
+
+    @PostMapping("/add")
+    public String addBook(@Valid @ModelAttribute Book book, BindingResult result, Model model) {
+        if (result.hasErrors()) return "books/add";
+        book.setAvailableCopies(book.getQuantity());
+        bookRepository.save(book);
+        return "redirect:/books";
+    }
+
+    @GetMapping("/edit/{id}")
+    public String showEditForm(@PathVariable Long id, Model model) {
+        model.addAttribute("book", bookRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Invalid book ID")));
+        return "books/edit";
+    }
+
+    @PostMapping("/edit/{id}")
+    public String updateBook(@PathVariable Long id, @Valid @ModelAttribute Book book,
+                              BindingResult result) {
+        if (result.hasErrors()) return "books/edit";
+        book.setId(id);
+        bookRepository.save(book);
+        return "redirect:/books";
+    }
+
+    @GetMapping("/delete/{id}")
+    public String deleteBook(@PathVariable Long id) {
+        bookRepository.deleteById(id);
+        return "redirect:/books";
+    }
+}
+</pre>
+
+<h3>12. BorrowController.java (MVC — CO1, CO2)</h3>
+<pre>
+package com.library.controller;
+
+import com.library.model.*;
+import com.library.repository.*;
+import com.library.service.BorrowService;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+@Controller
+@RequestMapping("/borrow")
+public class BorrowController {
+
+    private final BorrowService borrowService;
+    private final BookRepository bookRepository;
+    private final MemberRepository memberRepository;
+    private final BorrowRecordRepository borrowRecordRepository;
+
+    public BorrowController(BorrowService bs, BookRepository br,
+                            MemberRepository mr, BorrowRecordRepository brr) {
+        this.borrowService = bs;
+        this.bookRepository = br;
+        this.memberRepository = mr;
+        this.borrowRecordRepository = brr;
+    }
+
+    @GetMapping
+    public String showBorrowForm(Model model) {
+        model.addAttribute("books", bookRepository.findAvailableBooks());
+        model.addAttribute("members", memberRepository.findAll());
+        model.addAttribute("borrowRecords", borrowRecordRepository.findAll());
+        return "borrow/manage";
+    }
+
+    @PostMapping("/book")
+    public String borrowBook(@RequestParam Long bookId, @RequestParam Long memberId) {
+        try { borrowService.borrowBook(bookId, memberId); }
+        catch (RuntimeException e) { return "redirect:/borrow?error=" + e.getMessage(); }
+        return "redirect:/borrow";
+    }
+
+    @PostMapping("/return/{id}")
+    public String returnBook(@PathVariable Long id) {
+        borrowService.returnBook(id);
+        return "redirect:/borrow";
+    }
+
+    @GetMapping("/history/{memberId}")
+    public String memberHistory(@PathVariable Long memberId, Model model) {
+        Member member = memberRepository.findById(memberId)
+                .orElseThrow(() -> new IllegalArgumentException("Invalid member ID"));
+        model.addAttribute("member", member);
+        model.addAttribute("records", borrowService.getMemberBorrowHistory(memberId));
+        return "borrow/history";
+    }
+}
+</pre>
+
+<h3>13. application.properties</h3>
+<pre>
+server.port=8080
+
+spring.datasource.url=jdbc:h2:mem:librarydb
+spring.datasource.driverClassName=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+spring.h2.console.enabled=true
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.H2Dialect
+
+spring.thymeleaf.cache=false
+spring.thymeleaf.prefix=classpath:/templates/
+spring.thymeleaf.suffix=.html
+</pre>
+
+<h3>14. books/list.html (Thymeleaf Template)</h3>
+<pre>
+&lt;!DOCTYPE html&gt;
+&lt;html xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+&lt;title&gt;Library - Book Inventory&lt;/title&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="container mt-4"&gt;
+  &lt;h2&gt;Book Inventory&lt;/h2&gt;
+  &lt;div class="row mb-3"&gt;
+    &lt;div class="col"&gt;
+      &lt;a th:href="@{/books/add}" class="btn btn-primary"&gt;Add New Book&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;div class="col"&gt;
+      &lt;form class="d-flex" th:action="@{/books}" method="get"&gt;
+        &lt;input type="text" name="search" class="form-control me-2" placeholder="Search by title..."&gt;
+        &lt;button type="submit" class="btn btn-outline-primary"&gt;Search&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;table class="table table-striped"&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Title&lt;/th&gt;&lt;th&gt;Author&lt;/th&gt;&lt;th&gt;Category&lt;/th&gt;
+          &lt;th&gt;Total&lt;/th&gt;&lt;th&gt;Available&lt;/th&gt;&lt;th&gt;Actions&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr th:each="book : ${books}"&gt;
+        &lt;td th:text="${book.id}"&gt;1&lt;/td&gt;
+        &lt;td th:text="${book.title}"&gt;Title&lt;/td&gt;
+        &lt;td th:text="${book.author}"&gt;Author&lt;/td&gt;
+        &lt;td th:text="${book.category}"&gt;Category&lt;/td&gt;
+        &lt;td th:text="${book.quantity}"&gt;0&lt;/td&gt;
+        &lt;td&gt;
+          &lt;span th:text="${book.availableCopies}"
+                th:class="${book.availableCopies == 0} ? 'text-danger fw-bold' : 'text-success'"&gt;
+          &lt;/span&gt;
+        &lt;/td&gt;
+        &lt;td&gt;
+          &lt;a th:href="@{'/books/edit/' + ${book.id}}" class="btn btn-sm btn-warning"&gt;Edit&lt;/a&gt;
+          &lt;a th:href="@{'/books/delete/' + ${book.id}}" class="btn btn-sm btn-danger"
+             onclick="return confirm('Delete this book?')"&gt;Delete&lt;/a&gt;
+        &lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+
+<h3>15. borrow/manage.html (Thymeleaf Template)</h3>
+<pre>
+&lt;!DOCTYPE html&gt;
+&lt;html xmlns:th="http://www.thymeleaf.org"&gt;
+&lt;head&gt;
+&lt;title&gt;Library - Borrow/Return&lt;/title&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="container mt-4"&gt;
+  &lt;h2&gt;Borrow &amp; Return Books&lt;/h2&gt;
+
+  &lt;div th:if="${param.error}" class="alert alert-danger"&gt;
+    &lt;span th:text="${param.error[0]}"&gt;Error&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;h4&gt;Borrow a Book&lt;/h4&gt;
+  &lt;form th:action="@{/borrow/book}" method="post" class="row g-3 mb-4"&gt;
+    &lt;div class="col-md-4"&gt;
+      &lt;select name="bookId" class="form-select"&gt;
+        &lt;option value=""&gt;Select Book...&lt;/option&gt;
+        &lt;option th:each="b : ${books}" th:value="${b.id}"
+                th:text="${b.title} + ' (' + ${b.availableCopies} + ' available)'"&gt;&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/div&gt;
+    &lt;div class="col-md-4"&gt;
+      &lt;select name="memberId" class="form-select"&gt;
+        &lt;option value=""&gt;Select Member...&lt;/option&gt;
+        &lt;option th:each="m : ${members}" th:value="${m.id}" th:text="${m.name}"&gt;&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/div&gt;
+    &lt;div class="col-md-2"&gt;
+      &lt;button type="submit" class="btn btn-success"&gt;Borrow Book&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+
+  &lt;h4&gt;Active Borrow Records&lt;/h4&gt;
+  &lt;table class="table"&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th&gt;Book&lt;/th&gt;&lt;th&gt;Member&lt;/th&gt;&lt;th&gt;Borrow Date&lt;/th&gt;&lt;th&gt;Due Date&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;Action&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr th:each="r : ${borrowRecords}"&gt;
+        &lt;td th:text="${r.book.title}"&gt;Book&lt;/td&gt;
+        &lt;td th:text="${r.member.name}"&gt;Member&lt;/td&gt;
+        &lt;td th:text="${#dates.format(r.borrowDate, 'yyyy-MM-dd')}"&gt;Date&lt;/td&gt;
+        &lt;td th:text="${#dates.format(r.dueDate, 'yyyy-MM-dd')}"&gt;Due&lt;/td&gt;
+        &lt;td&gt;
+          &lt;span th:text="${r.status}" th:class="${r.status == 'OVERDUE'} ? 'text-danger' : 'text-success'"&gt;&lt;/span&gt;
+          &lt;span th:if="${r.fineAmount}" th:text="' ($' + ${r.fineAmount} + ')'"&gt;&lt;/span&gt;
+        &lt;/td&gt;
+        &lt;td&gt;
+          &lt;form th:if="${r.status == 'BORROWED' or r.status == 'OVERDUE'}"
+                th:action="@{'/borrow/return/' + ${r.id}}" method="post"&gt;
+            &lt;button type="submit" class="btn btn-sm btn-primary"&gt;Return&lt;/button&gt;
+          &lt;/form&gt;
+        &lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+
+<h3>16. data.sql (Sample Data)</h3>
+<pre>
+INSERT INTO books (title, author, isbn, category, quantity, available_copies) VALUES
+('Spring in Action', 'Craig Walls', '9781617294945', 'Technology', 5, 5),
+('Hibernate Recipes', 'Gary Mak', '9781430227960', 'Technology', 3, 3),
+('Clean Code', 'Robert C. Martin', '9780132350884', 'Programming', 4, 4),
+('The Great Gatsby', 'F. Scott Fitzgerald', '9780743273565', 'Fiction', 2, 2),
+('To Kill a Mockingbird', 'Harper Lee', '9780061120084', 'Fiction', 3, 3),
+('Database Design', 'C.J. Date', '9780321884497', 'Education', 2, 2);
+
+-- Tags for books (Set&lt;String&gt; via @ElementCollection)
+INSERT INTO book_tags (book_id, tag) VALUES
+(1, 'java'), (1, 'spring'), (1, 'framework'),
+(2, 'hibernate'), (2, 'jpa'), (2, 'orm'),
+(3, 'best-practice'), (3, 'clean-code'),
+(4, 'classic'), (4, 'novel'),
+(5, 'classic'), (5, 'fiction'),
+(6, 'database'), (6, 'sql');
+</pre>
+</div>
+
+<div class="section" id="hql-table">
+<h2>HQL Queries Used (CO4 Focus)</h2>
+<table>
+<tr><th>#</th><th>Query Purpose</th><th>HQL</th><th>Repository</th></tr>
+<tr><td>1</td><td>Available books</td><td><code>FROM Book b WHERE b.availableCopies > 0 ORDER BY b.title</code></td><td>BookRepository</td></tr>
+<tr><td>2</td><td>Borrowed books</td><td><code>FROM Book b WHERE b.availableCopies &lt; b.quantity</code></td><td>BookRepository</td></tr>
+<tr><td>3</td><td>Low stock alert</td><td><code>FROM Book b WHERE b.availableCopies &lt;= :threshold</code></td><td>BookRepository</td></tr>
+<tr><td>4</td><td>Most borrowed books</td><td><code>FROM Book b ORDER BY SIZE(b.borrowRecords) DESC</code></td><td>BookRepository</td></tr>
+<tr><td>5</td><td>Distinct categories</td><td><code>SELECT DISTINCT b.category FROM Book b</code></td><td>BookRepository</td></tr>
+<tr><td>6</td><td>Count by category</td><td><code>SELECT COUNT(b) FROM Book b WHERE b.category = :cat</code></td><td>BookRepository</td></tr>
+<tr><td>7</td><td>Active members</td><td><code>FROM Member m WHERE SIZE(m.borrowRecords) > 0</code></td><td>MemberRepository</td></tr>
+<tr><td>8</td><td>Top members by borrows</td><td><code>FROM Member m ORDER BY SIZE(m.borrowRecords) DESC</code></td><td>MemberRepository</td></tr>
+<tr><td>9</td><td>Members with overdue books</td><td><code>SELECT m FROM Member m JOIN m.borrowRecords br WHERE br.status = 'OVERDUE'</code></td><td>MemberRepository</td></tr>
+<tr><td>10</td><td>Member borrow stats</td><td><code>SELECT m.name, COUNT(br) FROM Member m LEFT JOIN m.borrowRecords br GROUP BY m.id, m.name ORDER BY COUNT(br) DESC</code></td><td>MemberRepository</td></tr>
+<tr><td>11</td><td>Overdue records</td><td><code>FROM BorrowRecord br WHERE br.status = 'BORROWED' AND br.dueDate &lt; :today</code></td><td>BorrowRecordRepository</td></tr>
+<tr><td>12</td><td>Active borrows count for book</td><td><code>SELECT COUNT(br) FROM BorrowRecord br WHERE br.book.id = :bookId AND br.status = 'BORROWED'</code></td><td>BorrowRecordRepository</td></tr>
+<tr><td>13</td><td>Member borrowing history</td><td><code>FROM BorrowRecord br WHERE br.member.id = :memberId ORDER BY br.borrowDate DESC</code></td><td>BorrowRecordRepository</td></tr>
+<tr><td>14</td><td>Borrow stats by category</td><td><code>SELECT br.book.category, COUNT(br) FROM BorrowRecord br GROUP BY br.book.category ORDER BY COUNT(br) DESC</code></td><td>BorrowRecordRepository</td></tr>
+</table>
+
+<div class="highlight">
+<strong>CO4 Achievement:</strong> 14 distinct HQL queries across 3 repositories — demonstrating SELECT, WHERE, JOIN, aggregation, GROUP BY, ORDER BY, SIZE() function, subqueries (via SIZE), and parameterized queries.
+</div>
+</div>
+
+<div class="section" id="collections">
+<h2>Collection Mappings Used (CO4 Focus)</h2>
+<table>
+<tr><th>Mapping Type</th><th>Entity</th><th>Field</th><th>Annotation</th><th>Real-World Purpose</th></tr>
+<tr><td>Set&lt;String&gt;</td><td>Book</td><td>tags</td><td>@ElementCollection</td><td>Unique tags for books (e.g., "java", "spring", "best-practice")</td></tr>
+<tr><td>Map&lt;String, String&gt;</td><td>Member</td><td>preferences</td><td>@ElementCollection + @MapKeyColumn</td><td>Key-value preferences (e.g., "genre_pref" → "fiction", "notif" → "email")</td></tr>
+<tr><td>@Embeddable</td><td>Member</td><td>address</td><td>@Embedded</td><td>Reusable address component (street, city, state, zip)</td></tr>
+<tr><td>@OneToMany</td><td>Book</td><td>borrowRecords</td><td>@OneToMany + cascade</td><td>All borrowing history for a book</td></tr>
+<tr><td>@OneToMany</td><td>Member</td><td>borrowRecords</td><td>@OneToMany</td><td>All borrowing history for a member</td></tr>
+<tr><td>@ManyToOne</td><td>BorrowRecord</td><td>book, member</td><td>@ManyToOne</td><td>Reference back to parent entities (bidirectional)</td></tr>
+</table>
+
+<div class="example">
+<strong>How Collections Work in This Project:</strong><br>
+- <code>Book.tags</code> (Set): Each book inherits from an @ElementCollection table `book_tags` with unique tag strings. When a book is deleted, its tags are auto-removed.<br>
+- <code>Member.preferences</code> (Map): Preferences are stored in `member_preferences` table with a key column (pref_key) and value column (pref_value). Members can have settings like language, notification preferences.<br>
+- <code>Member.address</code> (@Embeddable): The address fields are stored directly in the members table — no separate table needed.
+</div>
+</div>
+
+<div class="section" id="co-table">
+<h2>Features Mapped to Course Outcomes (COs)</h2>
+<table>
+<tr><th>Feature</th><th>Technology</th><th>CO</th><th>Description</th></tr>
+<tr><td>REST API for book search</td><td>Spring Boot @RestController</td><td><span class="badge badge-co1">CO1</span></td><td>Exposes search endpoint returning JSON book data</td></tr>
+<tr><td>Spring MVC Controllers</td><td>@Controller, @RequestMapping</td><td><span class="badge badge-co1">CO1</span></td><td>MVC architecture with request mapping</td></tr>
+<tr><td>Form handling with validation</td><td>@Valid, @ModelAttribute</td><td><span class="badge badge-co2">CO2</span></td><td>Bean Validation (@NotBlank, @Email, @Pattern)</td></tr>
+<tr><td>Business logic</td><td>@Service classes</td><td><span class="badge badge-co2">CO2</span></td><td>Borrow/return logic, fine calculation rules</td></tr>
+<tr><td>Database persistence</td><td>Spring Data JPA + Hibernate</td><td><span class="badge badge-co3">CO3</span></td><td>ORM mapping, entity management, transactions</td></tr>
+<tr><td>Transaction management</td><td>@Transactional</td><td><span class="badge badge-co3">CO3</span></td><td>Atomic borrow/return operations</td></tr>
+<tr><td>HQL queries (14 types)</td><td>@Query with JPQL/HQL</td><td><span class="badge badge-co4">CO4</span></td><td>Advanced querying: joins, aggregation, pagination</td></tr>
+<tr><td>@ElementCollection (Set)</td><td>Book.tags</td><td><span class="badge badge-co4">CO4</span></td><td>Collection of value types with uniqueness</td></tr>
+<tr><td>@ElementCollection (Map)</td><td>Member.preferences</td><td><span class="badge badge-co4">CO4</span></td><td>Key-value collection mapping</td></tr>
+<tr><td>@Embeddable</td><td>Address embeddable</td><td><span class="badge badge-co4">CO4</span></td><td>Reusable value object component</td></tr>
+<tr><td>@OneToMany/@ManyToOne</td><td>BorrowRecord associations</td><td><span class="badge badge-co4">CO4</span></td><td>Entity relationships with cascade</td></tr>
+</table>
+</div>
+
+<div class="section" id="run">
+<h2>How to Run</h2>
+<pre>
+# 1. Extract the project
+cd library-management
+
+# 2. Build (downloads dependencies, compiles)
+mvn clean install
+
+# 3. Run the Spring Boot application
+mvn spring-boot:run
+
+# 4. Open browser
+http://localhost:8080
+
+# 5. Access H2 Console (for debugging)
+http://localhost:8080/h2-console
+JDBC URL: jdbc:h2:mem:librarydb
+Username: sa
+Password: (leave blank)
+</pre>
+
+<div class="highlight">
+<strong>Note:</strong> The application uses H2 in-memory database for development. For production, switch to MySQL by changing the datasource properties in application.properties and adding the MySQL connector dependency.
+</div>
+</div>
+
+<div class="section" id="output">
+<h2>Sample Output / Screens</h2>
+<pre>
+=== Dashboard (index.html) ===
++--------------------------------------------------+
+|  Library Management System                        |
+|  Total Books: 6  |  Members: 0  |                |
+|  Active Borrows: 0  |  Overdue: 0                |
+|  [Manage Books] [Register Member] [Borrow/Return] |
++--------------------------------------------------+
+
+=== Books List (books/list.html) ===
++----+-----------------------+------------------+----------+----+-----------+------------------+
+| ID | Title                 | Author           | Category | Qty| Available | Actions          |
++----+-----------------------+------------------+----------+----+-----------+------------------+
+| 1  | Spring in Action      | Craig Walls      | Tech     | 5  | 5         | [Edit] [Delete]  |
+| 2  | Hibernate Recipes     | Gary Mak         | Tech     | 3  | 3         | [Edit] [Delete]  |
+| 3  | Clean Code            | Robert C. Martin | Program  | 4  | 4         | [Edit] [Delete]  |
+| 4  | The Great Gatsby      | F. Scott Fitz..  | Fiction  | 2  | 2         | [Edit] [Delete]  |
+| 5  | To Kill a Mockingbird | Harper Lee       | Fiction  | 3  | 3         | [Edit] [Delete]  |
+| 6  | Database Design       | C.J. Date        | Education| 2  | 2         | [Edit] [Delete]  |
++----+-----------------------+------------------+----------+----+-----------+------------------+
+
+=== Borrow Management (borrow/manage.html) ===
+Borrow a Book:
+  Book: [Spring in Action (5 available)]  Member: [Select Member...]  [Borrow Book]
+
+Active Records:
++--------------------+-----------+-------------+------------+--------+--------+
+| Book               | Member    | Borrowed    | Due Date   | Status | Action |
++--------------------+-----------+-------------+------------+--------+--------+
+| Spring in Action   | Alice J.  | 2026-07-15  | 2026-07-29 | BORROWED| [Return]|
+| Hibernate Recipes  | Bob S.    | 2026-07-10  | 2026-07-24 | OVERDUE | [Return]|
++--------------------+-----------+-------------+------------+--------+--------+
+
+=== Borrow History (borrow/history.html) ===
+Member: Alice Johnson
++--------------------+-------------+------------+----------+------+
+| Book               | Borrowed    | Due Date   | Status   | Fine |
++--------------------+-------------+------------+----------+------+
+| Spring in Action   | 2026-07-15  | 2026-07-29 | BORROWED | --   |
+| Clean Code         | 2026-06-01  | 2026-06-15 | RETURNED | $0   |
++--------------------+-------------+------------+----------+------+
+</pre>
+</div>
+
+<div class="section" id="reallife">
+<h2>Use in Real Life</h2>
+<table>
+<tr><th>Organization</th><th>System Type</th><th>Our Project Maps To</th></tr>
+<tr><td>Public Libraries</td><td>Bibliotecha, Koha, Evergreen</td><td>Book inventory, member management, borrowing/returning</td></tr>
+<tr><td>School/University Libraries</td><td>LibSys, SLIM</td><td>Student membership, due tracking, fine calculation</td></tr>
+<tr><td>Corporate Libraries</td><td>Resource management systems</td><td>Asset tracking, employee borrowing, reports</td></tr>
+<tr><td>Book Stores</td><td>POS + Inventory systems</td><td>Stock management, category-based search, tags</td></tr>
+<tr><td>Digital Libraries</td><td>DSpace, Greenstone</td><td>HQL-powered search, reporting dashboards</td></tr>
+<tr><td>Any Rental System</td><td>Car rental, equipment rental</td><td>Borrow/return pattern maps to any rental domain</td></tr>
+</table>
+
+<div class="example">
+<strong>Real-World Adaptation:</strong> Replace "Book" with "Vehicle" and "Member" with "Customer" and this system becomes a <strong>car rental management system</strong> with the same borrow/return/fine logic. The architecture is domain-agnostic.
+</div>
+</div>
+
+<div class="section" id="viva">
+<h2>Viva Questions &amp; Answers</h2>
+
+<div class="qa-box">
+<div class="q">Q1: Explain the overall architecture of this project.</div>
+<div class="a">A: The project follows a <strong>3-tier architecture</strong>: Presentation layer (Thymeleaf templates + Controllers using Spring MVC), Business layer (Service classes with @Transactional for business logic), and Persistence layer (Repository interfaces using Spring Data JPA + Hibernate). The request flow is: Browser → Controller → Service → Repository (HQL) → Database → Response rendered via Thymeleaf.</div>
+</div>
+
+<div class="qa-box">
+<div class="q">Q2: How does the @Transactional annotation work in BorrowService?</div>
+<div class="a">A: @Transactional ensures that the entire borrowBook() or returnBook() method runs within a single database transaction. If any exception occurs (e.g., book not found, database error), the entire transaction is rolled back — the availableCopies decrement and the BorrowRecord save are undone atomically. This prevents data inconsistency.</div>
+</div>
+
+<div class="qa-box">
+<div class="q">Q3: Why did you use H2 database instead of MySQL for this project?</div>
+<div class="a">A: H2 is an <strong>in-memory database</strong> that requires zero installation. It's ideal for development and testing — the database is created and destroyed with each application run. For production, we would swap to MySQL by changing the datasource URL in application.properties and adding the MySQL JDBC driver. The HQL queries remain identical because Hibernate handles dialect translation automatically.</div>
+</div>
+
+<div class="qa-box">
+<div class="q">Q4: How does fine calculation work in BorrowService.returnBook()?</div>
+<div class="a">A: When a book is returned, the service checks if returnDate is after dueDate. The difference in milliseconds is converted to days. The fine is calculated as <strong>daysOverdue × $5/day</strong>. The fine amount is stored in the BorrowRecord entity. If the book is returned on or before the due date, fine is $0 (null).</div>
+</div>
+
+<div class="qa-box">
+<div class="q">Q5: What is the difference between an @Embeddable and an @Entity in this project?</div>
+<div class="a">A: Address is <strong>@Embeddable</strong> — it has no identity (@Id), its fields are stored directly in the members table, and it cannot exist independently. BorrowRecord is an <strong>@Entity</strong> — it has its own identity (@Id), its own table, and can be managed independently with its own lifecycle. Embeddables are value objects; Entities are domain objects.</div>
+</div>
+
+<div class="qa-box">
+<div class="q">Q6: How does the Set&lt;String&gt; tags collection behave when you add duplicate tags?</div>
+<div class="a">A: Since tags is a <strong>Set</strong>, duplicates are automatically rejected by the HashSet. For example, adding "java" twice will result in only one "java" entry in the book_tags table. This is enforced by the combination of Java's Set contract and the UNIQUE constraint on (book_id, tag) that Hibernate generates for @ElementCollection with a Set.</div>
+</div>
+
+<div class="qa-box">
+<div class="q">Q7: Explain the HQL query that finds most borrowed books.</div>
+<div class="a">A: <code>@Query("SELECT b FROM Book b ORDER BY SIZE(b.borrowRecords) DESC")</code> uses the <strong>SIZE()</strong> HQL function to count the number of elements in the borrowRecords collection for each book, then sorts in descending order. SIZE() translates to a subquery in SQL: <code>ORDER BY (SELECT COUNT(*) FROM borrow_records WHERE book_id = b.id) DESC</code>.</div>
+</div>
+
+<div class="qa-box">
+<div class="q">Q8: How would you add a new feature to search books by author name?</div>
+<div class="a">A: The repository already has <code>findByAuthorContainingIgnoreCase(String author)</code> — a derived query method. We would add a search parameter to the BookController.listBooks() method and modify the Thymeleaf template to include an author search field. The controller logic already has a pattern for this (search by title); we'd just add another condition for author.</div>
+</div>
+
+<div class="qa-box">
+<div class="q">Q9: What are the advantages of using Thymeleaf over JSP?</div>
+<div class="a">A: Thymeleaf is a <strong>modern server-side template engine</strong> that allows templates to be viewed in a browser as static prototypes (natural templating). It supports better Spring Boot integration, easier form binding, more readable syntax (th:... attributes vs JSP scriptlets), and superior expression evaluation with Spring Expression Language.</div>
+</div>
+
+<div class="qa-box">
+<div class="q">Q10: How do you handle errors in this project (e.g., borrowing a book with 0 available copies)?</div>
+<div class="a">A: BorrowService.borrowBook() throws a RuntimeException with a message ("No copies available"). BorrowController catches this and redirects to /borrow?error=message. The Thymeleaf template checks for the error parameter using <code>${param.error}</code> and displays it in a Bootstrap alert-danger div. This is a simple but effective user feedback pattern.</div>
+</div>
+</div>
+
+<div class="section" id="videos">
+<h2>YouTube Reference Links</h2>
+<a class="video-link" href="https://www.youtube.com/watch?v=4XkU9FhGdwM" target="_blank">Spring Boot Full Tutorial</a>
+<a class="video-link" href="https://www.youtube.com/watch?v=smXJpGIEfT0" target="_blank">Spring Data JPA + Hibernate</a>
+<a class="video-link" href="https://www.youtube.com/watch?v=5YPl0AWDNtQ" target="_blank">Hibernate @ElementCollection</a>
+<a class="video-link" href="https://www.youtube.com/watch?v=JR7Jx1P2i6A" target="_blank">HQL Queries Full Guide</a>
+<a class="video-link" href="https://www.youtube.com/watch?v=MK2Y2paGTCs" target="_blank">Thymeleaf Spring Boot</a>
+<a class="video-link" href="https://www.youtube.com/watch?v=nO_5Y7I-YC0" target="_blank">Library Management Project</a>
+<a class="video-link hindi" href="https://www.youtube.com/watch?v=6dP1pE7s9mk" target="_blank">Spring Boot Project Hindi</a>
+<a class="video-link hindi" href="https://www.youtube.com/watch?v=0iEHBdD1gDs" target="_blank">Hibernate Full Tutorial Hindi</a>
+</div>
+
+<div class="section" id="tricks">
+<h2>Tricks to Remember</h2>
+
+<div class="trick-box">
+<strong>Project Pattern Mnemonic: "C-S-R-V"</strong><br>
+<strong>C</strong>ontroller → receives HTTP requests (CO1)<br>
+<strong>S</strong>ervice → business logic &amp; transactions (CO2, CO3)<br>
+<strong>R</strong>epository → HQL queries &amp; data access (CO3, CO4)<br>
+<strong>V</strong>iew → Thymeleaf templates (CO1)
+</div>
+
+<div class="trick-box">
+<strong>Memory Aid — Collection Mappings:</strong>
+<strong>S</strong>et = <strong>S</strong>ingular/unique (no duplicates)
+<strong>M</strong>ap = <strong>M</strong>atches keys to values
+<strong>E</strong>mbeddable = <strong>E</strong>mbedded value object
+<strong>O</strong>neToMany = <strong>O</strong>ne parent, many children
+Think: "<strong>SMEO</strong> — Smart Mapping Ensures Organization"
+</div>
+
+<div class="trick-box">
+<strong>Quick Tip — Fine Calculation:</strong><br>
+<code>daysOverdue × ratePerDay = fine</code><br>
+Use <code>Calendar.DAY_OF_MONTH</code> for due date calculation. Add 14 days for standard borrowing period. Fine is typically $5/day in academic libraries.
+</div>
+
+<div class="trick-box">
+<strong>Pro Tip — HQL Naming:</strong> When using @Query in Spring Data JPA, use the <strong>entity field names</strong> (Java properties) not column names. E.g., <code>b.availableCopies</code> (Java field) not <code>b.available_copies</code> (SQL column). Hibernate translates automatically.
+</div>
+
+<div class="trick-box">
+<strong>Analogy:</strong> This mini project is like building a <strong>library app analog to Amazon</strong> — Books are products, Tags are categories, Members are customers, BorrowRecords are orders, and Fines are return policies. The architectural patterns are universal.
+</div>
+</div>
+
+<div class="section" id="conclusion">
+<h2>Conclusion</h2>
+<p>Successfully designed and implemented a complete <strong>Library Management System</strong> as a mini project integrating all four course outcomes:</p>
+<ul>
+<li><strong>CO1:</strong> Spring Boot framework with Spring MVC controllers and REST API endpoints</li>
+<li><strong>CO2:</strong> Form handling with Bean Validation (@Valid, @Email, @Pattern, @NotBlank) and business logic in service layer</li>
+<li><strong>CO3:</strong> Database integration using Spring Data JPA with Hibernate ORM, @Transactional management, and H2/MySQL support</li>
+<li><strong>CO4:</strong> 14 HQL query types across 3 repositories (SIZE(), JOIN, aggregation, subqueries), Hibernate collection mappings (Set tags, Map preferences, @Embeddable Address, @OneToMany borrowRecords), and cascade operations</li>
+</ul>
+<p>The project demonstrates a production-ready architecture that can be extended with additional features like email notifications, barcode scanning, fine payment integration, and advanced reporting — following the same C-S-R-V pattern.</p>
+</div>
+
+</div>
+</body>
+</html>

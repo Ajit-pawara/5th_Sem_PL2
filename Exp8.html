@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 8 - Login/Logout System using Struts Validation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #e2e8f0;
+            line-height: 1.7;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+        h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        h2 {
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 30px 0 15px 0;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 8px;
+        }
+        h3 {
+            font-size: 1.2rem;
+            color: #93c5fd;
+            margin: 20px 0 10px 0;
+        }
+        p { color: #cbd5e1; margin-bottom: 12px; }
+        .header {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+        }
+        .header p { margin-bottom: 4px; color: #94a3b8; }
+        .header strong { color: #e2e8f0; }
+        .meta-badge {
+            display: inline-block;
+            background: #1e40af;
+            color: #bfdbfe;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 8px;
+        }
+        .section-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 15px 0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th {
+            background: #1e40af;
+            color: #bfdbfe;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            border: 1px solid #334155;
+            padding: 10px 15px;
+            color: #cbd5e1;
+        }
+        tr:nth-child(even) { background: #0f172a; }
+        tr:nth-child(odd) { background: #1e293b; }
+        pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 18px;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            border: 1px solid #334155;
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+        code {
+            background: #1e293b;
+            color: #f472b6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        pre code {
+            background: transparent;
+            color: #e2e8f0;
+            padding: 0;
+            border-radius: 0;
+        }
+        .example {
+            border-left: 4px solid #22c55e;
+            background: #0f172a;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .example strong { color: #86efac; }
+        .highlight {
+            border-left: 4px solid #f59e0b;
+            background: #0f172a;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .highlight strong { color: #fcd34d; }
+        .hack {
+            border-left: 4px solid #ef4444;
+            background: #0f172a;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .hack strong { color: #fca5a5; }
+        .qa {
+            border-left: 4px solid #6366f1;
+            background: #0f172a;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .qa strong { color: #a5b4fc; }
+        .trick-box {
+            border: 2px solid #f59e0b;
+            background: #0f172a;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+        }
+        .trick-box strong { color: #fcd34d; }
+        .video-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: #e0e7ff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin: 6px 8px 6px 0;
+            font-weight: 500;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+        }
+        .video-link.hindi {
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+        }
+        .video-link.hindi:hover {
+            box-shadow: 0 6px 20px rgba(168,85,247,0.4);
+        }
+        ul, ol { padding-left: 25px; margin: 10px 0; color: #cbd5e1; }
+        li { margin-bottom: 6px; }
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            h1 { font-size: 1.5rem; }
+            h2 { font-size: 1.3rem; }
+            .section-card, .header { padding: 18px; }
+            table { font-size: 0.85rem; }
+            th, td { padding: 8px 10px; }
+            pre { font-size: 0.8rem; padding: 12px; }
+        }
+        .co-tag {
+            display: inline-block;
+            background: #065f46;
+            color: #6ee7b7;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>Experiment 8: Create a Login and Logout System Using Struts Validation Framework</h1>
+        <p><strong>Course:</strong> IT3508 – Programming Lab II</p>
+        <p><span class="meta-badge">CO3</span> Design and develop database-integrated web applications with authentication and session management</p>
+    </div>
+
+    <!-- Objective -->
+    <div class="section-card">
+        <h2>Objective</h2>
+        <p>To create a secure login/logout authentication system using the Struts Framework with server-side form validation (Struts Validator), BCrypt password hashing, HTTP session management, and protected resource access control.</p>
+    </div>
+
+    <!-- Theory -->
+    <div class="section-card">
+        <h2>Theory</h2>
+        <p>Authentication is the process of verifying a user's identity. In Struts, this is implemented through form validation, database lookup with hashed password verification, and session tracking.</p>
+
+        <table>
+            <tr><th>Concept</th><th>Description</th></tr>
+            <tr><td><strong>Session Management</strong></td><td>HttpSession stores authenticated user objects across requests. The server creates a unique session ID for each logged-in user.</td></tr>
+            <tr><td><strong>BCrypt Password Hashing</strong></td><td>A one-way hashing algorithm with built-in salt. Passwords are never stored in plaintext — only the hash is saved. <code>BCrypt.checkpw()</code> verifies login attempts.</td></tr>
+            <tr><td><strong>Struts Validator Framework</strong></td><td>Declarative validation using XML (validation.xml) or programmatic validation in ActionForm's <code>validate()</code> method with ActionErrors.</td></tr>
+            <tr><td><strong>ActionErrors</strong></td><td>A container for validation error messages. Errors are associated with field names (e.g., <code>errors.add("username", new ActionMessage("..."))</code>) and displayed via <code>&lt;html:errors&gt;</code> in JSP.</td></tr>
+            <tr><td><strong>Session Validation</strong></td><td>Each secured Action checks <code>session.getAttribute("isLoggedIn")</code> before processing. If null/false, the user is redirected to the login page.</td></tr>
+            <tr><td><strong>Logout Flow</strong></td><td>Calling <code>session.invalidate()</code> destroys the session, removing all attributes and clearing the session ID cookie from the client.</td></tr>
+        </table>
+    </div>
+
+    <!-- Program Code -->
+    <div class="section-card">
+        <h2>Program Code: Login/Logout System</h2>
+
+        <h3>1. Database Schema (MySQL)</h3>
+        <pre><code>CREATE TABLE users (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    role VARCHAR(20) DEFAULT 'USER',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Insert test users (password: admin123)
+INSERT INTO users (username, password, full_name, email, role)
+VALUES ('admin', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
+        'Administrator', 'admin@example.com', 'ADMIN');
+
+INSERT INTO users (username, password, full_name, email, role)
+VALUES ('john', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy',
+        'John Doe', 'john@example.com', 'USER');</code></pre>
+
+        <h3>2. User.java (Model implementing Serializable)</h3>
+        <pre><code>public class User implements java.io.Serializable {
+    private int id;
+    private String username;
+    private String fullName;
+    private String email;
+    private String role;
+
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
+    public String getFullName() { return fullName; }
+    public void setFullName(String fullName) { this.fullName = fullName; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
+}</code></pre>
+
+        <h3>3. LoginForm.java (with programmatic validation + Struts Validator)</h3>
+        <pre><code>import org.apache.struts.action.ActionForm;
+import org.apache.struts.action.ActionErrors;
+import org.apache.struts.action.ActionMapping;
+import org.apache.struts.action.ActionMessage;
+import javax.servlet.http.HttpServletRequest;
+
+public class LoginForm extends ActionForm {
+
+    private String username;
+    private String password;
+    private boolean rememberMe;
+
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+    public boolean isRememberMe() { return rememberMe; }
+    public void setRememberMe(boolean rememberMe) { this.rememberMe = rememberMe; }
+
+    @Override
+    public ActionErrors validate(ActionMapping mapping, HttpServletRequest request) {
+        ActionErrors errors = new ActionErrors();
+        if (username == null || username.trim().isEmpty())
+            errors.add("username", new ActionMessage("error.username.required"));
+        else if (username.trim().length() < 3)
+            errors.add("username", new ActionMessage("error.username.minlength"));
+        if (password == null || password.trim().isEmpty())
+            errors.add("password", new ActionMessage("error.password.required"));
+        else if (password.length() < 6)
+            errors.add("password", new ActionMessage("error.password.minlength"));
+        return errors;
+    }
+
+    @Override
+    public void reset(ActionMapping mapping, HttpServletRequest request) {
+        this.username = null;
+        this.password = null;
+        this.rememberMe = false;
+    }
+}</code></pre>
+
+        <h3>4. UserDAO.java (with BCrypt authentication)</h3>
+        <pre><code>import java.sql.*;
+import javax.sql.DataSource;
+import org.mindrot.jbcrypt.BCrypt;
+
+public class UserDAO {
+
+    private DataSource dataSource;
+
+    public UserDAO(DataSource dataSource) {
+        this.dataSource = dataSource;
+    }
+
+    public User authenticate(String username, String password) throws SQLException {
+        String sql = "SELECT * FROM users WHERE username = ?";
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, username);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    String storedHash = rs.getString("password");
+                    if (BCrypt.checkpw(password, storedHash)) {
+                        User user = new User();
+                        user.setId(rs.getInt("id"));
+                        user.setUsername(rs.getString("username"));
+                        user.setFullName(rs.getString("full_name"));
+                        user.setEmail(rs.getString("email"));
+                        user.setRole(rs.getString("role"));
+                        return user;
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    public User getUserById(int id) throws SQLException {
+        String sql = "SELECT * FROM users WHERE id = ?";
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    User user = new User();
+                    user.setId(rs.getInt("id"));
+                    user.setUsername(rs.getString("username"));
+                    user.setFullName(rs.getString("full_name"));
+                    user.setEmail(rs.getString("email"));
+                    user.setRole(rs.getString("role"));
+                    return user;
+                }
+            }
+        }
+        return null;
+    }
+
+    public boolean registerUser(String username, String password,
+                                 String fullName, String email) throws SQLException {
+        String sql = "INSERT INTO users (username, password, full_name, email) VALUES (?, ?, ?, ?)";
+        String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, username);
+            ps.setString(2, hashedPassword);
+            ps.setString(3, fullName);
+            ps.setString(4, email);
+            return ps.executeUpdate() > 0;
+        }
+    }
+}</code></pre>
+
+        <h3>5. LoginAction.java (authentication logic with session creation)</h3>
+        <pre><code>import org.apache.struts.action.*;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+import javax.sql.DataSource;
+
+public class LoginAction extends Action {
+
+    @Override
+    public ActionForward execute(ActionMapping mapping, ActionForm form,
+            HttpServletRequest request, HttpServletResponse response) throws Exception {
+
+        LoginForm loginForm = (LoginForm) form;
+        DataSource ds = getDataSource(request, "userDB");
+        UserDAO userDAO = new UserDAO(ds);
+        User user = userDAO.authenticate(
+            loginForm.getUsername(),
+            loginForm.getPassword()
+        );
+
+        if (user != null) {
+            HttpSession session = request.getSession();
+            session.setAttribute("user", user);
+            session.setAttribute("isLoggedIn", true);
+            session.setMaxInactiveInterval(30 * 60); // 30 minutes timeout
+            request.setAttribute("message", "Welcome, " + user.getFullName() + "!");
+            return mapping.findForward("success");
+        } else {
+            ActionErrors errors = new ActionErrors();
+            errors.add("login", new ActionMessage("error.login.invalid"));
+            saveErrors(request, errors);
+            return mapping.findForward("failure");
+        }
+    }
+}</code></pre>
+
+        <h3>6. LogoutAction.java (session invalidation)</h3>
+        <pre><code>import org.apache.struts.action.*;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
+public class LogoutAction extends Action {
+
+    @Override
+    public ActionForward execute(ActionMapping mapping, ActionForm form,
+            HttpServletRequest request, HttpServletResponse response) throws Exception {
+
+        HttpSession session = request.getSession(false);
+        if (session != null) {
+            session.invalidate();
+        }
+        request.setAttribute("message", "You have been logged out successfully.");
+        return mapping.findForward("logout");
+    }
+}</code></pre>
+
+        <h3>7. DashboardAction.java (secured action with session check)</h3>
+        <pre><code>import org.apache.struts.action.*;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
+public class DashboardAction extends Action {
+
+    @Override
+    public ActionForward execute(ActionMapping mapping, ActionForm form,
+            HttpServletRequest request, HttpServletResponse response) throws Exception {
+
+        HttpSession session = request.getSession(false);
+
+        if (session == null || session.getAttribute("isLoggedIn") == null
+                || !(Boolean) session.getAttribute("isLoggedIn")) {
+            ActionErrors errors = new ActionErrors();
+            errors.add("login", new ActionMessage("error.login.required"));
+            saveErrors(request, errors);
+            return mapping.findForward("login");
+        }
+
+        return mapping.findForward("success");
+    }
+}</code></pre>
+
+        <h3>8. validation.xml (Struts Validator configuration)</h3>
+        <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE form-validation PUBLIC
+    "-//Apache Software Foundation//DTD Commons Validator Rules Configuration 1.3//EN"
+    "http://jakarta.apache.org/commons/dtds/validator_1_3_0.dtd"&gt;
+
+&lt;form-validation&gt;
+    &lt;formset&gt;
+        &lt;form name="loginForm"&gt;
+            &lt;field property="username" depends="required,minlength"&gt;
+                &lt;arg0 key="prompt.username"/&gt;
+                &lt;arg1 key="${var:minlength}" name="minlength" resource="false"/&gt;
+                &lt;var&gt;
+                    &lt;var-name&gt;minlength&lt;/var-name&gt;
+                    &lt;var-value&gt;3&lt;/var-value&gt;
+                &lt;/var&gt;
+            &lt;/field&gt;
+            &lt;field property="password" depends="required,minlength"&gt;
+                &lt;arg0 key="prompt.password"/&gt;
+                &lt;arg1 key="${var:minlength}" name="minlength" resource="false"/&gt;
+                &lt;var&gt;
+                    &lt;var-name&gt;minlength&lt;/var-name&gt;
+                    &lt;var-value&gt;6&lt;/var-value&gt;
+                &lt;/var&gt;
+            &lt;/field&gt;
+        &lt;/form&gt;
+    &lt;/formset&gt;
+&lt;/form-validation&gt;</code></pre>
+
+        <h3>9. struts-config.xml (with ValidatorPlugIn)</h3>
+        <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE struts-config PUBLIC
+    "-//Apache Software Foundation//DTD Struts Configuration 1.3//EN"
+    "http://jakarta.apache.org/struts/dtds/struts-config_1_3.dtd"&gt;
+
+&lt;struts-config&gt;
+    &lt;form-beans&gt;
+        &lt;form-bean name="loginForm" type="com.example.LoginForm"/&gt;
+    &lt;/form-beans&gt;
+
+    &lt;action-mappings&gt;
+        &lt;action path="/login"
+                type="com.example.LoginAction"
+                name="loginForm"
+                scope="request"
+                validate="true"
+                input="/login.jsp"&gt;
+            &lt;forward name="success" path="/dashboard.jsp"/&gt;
+            &lt;forward name="failure" path="/login.jsp"/&gt;
+        &lt;/action&gt;
+        &lt;action path="/logout"
+                type="com.example.LogoutAction"&gt;
+            &lt;forward name="logout" path="/login.jsp"/&gt;
+        &lt;/action&gt;
+        &lt;action path="/dashboard"
+                type="com.example.DashboardAction"&gt;
+            &lt;forward name="success" path="/dashboard.jsp"/&gt;
+            &lt;forward name="login" path="/login.jsp"/&gt;
+        &lt;/action&gt;
+        &lt;action path="/showLogin" forward="/login.jsp"/&gt;
+    &lt;/action-mappings&gt;
+
+    &lt;data-sources&gt;
+        &lt;data-source key="userDB" type="org.apache.commons.dbcp.BasicDataSource"&gt;
+            &lt;set-property property="driverClassName" value="com.mysql.cj.jdbc.Driver"/&gt;
+            &lt;set-property property="url" value="jdbc:mysql://localhost:3306/auth_db"/&gt;
+            &lt;set-property property="username" value="root"/&gt;
+            &lt;set-property property="password" value="password"/&gt;
+        &lt;/data-source&gt;
+    &lt;/data-sources&gt;
+
+    &lt;plug-in className="org.apache.struts.validator.ValidatorPlugIn"&gt;
+        &lt;set-property property="pathnames"
+            value="/WEB-INF/validator-rules.xml,/WEB-INF/validation.xml"/&gt;
+    &lt;/plug-in&gt;
+&lt;/struts-config&gt;</code></pre>
+
+        <h3>10. login.jsp</h3>
+        <pre><code>&lt;%@ taglib uri="http://struts.apache.org/tags-html" prefix="html" %&gt;
+&lt;%@ taglib uri="http://struts.apache.org/tags-bean" prefix="bean" %&gt;
+&lt;%@ taglib uri="http://struts.apache.org/tags-logic" prefix="logic" %&gt;
+
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Login&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;Login System&lt;/h2&gt;
+    &lt;logic:present name="message" scope="request"&gt;
+        &lt;p style="color:green;"&gt;&lt;bean:write name="message" scope="request"/&gt;&lt;/p&gt;
+    &lt;/logic:present&gt;
+    &lt;html:errors /&gt;
+    &lt;html:form action="/login"&gt;
+        &lt;table&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Username:&lt;/td&gt;
+                &lt;td&gt;&lt;html:text property="username" size="20"/&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Password:&lt;/td&gt;
+                &lt;td&gt;&lt;html:password property="password" size="20"/&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td colspan="2"&gt;
+                    &lt;html:checkbox property="rememberMe"/&gt; Remember Me
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td colspan="2"&gt;
+                    &lt;html:submit value="Login"/&gt;
+                    &lt;html:reset value="Clear"/&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/table&gt;
+    &lt;/html:form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <h3>11. dashboard.jsp (secured page)</h3>
+        <pre><code>&lt;%@ taglib uri="http://struts.apache.org/tags-html" prefix="html" %&gt;
+&lt;%@ page import="com.example.User" %&gt;
+
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Dashboard&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+    &lt;%
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            response.sendRedirect("showLogin.do");
+            return;
+        }
+    %&gt;
+    &lt;h2&gt;Welcome, &lt;%= user.getFullName() %&gt;!&lt;/h2&gt;
+    &lt;p&gt;You are logged in as &lt;%= user.getRole() %&gt;&lt;/p&gt;
+    &lt;table border="1"&gt;
+        &lt;tr&gt;&lt;td&gt;User ID:&lt;/td&gt;&lt;td&gt;&lt;%= user.getId() %&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Username:&lt;/td&gt;&lt;td&gt;&lt;%= user.getUsername() %&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Email:&lt;/td&gt;&lt;td&gt;&lt;%= user.getEmail() %&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Role:&lt;/td&gt;&lt;td&gt;&lt;%= user.getRole() %&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+    &lt;br/&gt;&lt;html:link action="/logout"&gt;Logout&lt;/html:link&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <h3>12. ApplicationResources.properties</h3>
+        <pre><code>prompt.username=Username
+prompt.password=Password
+error.username.required=Username is required.
+error.username.minlength=Username must be at least {0} characters.
+error.password.required=Password is required.
+error.password.minlength=Password must be at least {0} characters.
+error.login.invalid=Invalid username or password.
+error.login.required=Please login to access this page.</code></pre>
+    </div>
+
+    <!-- Output -->
+    <div class="section-card">
+        <h2>Output</h2>
+        <pre><code>=== Login Page ===
+Login System
+
+[Empty submission - Validation Errors]
+Username is required.
+Password is required.
+
+[Short input - Validation Errors]
+Username must be at least 3 characters.
+Password must be at least 6 characters.
+
+[Invalid credentials]
+Invalid username or password.
+
+[Successful login as admin]
+Welcome, Administrator!
+
+User Profile Dashboard:
+-----------------------------------------
+User ID:     1
+Username:    admin
+Email:       admin@example.com
+Role:        ADMIN
+-----------------------------------------
+[Logout link visible]
+
+[After clicking Logout]
+You have been logged out successfully.
+(Redirected back to login page)
+
+[Direct access to /dashboard without login]
+Please login to access this page.
+(Redirected to login page)</code></pre>
+    </div>
+
+    <!-- Use in Real Life -->
+    <div class="section-card">
+        <h2>Use in Real Life</h2>
+        <p>Authentication systems are the foundation of nearly every modern web application. The Struts-based login/logout pattern applies directly to:</p>
+        <table>
+            <tr><th>Domain</th><th>How Authentication is Used</th></tr>
+            <tr><td>Banking Portals</td><td>Secure login with session timeouts protects financial transactions. Multi-factor authentication (MFA) is an extension of the basic login flow.</td></tr>
+            <tr><td>Email Services</td><td>Webmail clients authenticate users via form login, maintain sessions for email access, and invalidate on logout to prevent unauthorized access.</td></tr>
+            <tr><td>Social Media</td><td>User authentication manages profiles, posts, and privacy settings. "Remember Me" persists sessions across browser restarts.</td></tr>
+            <tr><td>E-Commerce</td><td>Shopping cart, order history, and payment details are tied to authenticated sessions. Logout clears sensitive data from the session.</td></tr>
+            <tr><td>Enterprise Dashboards</td><td>Role-based access control (RBAC) extends the basic login — admins see all data while regular users see limited views.</td></tr>
+        </table>
+
+        <div class="highlight">
+            <strong>Security Best Practice:</strong> Always use HTTPS in production to encrypt credentials during login. Never store plaintext passwords. Use BCrypt (or Argon2) with a high cost factor. Implement account lockout after N failed attempts.
+        </div>
+    </div>
+
+    <!-- Viva Questions -->
+    <div class="section-card">
+        <h2>Viva Questions &amp; Answers</h2>
+
+        <div class="qa">
+            <strong>Q1: How does session management work in Struts for authentication?</strong>
+            <p>A: After successful authentication, <code>request.getSession()</code> creates an HttpSession. The User object and a boolean flag <code>isLoggedIn</code> are stored as session attributes. The server sends a session ID cookie (JSESSIONID) to the browser. On every subsequent request, the browser includes this cookie, and the server retrieves the session attributes. Secured actions check these attributes before processing.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q2: What is the difference between <code>session.invalidate()</code> and <code>session.removeAttribute()</code>?</strong>
+            <p>A: <code>session.invalidate()</code> destroys the entire session — all attributes are removed, the session ID is invalidated, and a new session must be created on the next request. <code>session.removeAttribute("key")</code> only removes one specific attribute while keeping the session active. Logout should always use <code>invalidate()</code> for complete cleanup.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q3: Why use BCrypt instead of MD5 or SHA for password hashing?</strong>
+            <p>A: MD5 and SHA are fast hash functions designed for integrity checking, not password storage. They can be brute-forced at billions of hashes per second. BCrypt is intentionally slow (configurable cost factor), includes a random salt to prevent rainbow table attacks, and is resistant to GPU/ASIC acceleration. Modern alternatives include Argon2 and scrypt.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q4: What is the Struts Validator Framework and how is it configured?</strong>
+            <p>A: The Validator Framework provides declarative validation rules defined in XML files (validation.xml). Rules like <code>required</code>, <code>minlength</code>, <code>email</code> are applied to form fields. It's configured in struts-config.xml via the <code>ValidatorPlugIn</code> which points to <code>validator-rules.xml</code> and <code>validation.xml</code>. Form validation is enabled by setting <code>validate="true"</code> on the action mapping.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q5: How do you protect a Struts action so only authenticated users can access it?</strong>
+            <p>A: In the Action's <code>execute()</code> method, retrieve the session with <code>request.getSession(false)</code>. Check if <code>session.getAttribute("isLoggedIn")</code> is truthy. If not, create an ActionErrors with a "login required" message and return a forward to the login page. This pattern must be repeated in every secured action — or better, implemented as a centralized Servlet Filter.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q6: What is the purpose of the <code>reset()</code> method in LoginForm?</strong>
+            <p>A: Struts calls <code>reset()</code> before populating the form bean with request parameters. It clears previous values to ensure stale data (e.g., from a previous login attempt) does not persist. For login forms, we reset username, password, and rememberMe to null/false defaults.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q7: How do you implement "Remember Me" functionality in Struts?</strong>
+            <p>A: <code>LoginForm.rememberMe</code> checkbox is captured in the form. If checked, LoginAction could create a persistent cookie (e.g., <code>Cookie storedToken = new Cookie("rememberToken", token)</code>) with a long expiry (30 days). A filter on every request checks for this cookie, validates the token against a database table, and auto-logs in the user. This is an enhancement to the basic login flow.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q8: What happens to the session when a user closes the browser without logging out?</strong>
+            <p>A: The session persists on the server until it times out (configured via <code>setMaxInactiveInterval()</code> or server-wide session-timeout in web.xml). Since HTTP is stateless, the server cannot detect browser closure. The session cookie (JSESSIONID) is typically a session cookie (deleted when browser closes), so the user would need to log in again — but the old session remains active on the server until timeout.</p>
+        </div>
+    </div>
+
+    <!-- YouTube Reference Links -->
+    <div class="section-card">
+        <h2>YouTube Reference Links</h2>
+        <p>Recommended video tutorials for Struts login/logout and authentication concepts:</p>
+        <div style="margin-top: 12px;">
+            <a class="video-link" href="https://www.youtube.com/watch?v=5ppUoE7D7ls" target="_blank">Struts Login Logout Example</a>
+            <a class="video-link" href="https://www.youtube.com/watch?v=OQNp7LhF9vE" target="_blank">BCrypt Password Hashing Tutorial</a>
+            <a class="video-link" href="https://www.youtube.com/watch?v=2t3hYy7TqRo" target="_blank">Struts Validation Framework</a>
+            <a class="video-link" href="https://www.youtube.com/watch?v=jZ1jJCCfa8g" target="_blank">Session Management in Java Web Apps</a>
+            <a class="video-link hindi" href="https://www.youtube.com/watch?v=ou7BUCM1UTA" target="_blank">Struts Framework in Hindi</a>
+            <a class="video-link hindi" href="https://www.youtube.com/watch?v=7BQ1pHfLr1k" target="_blank">Java Login System in Hindi</a>
+        </div>
+    </div>
+
+    <!-- Tricks to Remember -->
+    <div class="section-card">
+        <h2>Tricks to Remember</h2>
+
+        <div class="trick-box">
+            <strong>Auth Flow Mnemonic — "LVSD"</strong>
+            <p><strong>L</strong>ogin Form → <strong>V</strong>alidate → <strong>S</strong>ession Create → <strong>D</strong>ashboard. If any step fails, redirect back to login. Think: "Login → Verify → Store → Display".</p>
+        </div>
+
+        <div class="trick-box">
+            <strong>BCrypt — "HASH"</strong>
+            <p><strong>H</strong>ash during registration → <strong>A</strong>uthenticate with checkpw → <strong>S</strong>alt is automatic → <strong>H</strong>ash is 60 chars. Never store raw passwords!</p>
+        </div>
+
+        <div class="trick-box">
+            <strong>Session Invalidation — "INVALID"</strong>
+            <p><strong>I</strong>nvalidate → <strong>N</strong>o attributes survive → <strong>V</strong>alid session ID destroyed → <strong>A</strong>ll cookies cleared → <strong>L</strong>ogin page shown → <strong>I</strong>dentity removed → <strong>D</strong>one. Call <code>session.invalidate()</code> — that's all you need for logout.</p>
+        </div>
+
+        <div class="trick-box">
+            <strong>Validation Config — "V2-P3"</strong>
+            <p>Two Validator files: <strong>V</strong>alidator-rules.xml (built-in rules) + <strong>V</strong>alidation.xml (your rules). Three plug-in parts: <strong>P</strong>lugIn class → <strong>P</strong>athnames property → <strong>P</strong>ath to both XML files.</p>
+        </div>
+
+        <div class="trick-box">
+            <strong>Session Check Skeleton — "GCL"</strong>
+            <p>Every secured action needs: <strong>G</strong>et session (<code>getSession(false)</code>) → <strong>C</strong>heck attribute (<code>isLoggedIn</code>) → <strong>L</strong>ogin redirect if missing. Write this in every protected Action's execute() method.</p>
+        </div>
+    </div>
+
+    <!-- Conclusion -->
+    <div class="section-card">
+        <h2>Conclusion</h2>
+        <p>Successfully implemented a secure login/logout authentication system using the Struts Framework with programmatic and declarative form validation, BCrypt password hashing for secure credential storage, HTTP session management with timeout configuration, and protected resource access control. The system demonstrates the complete authentication flow: login with validation → database-backed credential verification → session creation → dashboard access → session invalidation on logout.</p>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exp6 - Date Validation using Struts</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #e2e8f0;
+            line-height: 1.7;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            transition: box-shadow 0.3s;
+        }
+        .card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 6px;
+        }
+        h2 {
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #334155;
+        }
+        h3 {
+            color: #93c5fd;
+            margin: 18px 0 10px;
+            font-size: 1.1rem;
+        }
+        p, li { color: #cbd5e1; }
+        ul, ol { padding-left: 24px; margin: 10px 0; }
+        li { margin-bottom: 6px; }
+        pre {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 18px;
+            overflow-x: auto;
+            font-size: 0.88rem;
+            color: #e2e8f0;
+            margin: 12px 0;
+        }
+        code { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+        p code { background: #334155; padding: 2px 6px; border-radius: 4px; font-size: 0.88rem; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th {
+            background: #1e40af;
+            color: #fff;
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 10px 14px;
+            border-top: 1px solid #334155;
+        }
+        tr:nth-child(even) td { background: #1a2332; }
+        .example {
+            border-left: 5px solid #22c55e;
+            background: rgba(34,197,94,0.08);
+            padding: 14px 18px;
+            border-radius: 0 12px 12px 0;
+            margin: 14px 0;
+        }
+        .highlight {
+            border-left: 5px solid #f59e0b;
+            background: rgba(245,158,11,0.08);
+            padding: 14px 18px;
+            border-radius: 0 12px 12px 0;
+            margin: 14px 0;
+        }
+        .hack {
+            border-left: 5px solid #ef4444;
+            background: rgba(239,68,68,0.08);
+            padding: 14px 18px;
+            border-radius: 0 12px 12px 0;
+            margin: 14px 0;
+        }
+        .qa {
+            border-left: 5px solid #818cf8;
+            background: rgba(129,140,248,0.08);
+            padding: 14px 18px;
+            border-radius: 0 12px 12px 0;
+            margin: 14px 0;
+        }
+        .qa strong { color: #a5b4fc; display: block; margin-bottom: 4px; }
+        .qa p { margin: 0; }
+        .trick-box {
+            border: 2px solid #f59e0b;
+            background: rgba(245,158,11,0.06);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin: 14px 0;
+        }
+        .trick-box strong { color: #fbbf24; }
+        .video-link {
+            display: inline-block;
+            background: #4f46e5;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 6px 8px 6px 0;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79,70,229,0.4);
+        }
+        .video-link.hindi {
+            background: #7c3aed;
+        }
+        .video-link.hindi:hover {
+            box-shadow: 0 6px 20px rgba(124,58,237,0.4);
+        }
+        .video-group { margin: 14px 0; }
+        .subtitle {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+        .badge {
+            display: inline-block;
+            background: #1e40af;
+            color: #bfdbfe;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-right: 6px;
+        }
+        .badge.co { background: #7c3aed; color: #ddd6fe; }
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            .card { padding: 18px; }
+            h1 { font-size: 1.5rem; }
+            pre { font-size: 0.78rem; padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="card" style="text-align:center;border-bottom:3px solid #60a5fa;">
+        <h1>Experiment 6: Date Validation using Struts Framework</h1>
+        <p class="subtitle"><span class="badge">IT3508 - Programming Lab II</span><span class="badge co">CO2 - Form handling & validation using Struts</span></p>
+    </div>
+
+    <div class="card">
+        <h2>Objective</h2>
+        <p>To implement comprehensive date validation in a Struts Framework web application — including date format validation, past/future date checks, date range comparisons, and logical date constraints — for an event registration system.</p>
+    </div>
+
+    <div class="card">
+        <h2>Theory</h2>
+        <p>Date validation in Struts can be implemented programmatically in <code>ActionForm.validate()</code> using <code>SimpleDateFormat</code> (non-lenient mode) or the modern <code>java.time</code> API. The Struts Validator Framework provides built-in validators like <code>date</code> (for format), <code>dateRange</code> (for range), and <code>mask</code> (for regex pattern check). <code>SimpleDateFormat.setLenient(false)</code> ensures strict date parsing — invalid dates like "2024-02-30" are rejected.</p>
+
+        <table>
+            <tr><th>Concept / API</th><th>Description</th></tr>
+            <tr><td>SimpleDateFormat</td><td>Parses/ formats dates with patterns like "yyyy-MM-dd"; setLenient(false) enforces strict parsing</td></tr>
+            <tr><td>java.time.LocalDate</td><td>Modern Java date API; thread-safe, immutable — preferred over SimpleDateFormat</td></tr>
+            <tr><td>Date comparison</td><td>Before/after checks using <code>Date.before()</code>, <code>Date.after()</code>, or <code>LocalDate.isBefore()</code></td></tr>
+            <tr><td>Struts mask validator</td><td>Validates field against a regex pattern (e.g., date format check)</td></tr>
+            <tr><td>Struts date validator</td><td>Validates date format and optionally range (min/max date)</td></tr>
+            <tr><td>Struts dateRange validator</td><td>Validates date falls within a min-max range</td></tr>
+            <tr><td>ActionMessage</td><td>Maps error keys from ApplicationResources.properties to display messages</td></tr>
+        </table>
+
+        <div class="highlight">
+            <strong>Key Insight:</strong> Always use <code>sdf.setLenient(false)</code> when parsing dates. Lenient mode allows invalid dates like "2025-02-30" to silently roll over to March 2 instead of throwing an exception — which would silently bypass your validation.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Program Code: Date Validation for Event Registration using Struts</h2>
+
+        <h3>1. EventForm.java (ActionForm with Date Validation)</h3>
+        <pre>
+import org.apache.struts.action.ActionForm;
+import org.apache.struts.action.ActionErrors;
+import org.apache.struts.action.ActionMapping;
+import org.apache.struts.action.ActionMessage;
+import javax.servlet.http.HttpServletRequest;
+import java.text.SimpleDateFormat;
+import java.text.ParseException;
+import java.util.Date;
+
+public class EventForm extends ActionForm {
+
+    private String eventName;
+    private String startDate;
+    private String endDate;
+    private String registrationDeadline;
+    private int maxParticipants;
+
+    public String getEventName() { return eventName; }
+    public void setEventName(String eventName) { this.eventName = eventName; }
+    public String getStartDate() { return startDate; }
+    public void setStartDate(String startDate) { this.startDate = startDate; }
+    public String getEndDate() { return endDate; }
+    public void setEndDate(String endDate) { this.endDate = endDate; }
+    public String getRegistrationDeadline() { return registrationDeadline; }
+    public void setRegistrationDeadline(String registrationDeadline) { this.registrationDeadline = registrationDeadline; }
+    public int getMaxParticipants() { return maxParticipants; }
+    public void setMaxParticipants(int maxParticipants) { this.maxParticipants = maxParticipants; }
+
+    private Date parseDate(String dateStr) {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        sdf.setLenient(false);
+        try {
+            return sdf.parse(dateStr);
+        } catch (ParseException e) {
+            return null;
+        }
+    }
+
+    @Override
+    public ActionErrors validate(ActionMapping mapping, HttpServletRequest request) {
+        ActionErrors errors = new ActionErrors();
+
+        if (eventName == null || eventName.trim().isEmpty()) {
+            errors.add("eventName", new ActionMessage("error.eventName.required"));
+        }
+
+        if (startDate == null || startDate.trim().isEmpty()) {
+            errors.add("startDate", new ActionMessage("error.startDate.required"));
+        } else {
+            Date sDate = parseDate(startDate);
+            if (sDate == null) {
+                errors.add("startDate", new ActionMessage("error.date.invalid"));
+            } else if (sDate.before(new Date())) {
+                errors.add("startDate", new ActionMessage("error.startDate.past"));
+            }
+        }
+
+        if (endDate == null || endDate.trim().isEmpty()) {
+            errors.add("endDate", new ActionMessage("error.endDate.required"));
+        } else {
+            Date eDate = parseDate(endDate);
+            if (eDate == null) {
+                errors.add("endDate", new ActionMessage("error.date.invalid"));
+            } else {
+                Date sDate = parseDate(startDate);
+                if (sDate != null && !eDate.after(sDate)) {
+                    errors.add("endDate", new ActionMessage("error.endDate.afterStart"));
+                }
+            }
+        }
+
+        if (registrationDeadline == null || registrationDeadline.trim().isEmpty()) {
+            errors.add("registrationDeadline", new ActionMessage("error.deadline.required"));
+        } else {
+            Date deadline = parseDate(registrationDeadline);
+            if (deadline == null) {
+                errors.add("registrationDeadline", new ActionMessage("error.date.invalid"));
+            } else {
+                Date sDate = parseDate(startDate);
+                if (sDate != null && !deadline.before(sDate)) {
+                    errors.add("registrationDeadline", new ActionMessage("error.deadline.beforeStart"));
+                }
+            }
+        }
+
+        if (maxParticipants <= 0) {
+            errors.add("maxParticipants", new ActionMessage("error.participants.positive"));
+        }
+
+        return errors;
+    }
+}</pre>
+
+        <h3>2. EventAction.java</h3>
+        <pre>
+import org.apache.struts.action.*;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+public class EventAction extends Action {
+
+    @Override
+    public ActionForward execute(ActionMapping mapping, ActionForm form,
+            HttpServletRequest request, HttpServletResponse response) throws Exception {
+
+        EventForm eventForm = (EventForm) form;
+
+        request.setAttribute("eventName", eventForm.getEventName());
+        request.setAttribute("startDate", eventForm.getStartDate());
+        request.setAttribute("endDate", eventForm.getEndDate());
+        request.setAttribute("registrationDeadline", eventForm.getRegistrationDeadline());
+        request.setAttribute("maxParticipants", eventForm.getMaxParticipants());
+        request.setAttribute("message", "Event created successfully with validated dates!");
+
+        return mapping.findForward("success");
+    }
+}</pre>
+
+        <h3>3. validation.xml (Struts Validator with date/mask)</h3>
+        <pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE form-validation PUBLIC
+    "-//Apache Software Foundation//DTD Commons Validator Rules Configuration 1.3//EN"
+    "http://jakarta.apache.org/commons/dtds/validator_1_3.dtd"&gt;
+
+&lt;form-validation&gt;
+    &lt;global&gt;
+        &lt;constant&gt;
+            &lt;constant-name&gt;datePattern&lt;/constant-name&gt;
+            &lt;constant-value&gt;^\d{4}-\d{2}-\d{2}$&lt;/constant-value&gt;
+        &lt;/constant&gt;
+    &lt;/global&gt;
+
+    &lt;formset&gt;
+        &lt;form name="eventForm"&gt;
+            &lt;field property="eventName" depends="required"&gt;
+                &lt;arg0 key="prompt.eventName"/&gt;
+            &lt;/field&gt;
+
+            &lt;field property="startDate" depends="required,mask"&gt;
+                &lt;arg0 key="prompt.startDate"/&gt;
+                &lt;var&gt;
+                    &lt;var-name&gt;mask&lt;/var-name&gt;
+                    &lt;var-value&gt;${datePattern}&lt;/var-value&gt;
+                &lt;/var&gt;
+            &lt;/field&gt;
+
+            &lt;field property="endDate" depends="required,mask"&gt;
+                &lt;arg0 key="prompt.endDate"/&gt;
+                &lt;var&gt;
+                    &lt;var-name&gt;mask&lt;/var-name&gt;
+                    &lt;var-value&gt;${datePattern}&lt;/var-value&gt;
+                &lt;/var&gt;
+            &lt;/field&gt;
+
+            &lt;field property="registrationDeadline" depends="required,mask"&gt;
+                &lt;arg0 key="prompt.deadline"/&gt;
+                &lt;var&gt;
+                    &lt;var-name&gt;mask&lt;/var-name&gt;
+                    &lt;var-value&gt;${datePattern}&lt;/var-value&gt;
+                &lt;/var&gt;
+            &lt;/field&gt;
+        &lt;/form&gt;
+    &lt;/formset&gt;
+&lt;/form-validation&gt;</pre>
+
+        <h3>4. struts-config.xml</h3>
+        <pre>
+&lt;struts-config&gt;
+    &lt;form-beans&gt;
+        &lt;form-bean name="eventForm" type="com.example.EventForm"/&gt;
+    &lt;/form-beans&gt;
+
+    &lt;action-mappings&gt;
+        &lt;action path="/createEvent"
+                type="com.example.EventAction"
+                name="eventForm"
+                scope="request"
+                validate="true"
+                input="/event-form.jsp"&gt;
+            &lt;forward name="success" path="/event-success.jsp"/&gt;
+        &lt;/action&gt;
+
+        &lt;action path="/showEventForm"
+                forward="/event-form.jsp"/&gt;
+    &lt;/action-mappings&gt;
+
+    &lt;message-resources parameter="ApplicationResources"/&gt;
+
+    &lt;plug-in className="org.apache.struts.validator.ValidatorPlugIn"&gt;
+        &lt;set-property property="pathnames"
+            value="/WEB-INF/validator-rules.xml,/WEB-INF/validation.xml"/&gt;
+    &lt;/plug-in&gt;
+&lt;/struts-config&gt;</pre>
+
+        <h3>5. event-form.jsp</h3>
+        <pre>
+&lt;%@ taglib uri="http://struts.apache.org/tags-html" prefix="html" %&gt;
+&lt;%@ taglib uri="http://struts.apache.org/tags-bean" prefix="bean" %&gt;
+
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Event Registration - Date Validation&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;Create Event - Date Validation Demo&lt;/h2&gt;
+
+    &lt;html:form action="/createEvent"&gt;
+        &lt;table border="0"&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Event Name:&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;html:text property="eventName" size="30"/&gt;
+                    &lt;html:errors property="eventName"/&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Start Date (yyyy-MM-dd):&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;html:text property="startDate" size="15"/&gt;
+                    &lt;html:errors property="startDate"/&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;End Date (yyyy-MM-dd):&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;html:text property="endDate" size="15"/&gt;
+                    &lt;html:errors property="endDate"/&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Registration Deadline (yyyy-MM-dd):&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;html:text property="registrationDeadline" size="15"/&gt;
+                    &lt;html:errors property="registrationDeadline"/&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Max Participants:&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;html:text property="maxParticipants" size="10"/&gt;
+                    &lt;html:errors property="maxParticipants"/&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td colspan="2"&gt;&lt;html:submit value="Create Event"/&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/table&gt;
+    &lt;/html:form&gt;
+
+    &lt;h4&gt;Validation Rules:&lt;/h4&gt;
+    &lt;ul&gt;
+        &lt;li&gt;Dates must be in yyyy-MM-dd format&lt;/li&gt;
+        &lt;li&gt;Start date cannot be in the past&lt;/li&gt;
+        &lt;li&gt;End date must be after start date&lt;/li&gt;
+        &lt;li&gt;Registration deadline must be before start date&lt;/li&gt;
+        &lt;li&gt;Max participants must be positive&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+        <h3>6. event-success.jsp</h3>
+        <pre>
+&lt;%@ taglib uri="http://struts.apache.org/tags-bean" prefix="bean" %&gt;
+
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Event Created Successfully&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;Event Created Successfully!&lt;/h2&gt;
+    &lt;p&gt;&lt;bean:write name="message" /&gt;&lt;/p&gt;
+
+    &lt;h3&gt;Event Details:&lt;/h3&gt;
+    &lt;table border="1"&gt;
+        &lt;tr&gt;&lt;td&gt;Event Name:&lt;/td&gt;&lt;td&gt;&lt;%= request.getAttribute("eventName") %&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Start Date:&lt;/td&gt;&lt;td&gt;&lt;%= request.getAttribute("startDate") %&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;End Date:&lt;/td&gt;&lt;td&gt;&lt;%= request.getAttribute("endDate") %&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Registration Deadline:&lt;/td&gt;&lt;td&gt;&lt;%= request.getAttribute("registrationDeadline") %&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Max Participants:&lt;/td&gt;&lt;td&gt;&lt;%= request.getAttribute("maxParticipants") %&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+
+    &lt;br/&gt;&lt;a href="showEventForm.do"&gt;Create Another Event&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+        <h3>7. ApplicationResources.properties</h3>
+        <pre>
+prompt.eventName=Event Name
+prompt.startDate=Start Date
+prompt.endDate=End Date
+prompt.deadline=Registration Deadline
+error.eventName.required=Event name is required.
+error.startDate.required=Start date is required.
+error.startDate.past=Start date cannot be in the past.
+error.endDate.required=End date is required.
+error.endDate.afterStart=End date must be after start date.
+error.deadline.required=Registration deadline is required.
+error.deadline.beforeStart=Registration deadline must be before start date.
+error.date.invalid=Please enter a valid date in yyyy-MM-dd format.
+error.participants.positive=Max participants must be a positive number.</pre>
+    </div>
+
+    <div class="card">
+        <h2>Output</h2>
+        <pre>
+=== Validation Scenarios ===
+
+1. Invalid format "2024/13/01"
+   → "Please enter a valid date in yyyy-MM-dd format."
+
+2. Past start date "2020-01-01"
+   → "Start date cannot be in the past."
+
+3. End date "2025-09-01" before start date "2025-09-10"
+   → "End date must be after start date."
+
+4. Deadline "2025-09-10" after start date "2025-09-05"
+   → "Registration deadline must be before start date."
+
+5. Max participants "0"
+   → "Max participants must be a positive number."
+
+6. All valid fields
+   Event Name: "Tech Conference 2025"
+   Start Date: "2025-09-15"
+   End Date: "2025-09-18"
+   Deadline: "2025-09-01"
+   Max: 500
+   → "Event created successfully with validated dates!"</pre>
+
+        <div class="example">
+            <strong>Sample Run:</strong> Enter "AI Workshop" as event name, "2025-11-01" as start date, "2025-11-03" as end date, "2025-10-25" as deadline, and "100" as max participants. On submit, the success page displays all event details with a success message.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Use in Real Life</h2>
+        <p>Date validation is essential in virtually every application that handles scheduling, bookings, or deadlines. Struts date validation patterns translate directly to modern frameworks.</p>
+        <table>
+            <tr><th>Application</th><th>Date Validation Requirements</th></tr>
+            <tr><td>Hotel Booking Systems</td><td>Check-in must be today or future; check-out must be after check-in; advance booking limit</td></tr>
+            <tr><td>Flight Reservation Portals</td><td>Departure date must be future; return date after departure; valid date format</td></tr>
+            <tr><td>Event Management Platforms</td><td>Event start/end dates; registration deadline before event start; no past events</td></tr>
+            <tr><td>Leave Management Systems</td><td>Start date valid; end date after start; no backdated leave applications</td></tr>
+            <tr><td>Healthcare Appointment Scheduling</td><td>Appointment date in future; valid date/time format; slot availability check</td></tr>
+            <tr><td>E-commerce Delivery Scheduling</td><td>Delivery date after order date; within business hours; valid date format</td></tr>
+            <tr><td>Calendar & Task Management Apps</td><td>Due date after creation; date range for tasks; recurring date patterns</td></tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Viva Questions & Answers</h2>
+
+        <div class="qa">
+            <strong>Q1: Why is setLenient(false) important when parsing dates with SimpleDateFormat?</strong>
+            <p>A1: By default, <code>SimpleDateFormat</code> is lenient — it accepts invalid dates like "2025-02-30" and silently converts them to "2025-03-02". With <code>setLenient(false)</code>, such inputs throw <code>ParseException</code>, allowing us to catch and report them as format errors instead of silently accepting wrong dates.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q2: How do you compare two dates in Struts ActionForm validation?</strong>
+            <p>A2: Parse both date strings into <code>java.util.Date</code> objects using <code>SimpleDateFormat</code>, then use <code>date1.before(date2)</code>, <code>date1.after(date2)</code>, or <code>date1.equals(date2)</code> for comparison. For example: <code>if (!endDate.after(startDate)) { errors.add("endDate", ...); }</code> ensures end date is after start date.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q3: What validators in the Struts Validator Framework are relevant for dates?</strong>
+            <p>A3: (1) <code>mask</code> — validates date format using regex (e.g., <code>^\d{4}-\d{2}-\d{2}$</code>). (2) <code>date</code> — validates date format and optionally min/max range. (3) <code>dateRange</code> — checks date falls within a specified range. (4) <code>validwhen</code> — compares dates conditionally (e.g., deadline before start).</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q4: How would you implement date validation using java.time (LocalDate) instead of SimpleDateFormat?</strong>
+            <p>A4: Use <code>LocalDate.parse(dateString, DateTimeFormatter.ISO_LOCAL_DATE)</code> to parse. Compare with <code>localDate.isBefore()</code>, <code>isAfter()</code>, <code>isEqual()</code>. Check future dates: <code>localDate.isBefore(LocalDate.now())</code>. java.time is thread-safe and recommended for new development.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q5: What does the mask validator do in Struts validation.xml?</strong>
+            <p>A5: The <code>mask</code> validator checks if a field value matches a regular expression pattern. For date validation, we define <code>^\d{4}-\d{2}-\d{2}$</code> to ensure the format is exactly "yyyy-MM-dd". It only checks format (pattern), not semantic validity (e.g., "2025-13-45" passes mask but fails date parsing).</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q6: Can you use both programmatic and XML validation for dates simultaneously?</strong>
+            <p>A6: Yes. The XML validators (mask, required) run first to check format and presence. Then the <code>validate()</code> method runs for deeper semantic checks (past date, date ordering). This is a best practice — use XML for simple checks and programmatic logic for complex business rules.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q7: What is the difference between Date and LocalDate in Java?</strong>
+            <p>A7: <code>java.util.Date</code> is mutable, not thread-safe, and represents both date and time (with millisecond precision). <code>java.time.LocalDate</code> is immutable, thread-safe, and represents only a date (year-month-day) without time. java.time API is cleaner and preferred for new code.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q8: How do you handle different date formats from different locales?</strong>
+            <p>A8: Use a fixed format (like "yyyy-MM-dd") internally and display locale-specific formats in the JSP. For internationalized input, you can accept multiple patterns by trying each parser in sequence, or use the <code>date</code> validator with locale-based patterns configured in <code>validator-rules.xml</code>.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>YouTube Reference Links</h2>
+        <div class="video-group">
+            <a class="video-link" href="https://youtu.be/1s1J6qqe7kM" target="_blank">Date Validation in Struts Framework</a>
+            <a class="video-link" href="https://youtu.be/ayPavGxbBUc" target="_blank">Struts Validator Framework Complete Guide</a>
+            <a class="video-link hindi" href="https://youtu.be/VH4DkFkqy0A" target="_blank">Date Validation in Java (Hindi)</a>
+            <a class="video-link" href="https://youtu.be/dP1ER9T4qWs" target="_blank">SimpleDateFormat & Date Parsing in Java</a>
+            <a class="video-link hindi" href="https://youtu.be/utAp1gGq6Es" target="_blank">Struts Date Validator Explained (Hindi)</a>
+            <a class="video-link" href="https://youtu.be/nNf2R7b1Jpo" target="_blank">Java Date & Time API (java.time) Tutorial</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Tricks to Remember</h2>
+
+        <div class="trick-box">
+            <strong>Mnemonic — Date Validation Checklist:</strong> <strong>F</strong>ormat → <strong>R</strong>equired → <strong>F</strong>uture/Past → <strong>O</strong>rder. "FRFO = Frodo" — check dates in this order every time!
+        </div>
+
+        <div class="trick-box">
+            <strong>SimpleDateFormat Pattern Memory Aid:</strong> <code>yyyy-MM-dd</code> → Year (4-digit), Month (2-digit), Day (2-digit). Think: "Yank My Dog" — Y M D. Always pad with zeros (<code>MM</code>, <code>dd</code>) for strict format validation.
+        </div>
+
+        <div class="trick-box">
+            <strong>Quick Tip — Date Comparison Logic:</strong> To validate "endDate &gt; startDate", use <code>!eDate.after(sDate)</code> for error. This naturally handles the null/equal case. For "deadline &lt; startDate", use <code>!deadline.before(sDate)</code>.
+        </div>
+
+        <div class="trick-box">
+            <strong>Debugging Trick:</strong> Add <code>System.out.println("User entered date: " + startDate + " | Parsed: " + sDate);</code> in validate() to see what is being parsed. This helps diagnose format mismatches between expected and actual date strings.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Conclusion</h2>
+        <p>Successfully implemented comprehensive date validation in the Struts Framework for an event registration system. The programmatic approach using <code>SimpleDateFormat</code> with <code>setLenient(false)</code> enforces strict date format parsing, while multi-rule validation checks ensure: (1) dates are in the correct format (yyyy-MM-dd), (2) start dates are not in the past, (3) end dates logically follow start dates, (4) registration deadlines precede event start dates, and (5) numeric fields have valid values. The declarative XML validators (mask, required) complement the programmatic logic, demonstrating the full power of Struts validation capabilities for real-world enterprise scheduling applications.</p>
+    </div>
+
+</div>
+</body>
+</html>

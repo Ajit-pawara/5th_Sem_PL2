@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 9 - Hibernate Framework Web Application</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #e2e8f0;
+            line-height: 1.7;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+        h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        h2 {
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 30px 0 15px 0;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 8px;
+        }
+        h3 {
+            font-size: 1.2rem;
+            color: #93c5fd;
+            margin: 20px 0 10px 0;
+        }
+        p { color: #cbd5e1; margin-bottom: 12px; }
+        .header {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+        }
+        .header p { margin-bottom: 4px; color: #94a3b8; }
+        .header strong { color: #e2e8f0; }
+        .meta-badge {
+            display: inline-block;
+            background: #1e40af;
+            color: #bfdbfe;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 8px;
+        }
+        .section-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 15px 0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th {
+            background: #1e40af;
+            color: #bfdbfe;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            border: 1px solid #334155;
+            padding: 10px 15px;
+            color: #cbd5e1;
+        }
+        tr:nth-child(even) { background: #0f172a; }
+        tr:nth-child(odd) { background: #1e293b; }
+        pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 18px;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            border: 1px solid #334155;
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+        code {
+            background: #1e293b;
+            color: #f472b6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        pre code {
+            background: transparent;
+            color: #e2e8f0;
+            padding: 0;
+            border-radius: 0;
+        }
+        .example {
+            border-left: 4px solid #22c55e;
+            background: #0f172a;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .example strong { color: #86efac; }
+        .highlight {
+            border-left: 4px solid #f59e0b;
+            background: #0f172a;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .highlight strong { color: #fcd34d; }
+        .hack {
+            border-left: 4px solid #ef4444;
+            background: #0f172a;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .hack strong { color: #fca5a5; }
+        .qa {
+            border-left: 4px solid #6366f1;
+            background: #0f172a;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .qa strong { color: #a5b4fc; }
+        .trick-box {
+            border: 2px solid #f59e0b;
+            background: #0f172a;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+        }
+        .trick-box strong { color: #fcd34d; }
+        .video-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: #e0e7ff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin: 6px 8px 6px 0;
+            font-weight: 500;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+        }
+        .video-link.hindi {
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+        }
+        .video-link.hindi:hover {
+            box-shadow: 0 6px 20px rgba(168,85,247,0.4);
+        }
+        ul, ol { padding-left: 25px; margin: 10px 0; color: #cbd5e1; }
+        li { margin-bottom: 6px; }
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            h1 { font-size: 1.5rem; }
+            h2 { font-size: 1.3rem; }
+            .section-card, .header { padding: 18px; }
+            table { font-size: 0.85rem; }
+            th, td { padding: 8px 10px; }
+            pre { font-size: 0.8rem; padding: 12px; }
+        }
+        .co-tag {
+            display: inline-block;
+            background: #065f46;
+            color: #6ee7b7;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>Experiment 9: Develop a Web Application Using Hibernate Framework</h1>
+        <p><strong>Course:</strong> IT3508 – Programming Lab II</p>
+        <p><span class="meta-badge">CO3</span> Design and develop database-integrated web applications using Spring Boot, Hibernate ORM, and HQL</p>
+    </div>
+
+    <!-- Objective -->
+    <div class="section-card">
+        <h2>Objective</h2>
+        <p>To develop a web application using the Hibernate ORM (Object-Relational Mapping) framework for data persistence, retrieval, update, and deletion operations. The application demonstrates entity mapping, HQL queries, Criteria API, transaction management, and pagination.</p>
+    </div>
+
+    <!-- Theory -->
+    <div class="section-card">
+        <h2>Theory</h2>
+        <p>Hibernate is an open-source ORM framework for Java that maps Java classes (POJOs) to database tables. It eliminates manual JDBC code and provides automatic table creation, relationship management, and a powerful query language (HQL).</p>
+
+        <table>
+            <tr><th>Concept</th><th>Description</th></tr>
+            <tr><td><strong>SessionFactory</strong></td><td>A thread-safe, heavyweight object created once per application. It provides (opens) Session objects and caches database connection info, mappings, and compiled SQL.</td></tr>
+            <tr><td><strong>Session</strong></td><td>A single-threaded, short-lived wrapper around a JDBC connection. Used for CRUD operations and query execution. Opened per request/unit of work, closed after use.</td></tr>
+            <tr><td><strong>Transaction</strong></td><td>Represents a database transaction. Must begin before write operations (save/update/delete) and commit or rollback on completion. Ensures ACID properties.</td></tr>
+            <tr><td><strong>HQL (Hibernate Query Language)</strong></td><td>An object-oriented query language similar to SQL but operates on entity objects and their properties (e.g., <code>FROM Book WHERE author LIKE :author</code>) instead of tables/columns.</td></tr>
+            <tr><td><strong>Criteria API</strong></td><td>A type-safe, programmatic way to build queries using Java objects rather than strings. Useful for dynamic query construction with filters and sorting.</td></tr>
+            <tr><td><strong>JPA Annotations</strong></td><td><code>@Entity</code>, <code>@Table</code>, <code>@Id</code>, <code>@Column</code>, <code>@GeneratedValue</code> map Java class fields to database columns without XML.</td></tr>
+            <tr><td><strong>Lazy / Eager Loading</strong></td><td>Lazy loading fetches associated entities only when accessed; eager loading fetches them immediately. Controlled via <code>fetch = FetchType.LAZY</code> or <code>FetchType.EAGER</code>.</td></tr>
+            <tr><td><strong>Cascade Types</strong></td><td>Defines how operations (persist, merge, delete) are propagated from parent to child entities (e.g., <code>CascadeType.ALL</code>).</td></tr>
+        </table>
+    </div>
+
+    <!-- Program Code -->
+    <div class="section-card">
+        <h2>Program Code: Book Management System</h2>
+
+        <h3>1. Book.java (JPA Entity with full annotations)</h3>
+        <pre><code>import javax.persistence.*;
+import java.util.Date;
+
+@Entity
+@Table(name = "books")
+public class Book {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "book_id")
+    private Long id;
+
+    @Column(name = "title", nullable = false, length = 200)
+    private String title;
+
+    @Column(name = "author", nullable = false, length = 150)
+    private String author;
+
+    @Column(name = "isbn", unique = true, length = 20)
+    private String isbn;
+
+    @Column(name = "price")
+    private Double price;
+
+    @Column(name = "quantity")
+    private int quantity;
+
+    @Column(name = "category", length = 50)
+    private String category;
+
+    @Temporal(TemporalType.DATE)
+    @Column(name = "publish_date")
+    private Date publishDate;
+
+    @Lob
+    @Column(name = "description")
+    private String description;
+
+    @Version
+    @Column(name = "version")
+    private int version;
+
+    public Book() {}
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
+    public String getAuthor() { return author; }
+    public void setAuthor(String author) { this.author = author; }
+    public String getIsbn() { return isbn; }
+    public void setIsbn(String isbn) { this.isbn = isbn; }
+    public Double getPrice() { return price; }
+    public void setPrice(Double price) { this.price = price; }
+    public int getQuantity() { return quantity; }
+    public void setQuantity(int quantity) { this.quantity = quantity; }
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
+    public Date getPublishDate() { return publishDate; }
+    public void setPublishDate(Date publishDate) { this.publishDate = publishDate; }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+    public int getVersion() { return version; }
+    public void setVersion(int version) { this.version = version; }
+}</code></pre>
+
+        <h3>2. hibernate.cfg.xml (with C3P0 connection pool)</h3>
+        <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE hibernate-configuration PUBLIC
+    "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+    "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd"&gt;
+
+&lt;hibernate-configuration&gt;
+    &lt;session-factory&gt;
+        &lt;!-- Database connection --&gt;
+        &lt;property name="hibernate.connection.driver_class"&gt;com.mysql.cj.jdbc.Driver&lt;/property&gt;
+        &lt;property name="hibernate.connection.url"&gt;jdbc:mysql://localhost:3306/library_db&lt;/property&gt;
+        &lt;property name="hibernate.connection.username"&gt;root&lt;/property&gt;
+        &lt;property name="hibernate.connection.password"&gt;password&lt;/property&gt;
+
+        &lt;!-- Hibernate properties --&gt;
+        &lt;property name="hibernate.dialect"&gt;org.hibernate.dialect.MySQL8Dialect&lt;/property&gt;
+        &lt;property name="hibernate.show_sql"&gt;true&lt;/property&gt;
+        &lt;property name="hibernate.format_sql"&gt;true&lt;/property&gt;
+        &lt;property name="hibernate.hbm2ddl.auto"&gt;update&lt;/property&gt;
+
+        &lt;!-- C3P0 Connection Pool --&gt;
+        &lt;property name="hibernate.c3p0.min_size"&gt;5&lt;/property&gt;
+        &lt;property name="hibernate.c3p0.max_size"&gt;20&lt;/property&gt;
+        &lt;property name="hibernate.c3p0.timeout"&gt;300&lt;/property&gt;
+        &lt;property name="hibernate.c3p0.max_statements"&gt;50&lt;/property&gt;
+        &lt;property name="hibernate.c3p0.idle_test_period"&gt;3000&lt;/property&gt;
+
+        &lt;!-- Entity mappings --&gt;
+        &lt;mapping class="com.example.Book"/&gt;
+    &lt;/session-factory&gt;
+&lt;/hibernate-configuration&gt;</code></pre>
+
+        <h3>3. HibernateUtil.java (SessionFactory singleton)</h3>
+        <pre><code>import org.hibernate.SessionFactory;
+import org.hibernate.cfg.Configuration;
+
+public class HibernateUtil {
+
+    private static final SessionFactory sessionFactory = buildSessionFactory();
+
+    private static SessionFactory buildSessionFactory() {
+        try {
+            return new Configuration().configure().buildSessionFactory();
+        } catch (Throwable ex) {
+            System.err.println("SessionFactory creation failed: " + ex);
+            throw new ExceptionInInitializerError(ex);
+        }
+    }
+
+    public static SessionFactory getSessionFactory() {
+        return sessionFactory;
+    }
+
+    public static void shutdown() {
+        getSessionFactory().close();
+    }
+}</code></pre>
+
+        <h3>4. BookDAO.java (Full CRUD + HQL + Pagination + Aggregate queries)</h3>
+        <pre><code>import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.query.Query;
+import java.util.List;
+
+public class BookDAO {
+
+    // --- CREATE ---
+    public void saveBook(Book book) {
+        Transaction transaction = null;
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            transaction = session.beginTransaction();
+            session.save(book);
+            transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null) transaction.rollback();
+            e.printStackTrace();
+        }
+    }
+
+    // --- READ by ID ---
+    public Book getBook(Long id) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            return session.get(Book.class, id);
+        }
+    }
+
+    // --- READ all ---
+    public List&lt;Book&gt; getAllBooks() {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            Query&lt;Book&gt; query = session.createQuery("FROM Book", Book.class);
+            return query.list();
+        }
+    }
+
+    // --- UPDATE ---
+    public void updateBook(Book book) {
+        Transaction transaction = null;
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            transaction = session.beginTransaction();
+            session.update(book);
+            transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null) transaction.rollback();
+            e.printStackTrace();
+        }
+    }
+
+    // --- DELETE ---
+    public void deleteBook(Long id) {
+        Transaction transaction = null;
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            transaction = session.beginTransaction();
+            Book book = session.get(Book.class, id);
+            if (book != null) session.delete(book);
+            transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null) transaction.rollback();
+            e.printStackTrace();
+        }
+    }
+
+    // --- HQL: Find by author (LIKE) ---
+    public List&lt;Book&gt; findBooksByAuthor(String author) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            Query&lt;Book&gt; query = session.createQuery(
+                "FROM Book WHERE author LIKE :author", Book.class);
+            query.setParameter("author", "%" + author + "%");
+            return query.list();
+        }
+    }
+
+    // --- HQL: Find by category ---
+    public List&lt;Book&gt; findBooksByCategory(String category) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            Query&lt;Book&gt; query = session.createQuery(
+                "FROM Book WHERE category = :category", Book.class);
+            query.setParameter("category", category);
+            return query.list();
+        }
+    }
+
+    // --- HQL: Price range query ---
+    public List&lt;Book&gt; findBooksInPriceRange(double min, double max) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            Query&lt;Book&gt; query = session.createQuery(
+                "FROM Book WHERE price BETWEEN :min AND :max ORDER BY price", Book.class);
+            query.setParameter("min", min);
+            query.setParameter("max", max);
+            return query.list();
+        }
+    }
+
+    // --- Pagination ---
+    public List&lt;Book&gt; getBooksPaginated(int pageNumber, int pageSize) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            Query&lt;Book&gt; query = session.createQuery("FROM Book", Book.class);
+            query.setFirstResult((pageNumber - 1) * pageSize);
+            query.setMaxResults(pageSize);
+            return query.list();
+        }
+    }
+
+    // --- Aggregate: Count ---
+    public Long getBookCount() {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            Query&lt;Long&gt; query = session.createQuery(
+                "SELECT COUNT(b) FROM Book b", Long.class);
+            return query.uniqueResult();
+        }
+    }
+
+    // --- Aggregate: Average Price ---
+    public Double getAveragePrice() {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            Query&lt;Double&gt; query = session.createQuery(
+                "SELECT AVG(b.price) FROM Book b", Double.class);
+            return query.uniqueResult();
+        }
+    }
+
+    // --- HQL: Named parameter query ---
+    public List&lt;Book&gt; findBooksByTitleKeyword(String keyword) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            Query&lt;Book&gt; query = session.createQuery(
+                "FROM Book WHERE LOWER(title) LIKE LOWER(:kw)", Book.class);
+            query.setParameter("kw", "%" + keyword + "%");
+            return query.list();
+        }
+    }
+}</code></pre>
+
+        <h3>5. BookService.java (Business logic layer)</h3>
+        <pre><code>import java.util.List;
+
+public class BookService {
+
+    private BookDAO bookDAO;
+
+    public BookService() {
+        this.bookDAO = new BookDAO();
+    }
+
+    public void addBook(String title, String author, String isbn,
+                        double price, int quantity, String category) {
+        Book book = new Book();
+        book.setTitle(title);
+        book.setAuthor(author);
+        book.setIsbn(isbn);
+        book.setPrice(price);
+        book.setQuantity(quantity);
+        book.setCategory(category);
+        book.setPublishDate(new java.util.Date());
+        bookDAO.saveBook(book);
+        System.out.println("Book added successfully: " + title);
+    }
+
+    public void displayAllBooks() {
+        List&lt;Book&gt; books = bookDAO.getAllBooks();
+        System.out.println("\n=== All Books ===");
+        System.out.printf("%-5s %-30s %-20s %-10s %-8s%n",
+                "ID", "Title", "Author", "Price", "Qty");
+        System.out.println("-".repeat(75));
+        for (Book book : books) {
+            System.out.printf("%-5d %-30s %-20s %-10.2f %-8d%n",
+                    book.getId(),
+                    truncate(book.getTitle(), 28),
+                    truncate(book.getAuthor(), 18),
+                    book.getPrice(),
+                    book.getQuantity());
+        }
+    }
+
+    public void searchByAuthor(String author) {
+        List&lt;Book&gt; books = bookDAO.findBooksByAuthor(author);
+        System.out.println("\n=== Books by '" + author + "' ===");
+        for (Book book : books) {
+            System.out.println(book.getId() + ". " + book.getTitle()
+                    + " by " + book.getAuthor() + " - $" + book.getPrice());
+        }
+    }
+
+    public void searchByPriceRange(double min, double max) {
+        List&lt;Book&gt; books = bookDAO.findBooksInPriceRange(min, max);
+        System.out.println("\n=== Books between $" + min + " - $" + max + " ===");
+        for (Book book : books) {
+            System.out.printf("%d. %-30s $%.2f%n", book.getId(), book.getTitle(), book.getPrice());
+        }
+    }
+
+    private String truncate(String str, int maxLength) {
+        if (str == null) return "";
+        return str.length() > maxLength
+                ? str.substring(0, maxLength - 3) + "..."
+                : str;
+    }
+}</code></pre>
+
+        <h3>6. MainApplication.java (Console-based menu driver)</h3>
+        <pre><code>import java.util.Scanner;
+
+public class MainApplication {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        BookService bookService = new BookService();
+
+        while (true) {
+            System.out.println("\n=== Book Management System ===");
+            System.out.println("1. Add Book");
+            System.out.println("2. View All Books");
+            System.out.println("3. Search by Author");
+            System.out.println("4. Search by Price Range");
+            System.out.println("5. Get Book Count &amp; Avg Price");
+            System.out.println("6. Exit");
+            System.out.print("Choose option: ");
+
+            int choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Title: ");
+                    String title = scanner.nextLine();
+                    System.out.print("Author: ");
+                    String author = scanner.nextLine();
+                    System.out.print("ISBN: ");
+                    String isbn = scanner.nextLine();
+                    System.out.print("Price: ");
+                    double price = scanner.nextDouble();
+                    System.out.print("Quantity: ");
+                    int qty = scanner.nextInt();
+                    scanner.nextLine();
+                    System.out.print("Category: ");
+                    String category = scanner.nextLine();
+                    bookService.addBook(title, author, isbn, price, qty, category);
+                    break;
+
+                case 2:
+                    bookService.displayAllBooks();
+                    break;
+
+                case 3:
+                    System.out.print("Enter author name: ");
+                    String searchAuthor = scanner.nextLine();
+                    bookService.searchByAuthor(searchAuthor);
+                    break;
+
+                case 4:
+                    System.out.print("Min price: ");
+                    double min = scanner.nextDouble();
+                    System.out.print("Max price: ");
+                    double max = scanner.nextDouble();
+                    bookService.searchByPriceRange(min, max);
+                    break;
+
+                case 5:
+                    BookDAO dao = new BookDAO();
+                    System.out.println("Total Books: " + dao.getBookCount());
+                    System.out.println("Average Price: $" + String.format("%.2f", dao.getAveragePrice()));
+                    break;
+
+                case 6:
+                    System.out.println("Exiting... Goodbye!");
+                    HibernateUtil.shutdown();
+                    return;
+
+                default:
+                    System.out.println("Invalid option! Choose 1-6.");
+            }
+        }
+    }
+}</code></pre>
+    </div>
+
+    <!-- Output -->
+    <div class="section-card">
+        <h2>Output</h2>
+        <pre><code>=== Book Management System ===
+1. Add Book
+2. View All Books
+3. Search by Author
+4. Search by Price Range
+5. Get Book Count & Avg Price
+6. Exit
+Choose option: 1
+
+Title: Hibernate in Action
+Author: Christian Bauer
+ISBN: 978-1-932394-04-5
+Price: 45.99
+Quantity: 10
+Category: Programming
+Book added successfully: Hibernate in Action
+
+Hibernate SQL Log:
+Hibernate: insert into books (title, author, isbn, price, quantity, category, publish_date, version)
+values (?, ?, ?, ?, ?, ?, ?, ?)
+
+=== All Books ===
+ID    Title                          Author               Price      Qty
+---------------------------------------------------------------------------
+1     Hibernate in Action            Christian Bauer       45.99     10
+2     Java Persistence with Hibernate Gavin King            55.50      5
+
+=== Books by 'Christian Bauer' ===
+1. Hibernate in Action by Christian Bauer - $45.99
+
+=== Books between $40 - $60 ===
+1. Hibernate in Action               $45.99
+2. Java Persistence with Hibernate   $55.50
+
+Total Books: 2
+Average Price: $50.75</code></pre>
+    </div>
+
+    <!-- Use in Real Life -->
+    <div class="section-card">
+        <h2>Use in Real Life</h2>
+        <p>Hibernate ORM is used extensively in enterprise Java applications for data persistence. Here are real-world domains that leverage Hibernate:</p>
+        <table>
+            <tr><th>Domain</th><th>How Hibernate is Used</th></tr>
+            <tr><td>Library Management Systems</td><td>Book catalogs, member records, and borrowing transactions are mapped as Hibernate entities with relationships (OneToMany for member-loans, ManyToMany for book-categories).</td></tr>
+            <tr><td>E-Commerce Catalogs</td><td>Product catalogs with categories, pricing, inventory, and reviews use Hibernate for CRUD and HQL for complex search queries with filtering and pagination.</td></tr>
+            <tr><td>Healthcare Records</td><td>Patient data, appointments, prescriptions, and billing are managed with Hibernate entities, using lazy loading for large medical history records.</td></tr>
+            <tr><td>Banking Systems</td><td>Account management, transaction logs, and customer profiles use Hibernate's transaction management and optimistic locking via @Version for concurrent access control.</td></tr>
+            <tr><td>Content Management Systems</td><td>Articles, categories, tags, and user comments are mapped as Hibernate entities with cascade operations for automatic child entity persistence.</td></tr>
+        </table>
+
+        <div class="highlight">
+            <strong>Performance Tip:</strong> Use <code>hibernate.hbm2ddl.auto=validate</code> in production (not <code>update</code>) to prevent accidental schema changes. Use second-level caching (Ehcache/Redis) for frequently accessed, rarely changed data.
+        </div>
+    </div>
+
+    <!-- Viva Questions -->
+    <div class="section-card">
+        <h2>Viva Questions &amp; Answers</h2>
+
+        <div class="qa">
+            <strong>Q1: What is the difference between Hibernate SessionFactory and Session?</strong>
+            <p>A: SessionFactory is a thread-safe, heavyweight object created once per database — it holds entity mappings, connection pool config, and cached SQL. Session is a lightweight, single-threaded wrapper around a JDBC connection — it is created per unit of work (e.g., per HTTP request), used for CRUD operations, and closed after use. SessionFactory opens Sessions.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q2: How does Hibernate differ from JDBC?</strong>
+            <p>A: JDBC requires manual SQL writing, result set mapping, connection management, and exception handling. Hibernate automates all of this: it generates SQL from HQL, maps ResultSet rows to Java objects automatically, manages connection pooling via C3P0/HikariCP, and provides transaction management. Hibernate also supports caching, lazy loading, and inheritance mapping — features absent in raw JDBC.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q3: What is HQL and how is it different from SQL?</strong>
+            <p>A: HQL (Hibernate Query Language) is an object-oriented query language. The key differences: (a) HQL operates on entity class names and Java property names (e.g., <code>FROM Book WHERE author LIKE :author</code>), not table/column names. (b) HQL is database-independent — Hibernate translates it to the dialect-specific SQL. (c) HQL returns entity objects (List&lt;Book&gt;), not Object arrays, so no manual mapping is needed.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q4: Explain the role of Transaction in Hibernate. Why is rollback() important?</strong>
+            <p>A: Transaction ensures ACID properties for database operations. <code>session.beginTransaction()</code> starts a transaction; <code>commit()</code> persists changes; <code>rollback()</code> undoes all changes if an error occurs. Without rollback, a failed operation could leave the database in an inconsistent state — for example, debiting one account without crediting another. Always wrap write operations in try-catch with rollback in the catch block.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q5: What is the Criteria API and when would you use it over HQL?</strong>
+            <p>A: The Criteria API (now JPA Criteria) builds queries programmatically using Java objects rather than HQL strings. Use it when: (a) queries are dynamically constructed based on user input (e.g., optional filters), (b) you need type safety with compile-time checking, (c) you want to avoid string concatenation that could lead to HQL injection. Example: <code>CriteriaBuilder cb = session.getCriteriaBuilder(); CriteriaQuery&lt;Book&gt; cq = cb.createQuery(Book.class);</code></p>
+        </div>
+
+        <div class="qa">
+            <strong>Q6: What is the difference between <code>session.get()</code> and <code>session.load()</code>?</strong>
+            <p>A: <code>get()</code> eagerly fetches the entity — it hits the database immediately and returns null if not found. <code>load()</code> returns a proxy (lazy) — it only hits the database when a property other than the ID is accessed, and throws ObjectNotFoundException if the entity does not exist. Use <code>get()</code> when you're unsure if the entity exists; use <code>load()</code> when you're confident and want to avoid an extra database round-trip.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q7: What is the @Version annotation used for?</strong>
+            <p>A: @Version enables optimistic locking. Hibernate increments the version field on every update. When two users try to update the same row simultaneously, Hibernate checks the version: if the version in the database is higher than the version in the Session, it throws StaleObjectStateException. This prevents lost updates without using database-level locks, improving concurrency in read-heavy applications.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q8: Explain the importance of the hibernate.hbm2ddl.auto property.</strong>
+            <p>A: This property controls automatic schema generation. Options: <code>create</code> (drops and recreates — use for tests only), <code>update</code> (alters existing schema — risky in production), <code>validate</code> (checks mapping matches schema — safe for production), <code>create-drop</code> (creates on start, drops on end — for test suites). For production, <code>validate</code> is recommended with manual DDL management via migration tools like Flyway.</p>
+        </div>
+    </div>
+
+    <!-- YouTube Reference Links -->
+    <div class="section-card">
+        <h2>YouTube Reference Links</h2>
+        <p>Recommended tutorials for mastering Hibernate ORM:</p>
+        <div style="margin-top: 12px;">
+            <a class="video-link" href="https://www.youtube.com/watch?v=QDDwwe6UejE" target="_blank">Hibernate Full Course</a>
+            <a class="video-link" href="https://www.youtube.com/watch?v=e8R9cZ8eP6M" target="_blank">HQL &amp; Criteria API Tutorial</a>
+            <a class="video-link" href="https://www.youtube.com/watch?v=JR7kw1wo5iI" target="_blank">JPA Entity Mapping Deep Dive</a>
+            <a class="video-link" href="https://www.youtube.com/watch?v=KzP1mQOX9SU" target="_blank">Hibernate Transaction Management</a>
+            <a class="video-link hindi" href="https://www.youtube.com/watch?v=5UomEZoO0vo" target="_blank">Hibernate Tutorial in Hindi</a>
+            <a class="video-link hindi" href="https://www.youtube.com/watch?v=ZCIB1qOsSX0" target="_blank">HQL Queries in Hindi</a>
+        </div>
+    </div>
+
+    <!-- Tricks to Remember -->
+    <div class="section-card">
+        <h2>Tricks to Remember</h2>
+
+        <div class="trick-box">
+            <strong>Hibernate CRUD — "GSUD"</strong>
+            <p><strong>G</strong>et/Load (read) → <strong>S</strong>ave (create) → <strong>U</strong>pdate → <strong>D</strong>elete. Remember the Session methods: <code>session.get()</code>, <code>session.save()</code>, <code>session.update()</code>, <code>session.delete()</code>.</p>
+        </div>
+
+        <div class="trick-box">
+            <strong>SessionFactory Singleton — "HSC"</strong>
+            <p><strong>H</strong>ibernateUtil → <strong>S</strong>essionFactory (build once from configure()) → <strong>C</strong>lose on shutdown. The factory is created once, cached as a static final field, and accessed globally via <code>HibernateUtil.getSessionFactory()</code>.</p>
+        </div>
+
+        <div class="trick-box">
+            <strong>Transaction Pattern — "BCC"</strong>
+            <p><strong>B</strong>egin → <strong>C</strong>ommit or <strong>C</strong>atch+rollback. Every write operation follows: <code>tx = session.beginTransaction()</code> → try { do work; tx.commit(); } catch { tx.rollback(); }.</p>
+        </div>
+
+        <div class="trick-box">
+            <strong>HQL vs SQL — "ECP"</strong>
+            <p><strong>E</strong>ntity names (not tables) → <strong>C</strong>olumn properties (not columns) → <strong>P</strong>arameter binding with :param (not ?). Example: <code>FROM Book WHERE price BETWEEN :min AND :max</code>.</p>
+        </div>
+
+        <div class="trick-box">
+            <strong>Hibernate Config — "DDP"</strong>
+            <p><strong>D</strong>ialect → <strong>D</strong>river → <strong>P</strong>ool. Three critical configuration groups: database dialect (e.g., MySQL8Dialect), connection driver (com.mysql.cj.jdbc.Driver), and connection pool settings (C3P0 min/max).</p>
+        </div>
+    </div>
+
+    <!-- Conclusion -->
+    <div class="section-card">
+        <h2>Conclusion</h2>
+        <p>Successfully developed a Book Management System using the Hibernate ORM framework with complete CRUD operations, HQL queries (including LIKE, BETWEEN, aggregate functions), pagination support, and transaction management. The application demonstrates the full ORM lifecycle: entity mapping with JPA annotations, SessionFactory singleton pattern, session-per-request pattern, and ACID-compliant transactions. Hibernate eliminates boilerplate JDBC code and provides database-independent persistence for Java applications.</p>
+    </div>
+
+</div>
+</body>
+</html>

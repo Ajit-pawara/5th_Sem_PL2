@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java PL2 — Complete Revision Guide</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#e2e8f0;line-height:1.7;min-height:100vh; }
+  .container { max-width:960px; margin:0 auto; padding:40px 24px 80px; }
+  .header { text-align:center; padding:48px 0 32px; border-bottom:1px solid #334155; margin-bottom:40px; }
+  .header h1 { font-size:28px; font-weight:800; background:linear-gradient(135deg,#60a5fa,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .header p { color:#94a3b8; margin-top:8px; }
+  .header .badge { display:inline-block; background:#1e40af; color:#93c5fd; padding:4px 16px; border-radius:20px; font-size:13px; font-weight:600; margin-top:12px; }
+  .section { background:#1e293b; border:1px solid #334155; border-radius:16px; padding:28px; margin-bottom:24px; transition:box-shadow 0.2s; }
+  .section:hover { box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+  .section h2 { font-size:22px; font-weight:700; color:#60a5fa; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .section h2 .num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; background:#1e40af; border-radius:8px; font-size:14px; color:#fff; flex-shrink:0; }
+  .section h3 { font-size:17px; font-weight:600; color:#c7d2fe; margin:16px 0 10px; }
+  .section p { color:#cbd5e1; margin-bottom:8px; }
+  .section ul,.section ol { color:#cbd5e1; margin:6px 0 10px 20px; }
+  .section li { margin:3px 0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; border-radius:10px; overflow:hidden; font-size:13px; }
+  th { background:#1e40af; color:#bfdbfe; font-weight:600; padding:8px 12px; text-align:left; }
+  td { padding:7px 12px; border-bottom:1px solid #334155; color:#cbd5e1; }
+  tr:last-child td { border-bottom:none; }
+  tr:nth-child(even) td { background:#1a2538; }
+  .trick-box { background:linear-gradient(135deg,#1e1b4b,#172554); border:1px solid #4338ca; padding:14px 18px; border-radius:10px; margin:10px 0; }
+  .trick-box strong { color:#a5b4fc; }
+  .trick-box ul { margin:4px 0 0 16px; }
+  .trick-box li { color:#c7d2fe; font-size:14px; }
+  .key { color:#fbbf24; font-weight:700; }
+  .def { color:#86efac; }
+  .formula { font-family:'Courier New',monospace; color:#22d3ee; background:#0a0f1a; padding:6px 12px; border-radius:6px; margin:6px 0; font-size:13px; }
+  .mini-table td { font-size:12px; padding:5px 8px; }
+  pre { background:#0f172a; padding:10px; border-radius:8px; overflow-x:auto; font-size:12px; color:#e2e8f0; border:1px solid #334155; margin:8px 0; }
+  code { color:#a5b4fc; }
+  @media (max-width:600px) {
+    .container { padding:16px; }
+    .section { padding:18px; }
+    table { font-size:11px; }
+    th,td { padding:5px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Java Programming Lab II — Complete Revision Guide</h1>
+    <p>All 12 Experiments: Servlets → Spring — Concepts + Code + Tricks</p>
+    <span class="badge">IT3508 — Last-Minute Revision</span>
+  </div>
+
+  <!-- EXP 1 -->
+  <div class="section">
+    <h2><span class="num">1</span> Java Servlets</h2>
+    <p><span class="key">Servlet:</span> Java class that handles HTTP requests on server side. Extends <span class="def">HttpServlet</span>.</p>
+    <p><span class="key">Methods:</span> <span class="def">doGet()</span>, <span class="def">doPost()</span>, service(), init(), destroy().</p>
+    <p><span class="key">Lifecycle:</span> <span class="def">init()</span> → <span class="def">service()</span> (doGet/doPost) → <span class="def">destroy()</span>.</p>
+    <p><span class="key">Web.xml:</span> Maps URL patterns to servlet classes.</p>
+    <pre>&lt;servlet&gt;&lt;servlet-name&gt;MyServlet&lt;/servlet-name&gt;&lt;servlet-class&gt;com.MyServlet&lt;/servlet-class&gt;&lt;/servlet&gt;
+&lt;servlet-mapping&gt;&lt;servlet-name&gt;MyServlet&lt;/servlet-name&gt;&lt;url-pattern&gt;/hello&lt;/url-pattern&gt;&lt;/servlet-mapping&gt;</pre>
+    <div class="trick-box">
+      <strong>"Servlet = Java code that responds to HTTP"</strong><br>
+      GET = doGet (form data in URL). POST = doPost (form data in body).<br>
+      Tomcat is the most common servlet container.
+    </div>
+  </div>
+
+  <!-- EXP 2 -->
+  <div class="section">
+    <h2><span class="num">2</span> JSP (Java Server Pages)</h2>
+    <p><span class="key">JSP:</span> HTML with embedded Java code. Translates to Servlet internally.</p>
+    <p><span class="key">Scriptlets:</span> <span class="def">&lt;% Java code %&gt;</span> — runs in request processing.</p>
+    <p><span class="key">Expressions:</span> <span class="def">&lt;%= expr %&gt;</span> — outputs value. <span class="key">Declarations:</span> <span class="def">&lt;%! method %&gt;</span>.</p>
+    <p><span class="key">Implicit Objects:</span> request, response, session, application, out, pageContext, config, page, exception.</p>
+    <div class="trick-box">
+      <strong>"JSP = HTML + Java in one file"</strong><br>
+      &lt;% %&gt; = scriptlet, &lt;%= %&gt; = expression, &lt;%! %&gt; = declaration.<br>
+      JSP tags: jsp:include, jsp:forward, jsp:useBean.
+    </div>
+  </div>
+
+  <!-- EXP 3 -->
+  <div class="section">
+    <h2><span class="num">3</span> JDBC</h2>
+    <p><span class="key">JDBC:</span> Java Database Connectivity — API to connect Java to any SQL database.</p>
+    <p><span class="key">Steps:</span></p>
+    <ol>
+      <li><span class="def">Class.forName("com.mysql.cj.jdbc.Driver")</span> — load driver</li>
+      <li><span class="def">DriverManager.getConnection(url, user, pass)</span> — connect</li>
+      <li><span class="def">Statement stmt = con.createStatement()</span> — create statement</li>
+      <li><span class="def">ResultSet rs = stmt.executeQuery("SELECT * FROM ...")</span> — execute</li>
+      <li>Close: rs.close() → stmt.close() → con.close()</li>
+    </ol>
+    <div class="trick-box">
+      <strong>"Load → Connect → Query → Process → Close"</strong><br>
+      PreparedStatement prevents SQL injection (parameterized queries).<br>
+      Driver types: Type 4 (pure Java, most common) = thin driver.
+    </div>
+  </div>
+
+  <!-- EXP 4 -->
+  <div class="section">
+    <h2><span class="num">4</span> JSP with JavaBeans</h2>
+    <p><span class="key">JavaBean:</span> Java class with <span class="def">no-arg constructor</span>, private fields, public getters/setters.</p>
+    <p><span class="key">JSP Bean tags:</span></p>
+    <pre>&lt;jsp:useBean id="user" class="com.User" scope="session" /&gt;
+&lt;jsp:setProperty name="user" property="*" /&gt;
+&lt;jsp:getProperty name="user" property="name" /&gt;</pre>
+    <p><span class="key">Scopes:</span> page < request < session < application.</p>
+    <div class="trick-box">
+      <strong>"Bean = data container with getters/setters"</strong><br>
+      property="*" = auto-maps all form fields to bean properties.<br>
+      useBean creates or finds existing bean in specified scope.
+    </div>
+  </div>
+
+  <!-- EXP 5 -->
+  <div class="section">
+    <h2><span class="num">5</span> Session Management</h2>
+    <p><span class="key">HTTP is stateless</span> — session management adds state across requests.</p>
+    <table class="mini-table">
+      <tr><th>Method</th><th>How it works</th></tr>
+      <tr><td>Cookies</td><td>Small data stored on client</td></tr>
+      <tr><td>URL Rewriting</td><td>Session ID appended to URL (?jsessionid=...)</td></tr>
+      <tr><td>Hidden Form Fields</td><td>&lt;input type="hidden" name="sessionid" value="..."&gt;</td></tr>
+      <tr><td>HttpSession</td><td>Server-side session object (most common)</td></tr>
+    </table>
+    <pre>HttpSession session = request.getSession();
+session.setAttribute("username", "John");
+session.getAttribute("username");</pre>
+    <div class="trick-box">
+      <strong>"Session = remember me across pages"</strong><br>
+      HttpSession is the standard Java EE approach. Cookie-based for persistence.
+    </div>
+  </div>
+
+  <!-- EXP 6 -->
+  <div class="section">
+    <h2><span class="num">6</span> Filters</h2>
+    <p><span class="key">Filter:</span> Intercepts requests/responses before/after servlet processing.</p>
+    <p><span class="key">Uses:</span> Authentication, Logging, Compression, Input validation, XSS prevention.</p>
+    <p><span class="key">Interface:</span> Implements <span class="def">javax.servlet.Filter</span> — doFilter(request, response, chain).</p>
+    <p><span class="key">Chain:</span> Filter → Filter → ... → Servlet. <span class="def">chain.doFilter()</span> passes to next filter/servlet.</p>
+    <div class="trick-box">
+      <strong>"Filter = guard at the door — checks before & after"</strong><br>
+      Configured in web.xml: &lt;filter&gt; → &lt;filter-mapping&gt;.<br>
+      Can wrap request/response using HttpServletRequestWrapper.
+    </div>
+  </div>
+
+  <!-- EXP 7 -->
+  <div class="section">
+    <h2><span class="num">7</span> Expression Language &amp; JSTL</h2>
+    <p><span class="key">EL:</span> <span class="def">${expr}</span> — simplifies data access in JSP. No Java code needed.</p>
+    <p><span class="key">Implicit EL objects:</span> param, paramValues, requestScope, sessionScope, applicationScope, header, cookie, initParam.</p>
+    <p><span class="key">JSTL (JSP Standard Tag Library):</span></p>
+    <table class="mini-table">
+      <tr><th>Tag Library</th><th>Prefix</th><th>Example</th></tr>
+      <tr><td>Core</td><td>c</td><td>&lt;c:if&gt;, &lt;c:forEach&gt;, &lt;c:out&gt;</td></tr>
+      <tr><td>SQL</td><td>sql</td><td>&lt;sql:query&gt;, &lt;sql:update&gt;</td></tr>
+      <tr><td>I18n</td><td>fmt</td><td>&lt;fmt:formatDate&gt;, &lt;fmt:message&gt;</td></tr>
+      <tr><td>Functions</td><td>fn</td><td>${fn:length()}, ${fn:contains()}</td></tr>
+    </table>
+    <pre>&lt;c:forEach items="${users}" var="u"&gt;${u.name}&lt;/c:forEach&gt;</pre>
+    <div class="trick-box">
+      <strong>"EL = ${shortcut}; JSTL = HTML-friendly Java logic"</strong><br>
+      JSTL replaces scriptlets with clean tags. EL auto-escapes XSS.
+    </div>
+  </div>
+
+  <!-- EXP 8 -->
+  <div class="section">
+    <h2><span class="num">8</span> JavaMail</h2>
+    <p><span class="key">JavaMail API:</span> Send/receive email from Java apps.</p>
+    <p><span class="key">Steps:</span></p>
+    <ol>
+      <li>Set properties: mail.smtp.host, mail.smtp.port, mail.smtp.auth</li>
+      <li>Create <span class="def">Session</span> with Authenticator</li>
+      <li>Create <span class="def">MimeMessage</span> — set From, To, Subject, Content</li>
+      <li><span class="def">Transport.send(msg)</span></li>
+    </ol>
+    <div class="trick-box">
+      <strong>"Properties → Session → Message → Transport.send"</strong><br>
+      Gmail SMTP: smtp.gmail.com:587 with TLS. App password required for 2FA accounts.<br>
+      MimeMultipart for attachments.
+    </div>
+  </div>
+
+  <!-- EXP 9 -->
+  <div class="section">
+    <h2><span class="num">9</span> Custom Tags</h2>
+    <p><span class="key">Custom Tag:</span> User-defined JSP tag — encapsulates reusable logic.</p>
+    <p><span class="key">Types:</span> <span class="def">Tag</span> (bodyless), <span class="def">BodyTag</span> (with body), <span class="def">SimpleTag</span> (simpler API).</p>
+    <p><span class="key">Implementation:</span> Create tag handler class → define .tld file → use in JSP.</p>
+    <pre>&lt;mytag:greeting name="John" /&gt;</pre>
+    <div class="trick-box">
+      <strong>"Custom Tag = reusable component for JSP"</strong><br>
+      TLD = Tag Library Descriptor. Maps tag name → handler class.
+    </div>
+  </div>
+
+  <!-- EXP 10 -->
+  <div class="section">
+    <h2><span class="num">10</span> Java Server Faces (JSF)</h2>
+    <p><span class="key">JSF:</span> Component-based MVC web framework — UI components + event handling.</p>
+    <p><span class="key">Managed Beans:</span> <span class="def">@ManagedBean</span> or <span class="def">@Named</span> — backing beans for UI.</p>
+    <p><span class="key">Facelets:</span> XHTML-based view technology. <span class="def">h:inputText</span>, <span class="def">h:commandButton</span>, <span class="def">h:dataTable</span>.</p>
+    <p><span class="key">Navigation:</span> Pages defined in faces-config.xml or via annotations.</p>
+    <div class="trick-box">
+      <strong>"JSF = MVC for Java web apps — reusable UI components"</strong><br>
+      @ManagedBean(name="user") → #{user.name} in XHTML.<br>
+      Converters & Validators: built-in date/number conversion, custom validation.
+    </div>
+  </div>
+
+  <!-- EXP 11 -->
+  <div class="section">
+    <h2><span class="num">11</span> Hibernate (ORM)</h2>
+    <p><span class="key">Hibernate:</span> ORM (Object-Relational Mapping) — maps Java objects to database tables.</p>
+    <p><span class="key">Core:</span> <span class="def">SessionFactory</span> → <span class="def">Session</span> → <span class="def">Transaction</span>.</p>
+    <table class="mini-table">
+      <tr><th>Annotation</th><th>Purpose</th></tr>
+      <tr><td>@Entity</td><td>Marks class as DB table</td></tr>
+      <tr><td>@Id</td><td>Primary key</td></tr>
+      <tr><td>@GeneratedValue</td><td>Auto-increment PK</td></tr>
+      <tr><td>@Column</td><td>Maps field to column</td></tr>
+      <tr><td>@OneToMany / @ManyToOne</td><td>Relationships</td></tr>
+    </table>
+    <div class="trick-box">
+      <strong>"Hibernate = Java ↔ Database bridge"</strong><br>
+      HQL = Hibernate Query Language (like SQL with objects).<br>
+      Lazy loading = fetch on demand. Caching: L1 (session) & L2 (session factory).
+    </div>
+  </div>
+
+  <!-- EXP 12 -->
+  <div class="section">
+    <h2><span class="num">12</span> Spring Framework</h2>
+    <p><span class="key">Spring:</span> Lightweight, IoC (Inversion of Control) container for Java EE.</p>
+    <p><span class="key">Core Concepts:</span></p>
+    <table class="mini-table">
+      <tr><th>Concept</th><th>Description</th></tr>
+      <tr><td>IoC / DI</td><td>Container manages object creation &amp; injection</td></tr>
+      <tr><td>@Component</td><td>Spring-managed bean</td></tr>
+      <tr><td>@Autowired</td><td>Dependency injection</td></tr>
+      <tr><td>@Controller / @Service / @Repository</td><td>Stereotypes (MVC layers)</td></tr>
+      <tr><td>Spring MVC</td><td>@RequestMapping, @RequestParam, ModelAndView</td></tr>
+      <tr><td>Spring Boot</td><td>Auto-configuration, embedded Tomcat, starter dependencies</td></tr>
+    </table>
+    <div class="trick-box">
+      <strong>"Spring = IoC container + DI + MVC framework"</strong><br>
+      Boot = Spring + auto-config + standalone. "Convention over configuration."<br>
+      REST: @RestController, @GetMapping, @PostMapping.
+    </div>
+  </div>
+
+  <!-- MASTER TABLE -->
+  <div class="section" style="background:linear-gradient(135deg,#0f172a,#1e1b4b);border-color:#4338ca;">
+    <h2><span class="num">★</span> Master Cheat Sheet</h2>
+    <table>
+      <tr><th>#</th><th>Experiment</th><th>Key Concept</th></tr>
+      <tr><td>1</td><td>Servlets</td><td>HttpServlet → doGet/doPost → web.xml mapping</td></tr>
+      <tr><td>2</td><td>JSP</td><td>HTML + &lt;% %&gt;, implicit objects (request, session)</td></tr>
+      <tr><td>3</td><td>JDBC</td><td>Load → Connect → Query → Close</td></tr>
+      <tr><td>4</td><td>JavaBeans</td><td>useBean + setProperty + getProperty</td></tr>
+      <tr><td>5</td><td>Session Mgmt</td><td>HttpSession, Cookie, URL Rewriting</td></tr>
+      <tr><td>6</td><td>Filters</td><td>Filter chain → doFilter → before/after servlet</td></tr>
+      <tr><td>7</td><td>EL &amp; JSTL</td><td>${expr}, &lt;c:forEach&gt;, &lt;c:if&gt;</td></tr>
+      <tr><td>8</td><td>JavaMail</td><td>Session → Message → Transport.send</td></tr>
+      <tr><td>9</td><td>Custom Tags</td><td>Tag handler + TLD file</td></tr>
+      <tr><td>10</td><td>JSF</td><td>ManagedBeans + Facelets + UI components</td></tr>
+      <tr><td>11</td><td>Hibernate</td><td>ORM, @Entity, SessionFactory, HQL</td></tr>
+      <tr><td>12</td><td>Spring</td><td>IoC, DI, @Autowired, Spring MVC, Spring Boot</td></tr>
+    </table>
+  </div>
+
+  <div style="text-align:center;padding:20px;color:#475569;font-size:13px;">End of Revision Guide — Best of Luck!</div>
+</div>
+</body>
+</html>

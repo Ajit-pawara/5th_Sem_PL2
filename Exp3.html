@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exp 3 - Spring Boot JPA Database | IT3508</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .header {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 30px 35px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        .header .sub { color: #94a3b8; font-size: 0.95rem; }
+        .header .sub strong { color: #cbd5e1; }
+        .co-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #1e40af, #7c3aed);
+            color: #fff;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+        .section {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 25px 30px;
+            margin-bottom: 20px;
+        }
+        .section h2 {
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #334155;
+        }
+        .section h3 {
+            color: #93c5fd;
+            margin: 18px 0 10px;
+            font-size: 1.1rem;
+        }
+        .section p { color: #cbd5e1; line-height: 1.7; margin-bottom: 10px; }
+        .section ul { color: #cbd5e1; padding-left: 22px; line-height: 1.8; }
+        .section ul li { margin-bottom: 5px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 18px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        table th {
+            background: #1e40af;
+            color: #fff;
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 600;
+        }
+        table td {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 10px 14px;
+            border-bottom: 1px solid #1e293b;
+        }
+        table tr:nth-child(even) td { background: #1a2332; }
+        pre {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 16px 20px;
+            overflow-x: auto;
+            margin: 10px 0 15px;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+        code { font-family: 'Consolas', 'Courier New', monospace; }
+        .example, .highlight, .hack, .qa, .trick-box {
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+        .example {
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 4px solid #22c55e;
+        }
+        .example p { color: #86efac; }
+        .highlight {
+            background: rgba(234, 179, 8, 0.1);
+            border-left: 4px solid #eab308;
+        }
+        .highlight p { color: #fde047; }
+        .hack {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid #ef4444;
+        }
+        .hack p { color: #fca5a5; }
+        .qa {
+            background: rgba(99, 102, 241, 0.08);
+            border-left: 4px solid #6366f1;
+        }
+        .qa .q { color: #fbbf24; font-weight: 600; }
+        .qa .a { color: #4ade80; font-weight: 600; }
+        .qa p { color: #cbd5e1; margin-bottom: 6px; }
+        .trick-box {
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid #f59e0b;
+            border-radius: 12px;
+        }
+        .trick-box p { color: #fbbf24; }
+        .video-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #4338ca, #6366f1);
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin: 4px 6px 4px 0;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+        .video-link.hindi {
+            background: linear-gradient(135deg, #6b21a8, #9333ea);
+        }
+        .video-link.hindi:hover {
+            box-shadow: 0 4px 15px rgba(147, 51, 234, 0.4);
+        }
+        .video-link::before { content: "▶ "; }
+        .tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .tag.hindi-tag { background: #6b21a8; color: #e9d5ff; }
+        .tag.eng-tag { background: #4338ca; color: #c7d2fe; }
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            .header { padding: 20px; }
+            .header h1 { font-size: 1.5rem; }
+            .section { padding: 18px 16px; }
+            table { font-size: 0.85rem; }
+            pre { font-size: 0.8rem; padding: 12px; }
+            .video-link { display: block; margin: 6px 0; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>Experiment 3: Spring Boot with Database &amp; JPA</h1>
+        <p class="sub"><strong>Course:</strong> IT3508 — Programming Lab II</p>
+        <span class="co-badge">CO3: Integrate databases using Spring Data JPA</span>
+    </div>
+
+    <div class="section">
+        <h2>Objective</h2>
+        <p>To integrate Spring Boot with a relational database using Spring Data JPA — implementing entity mapping, derived query methods, custom JPQL queries, and full CRUD operations through a REST API.</p>
+    </div>
+
+    <div class="section">
+        <h2>Theory</h2>
+        <p>Spring Data JPA provides a repository abstraction layer that eliminates boilerplate DAO code. It generates implementations at runtime based on method naming conventions. Key concepts:</p>
+        <table>
+            <tr><th>Annotation / Interface</th><th>Purpose</th></tr>
+            <tr><td>@Entity</td><td>Marks a POJO as a JPA entity (mapped to a database table)</td></tr>
+            <tr><td>@Table</td><td>Specifies the database table name (optional, defaults to class name)</td></tr>
+            <tr><td>@Id</td><td>Marks the primary key field</td></tr>
+            <tr><td>@GeneratedValue</td><td>Defines PK generation strategy (IDENTITY, SEQUENCE, TABLE, AUTO)</td></tr>
+            <tr><td>@Column</td><td>Customizes column name, nullable, length, unique constraints</td></tr>
+            <tr><td>JpaRepository&lt;T, ID&gt;</td><td>Interface providing save(), findById(), findAll(), deleteById(), count()</td></tr>
+            <tr><td>Derived Query Methods</td><td>Spring parses method names like findByGpaGreaterThanEqual() to generate queries</td></tr>
+            <tr><td>@Query</td><td>Custom JPQL (Java Persistence Query Language) or native SQL</td></tr>
+            <tr><td>@Param</td><td>Binds method parameter to named query parameter</td></tr>
+            <tr><td>@Transactional</td><td>Manages transaction boundaries (auto-commit, rollback on exception)</td></tr>
+        </table>
+
+        <div class="highlight">
+            <p><strong>Key Insight:</strong> Derived query methods are the killer feature — just declare <code>List&lt;Student&gt; findByNameContainingIgnoreCase(String name)</code> and Spring Data JPA writes the JPQL for you. Keywords: And, Or, Between, Containing, IgnoreCase, GreaterThan, OrderBy, etc.</p>
+        </div>
+
+        <div class="example">
+            <p><strong>Example:</strong> <code>findByGpaBetweenOrderByNameAsc(Double min, Double max)</code> translates to: <code>SELECT s FROM Student s WHERE s.gpa BETWEEN ?1 AND ?2 ORDER BY s.name ASC</code></p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Program Code — Student Management System</h2>
+
+        <h3>1. Student.java (Entity)</h3>
+        <pre>
+import jakarta.persistence.*;
+import java.time.LocalDate;
+
+@Entity
+@Table(name = "students")
+public class Student {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 100)
+    private String name;
+
+    @Column(unique = true, nullable = false)
+    private String email;
+
+    @Column(name = "enrollment_date", nullable = false)
+    private LocalDate enrollmentDate;
+
+    @Column(name = "gpa")
+    private Double gpa;
+
+    public Student() {}
+
+    public Student(String name, String email, LocalDate enrollmentDate, Double gpa) {
+        this.name = name;
+        this.email = email;
+        this.enrollmentDate = enrollmentDate;
+        this.gpa = gpa;
+    }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public LocalDate getEnrollmentDate() { return enrollmentDate; }
+    public void setEnrollmentDate(LocalDate enrollmentDate) { this.enrollmentDate = enrollmentDate; }
+    public Double getGpa() { return gpa; }
+    public void setGpa(Double gpa) { this.gpa = gpa; }
+}</pre>
+
+        <h3>2. StudentRepository.java</h3>
+        <pre>
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+import java.util.List;
+
+@Repository
+public interface StudentRepository extends JpaRepository&lt;Student, Long&gt; {
+
+    // Derived query methods
+    List&lt;Student&gt; findByNameContainingIgnoreCase(String name);
+    List&lt;Student&gt; findByGpaGreaterThanEqual(Double gpa);
+    List&lt;Student&gt; findByEmail(String email);
+    List&lt;Student&gt; findByGpaBetween(Double min, Double max);
+
+    // Count queries
+    long countByGpaGreaterThanEqual(Double gpa);
+
+    // Custom JPQL query
+    @Query("SELECT s FROM Student s WHERE s.gpa BETWEEN :min AND :max")
+    List&lt;Student&gt; findStudentsByGpaRange(@Param("min") Double min, @Param("max") Double max);
+
+    // Native SQL query
+    @Query(value = "SELECT * FROM students WHERE enrollment_date >= :date", nativeQuery = true)
+    List&lt;Student&gt; findStudentsEnrolledAfter(@Param("date") String date);
+}</pre>
+
+        <h3>3. StudentService.java</h3>
+        <pre>
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import java.util.List;
+
+@Service
+@Transactional
+public class StudentService {
+
+    private final StudentRepository studentRepository;
+
+    public StudentService(StudentRepository studentRepository) {
+        this.studentRepository = studentRepository;
+    }
+
+    public Student saveStudent(Student student) {
+        return studentRepository.save(student);
+    }
+
+    public List&lt;Student&gt; getAllStudents() {
+        return studentRepository.findAll();
+    }
+
+    public Student getStudentById(Long id) {
+        return studentRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Student not found with id: " + id));
+    }
+
+    public Student updateStudent(Long id, Student details) {
+        Student student = getStudentById(id);
+        student.setName(details.getName());
+        student.setEmail(details.getEmail());
+        student.setEnrollmentDate(details.getEnrollmentDate());
+        student.setGpa(details.getGpa());
+        return studentRepository.save(student);
+    }
+
+    public void deleteStudent(Long id) {
+        studentRepository.deleteById(id);
+    }
+
+    public List&lt;Student&gt; getStudentsByMinGpa(Double gpa) {
+        return studentRepository.findByGpaGreaterThanEqual(gpa);
+    }
+
+    public List&lt;Student&gt; getStudentsByGpaRange(Double min, Double max) {
+        return studentRepository.findStudentsByGpaRange(min, max);
+    }
+}</pre>
+
+        <h3>4. StudentController.java</h3>
+        <pre>
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/students")
+public class StudentController {
+
+    private final StudentService studentService;
+
+    public StudentController(StudentService studentService) {
+        this.studentService = studentService;
+    }
+
+    @GetMapping
+    public List&lt;Student&gt; getAllStudents() {
+        return studentService.getAllStudents();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity&lt;Student&gt; getStudent(@PathVariable Long id) {
+        return ResponseEntity.ok(studentService.getStudentById(id));
+    }
+
+    @PostMapping
+    public ResponseEntity&lt;Student&gt; createStudent(@RequestBody Student student) {
+        Student saved = studentService.saveStudent(student);
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity&lt;Student&gt; updateStudent(@PathVariable Long id, @RequestBody Student s) {
+        return ResponseEntity.ok(studentService.updateStudent(id, s));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity&lt;Void&gt; deleteStudent(@PathVariable Long id) {
+        studentService.deleteStudent(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/search/gpa")
+    public List&lt;Student&gt; getStudentsByMinGpa(@RequestParam Double min) {
+        return studentService.getStudentsByMinGpa(min);
+    }
+
+    @GetMapping("/search/gpa-range")
+    public List&lt;Student&gt; getStudentsByGpaRange(@RequestParam Double min, @RequestParam Double max) {
+        return studentService.getStudentsByGpaRange(min, max);
+    }
+}</pre>
+
+        <h3>5. application.properties</h3>
+        <pre>
+# H2 In-Memory Database
+spring.datasource.url=jdbc:h2:mem:studentdb
+spring.datasource.driverClassName=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+
+# JPA / Hibernate
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.H2Dialect
+
+# H2 Console (for manual inspection)
+spring.h2.console.enabled=true
+spring.h2.console.path=/h2-console
+
+# Server
+server.port=8080</pre>
+
+        <h3>6. pom.xml (Dependencies)</h3>
+        <pre>
+&lt;dependencies&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-starter-data-jpa&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;com.h2database&lt;/groupId&gt;
+        &lt;artifactId&gt;h2&lt;/artifactId&gt;
+        &lt;scope&gt;runtime&lt;/scope&gt;
+    &lt;/dependency&gt;
+&lt;/dependencies&gt;</pre>
+
+        <div class="hack">
+            <p><strong>Security Tip:</strong> In production, never use <code>ddl-auto=update</code> — use <code>validate</code> or Flyway/Liquibase for schema migrations. Also disable the H2 console in production as it exposes database access.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Output</h2>
+        <pre>
+Hibernate: create table students (
+    id bigint generated by default as identity,
+    enrollment_date date not null,
+    email varchar(255) not null,
+    gpa float(53),
+    name varchar(100) not null,
+    primary key (id)
+)
+Hibernate: alter table students add constraint UK_xxx unique (email)
+
+POST /api/students  -> 201 Created
+{
+  "id": 1,
+  "name": "Alice Johnson",
+  "email": "alice@example.com",
+  "enrollmentDate": "2025-08-01",
+  "gpa": 8.5
+}
+
+POST /api/students  -> 201 Created
+{
+  "id": 2,
+  "name": "Bob Smith",
+  "email": "bob@example.com",
+  "enrollmentDate": "2025-06-15",
+  "gpa": 6.2
+}
+
+GET /api/students/search/gpa?min=7.0  -> 200 OK
+[{"id":1,"name":"Alice Johnson","email":"alice@example.com","enrollmentDate":"2025-08-01","gpa":8.5}]
+
+GET /api/students/1  -> 200 OK
+{"id":1,"name":"Alice Johnson","email":"alice@example.com","enrollmentDate":"2025-08-01","gpa":8.5}
+
+DELETE /api/students/2  -> 204 No Content</pre>
+
+        <div class="example">
+            <p><strong>Observation:</strong> Hibernate auto-generated the SQL DDL from entity annotations. Derived method <code>findByGpaGreaterThanEqual(7.0)</code> produced the correct SQL WHERE clause automatically — zero manual query writing!</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Use in Real Life</h2>
+        <p>Spring Data JPA is the standard choice for database access in the Java ecosystem — used by startups and Fortune 500 companies alike.</p>
+        <table>
+            <tr><th>Application Type</th><th>How JPA Is Used</th></tr>
+            <tr><td>E-commerce (Amazon, Flipkart)</td><td>Product, Order, Customer entities with JPA repositories</td></tr>
+            <tr><td>Banking &amp; Fintech</td><td>Account, Transaction, User entities with @Transactional for atomic operations</td></tr>
+            <tr><td>Content Management Systems</td><td>Article, Category, Comment entities with derived queries</td></tr>
+            <tr><td>Healthcare (EMR systems)</td><td>Patient, Doctor, Appointment entities with custom @Query for reports</td></tr>
+            <tr><td>Learning Management Systems</td><td>Student, Course, Enrollment entities — exactly like our demo!</td></tr>
+            <tr><td>ERP &amp; CRM Systems</td><td>Employee, Invoice, Product entities with complex relationship mappings</td></tr>
+        </table>
+
+        <div class="highlight">
+            <p><strong>Did you know?</strong> Spring Data JPA supports multiple database types — H2 (dev/test), MySQL/PostgreSQL (prod), Oracle, and even NoSQL (via Spring Data MongoDB, Redis). Just change the datasource URL and driver — no code changes needed!</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Viva Questions &amp; Answers</h2>
+
+        <div class="qa">
+            <p class="q">Q1: What is Spring Data JPA and how does it differ from JPA?</p>
+            <p class="a">A: JPA (Java Persistence API) is a specification — an interface contract. Spring Data JPA is a Spring Framework module that implements JPA via Hibernate and adds a repository abstraction layer. It generates DAO implementations at runtime from interface method names, eliminating boilerplate.</p>
+        </div>
+
+        <div class="qa">
+            <p class="q">Q2: How do derived query methods work? Give examples of keywords.</p>
+            <p class="a">A: Spring Data JPA parses method names and generates JPQL queries. Keywords: findBy, And, Or, Between, LessThan, GreaterThan, Like, Containing, IgnoreCase, OrderBy, Top, Distinct. Example: <code>findTop5ByGpaGreaterThanEqualOrderByGpaDesc(Double gpa)</code> generates a query for top 5 students by GPA.</p>
+        </div>
+
+        <div class="qa">
+            <p class="q">Q3: What is the difference between JPQL and native SQL in @Query?</p>
+            <p class="a">A: JPQL queries entities (SELECT s FROM Student s WHERE s.name = :name) — database-independent. Native SQL queries tables directly (SELECT * FROM students WHERE name = :name) — database-specific but supports vendor features. Use nativeQuery = true for native SQL.</p>
+        </div>
+
+        <div class="qa">
+            <p class="q">Q4: What does @Transactional do? When should it be used?</p>
+            <p class="a">A: @Transactional wraps method execution in a database transaction. If an exception occurs, the transaction rolls back (no partial updates). Use on service-layer methods that perform multiple database operations. Spring also manages session lifecycle and lazy-loading within transactions.</p>
+        </div>
+
+        <div class="qa">
+            <p class="q">Q5: Explain GenerationType.IDENTITY vs GenerationType.SEQUENCE.</p>
+            <p class="a">A: IDENTITY relies on the database's auto-increment (MySQL, H2). The DB generates the ID on insert. SEQUENCE uses a database sequence object (PostgreSQL, Oracle) — more efficient for batch inserts as IDs can be pre-fetched. TABLE simulates sequences with a table (portable but slow).</p>
+        </div>
+
+        <div class="qa">
+            <p class="q">Q6: What is N+1 query problem in JPA and how to solve it?</p>
+            <p class="a">A: N+1 occurs when you fetch parent entities and then lazily load child entities one-by-one (N additional queries). Solution: Use <code>JOIN FETCH</code> in JPQL, <code>@EntityGraph</code>, or <code>@BatchSize</code> to eagerly fetch associations in a single query.</p>
+        </div>
+
+        <div class="qa">
+            <p class="q">Q7: What is the difference between save() and saveAndFlush()?</p>
+            <p class="a">A: save() persists the entity but may not write to DB immediately (Hibernate batches writes). saveAndFlush() forces immediate SQL execution — useful when you need the generated ID right away or before a query that must see the change (e.g., in tests).</p>
+        </div>
+
+        <div class="qa">
+            <p class="q">Q8: How does CascadeType work? What are common cascade options?</p>
+            <p class="a">A: CascadeType propagates entity operations to related entities. ALL = persist, merge, remove, refresh, detach. PERSIST: saving parent saves children. REMOVE: deleting parent deletes children. MERGE: merging parent merges children. Use carefully — CascadeType.REMOVE on @ManyToMany can delete unintended data.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>YouTube Reference Links</h2>
+        <p style="margin-bottom:12px; color:#94a3b8;">Watch these tutorials for deeper understanding:</p>
+
+        <a class="video-link" href="https://www.youtube.com/watch?v=8SGI_XS5OPw" target="_blank">Spring Data JPA Full Tutorial <span class="tag eng-tag">EN</span></a>
+        <a class="video-link" href="https://www.youtube.com/watch?v=8n2TR0V9Fik" target="_blank">Spring Boot JPA H2 Database <span class="tag eng-tag">EN</span></a>
+        <a class="video-link" href="https://www.youtube.com/watch?v=zCq0tzI0K0A" target="_blank">JPA Repository Methods Explained <span class="tag eng-tag">EN</span></a>
+        <a class="video-link hindi" href="https://www.youtube.com/watch?v=K0Tgx3Dkn4I" target="_blank">Spring Data JPA in Hindi <span class="tag hindi-tag">HI</span></a>
+        <a class="video-link hindi" href="https://www.youtube.com/watch?v=Rq3Qj4s7EQE" target="_blank">Spring Boot JPA CRUD Hindi <span class="tag hindi-tag">HI</span></a>
+        <a class="video-link" href="https://www.youtube.com/watch?v=YA7ao-CQa-Q" target="_blank">@Query &amp; @Modifying Annotations <span class="tag eng-tag">EN</span></a>
+        <a class="video-link hindi" href="https://www.youtube.com/watch?v=ZJ4-c7b7ZFU" target="_blank">Spring Boot JPA @Query Hindi <span class="tag hindi-tag">HI</span></a>
+        <a class="video-link" href="https://www.youtube.com/watch?v=PMRkQwQZGA0" target="_blank">Spring Data JPA Best Practices <span class="tag eng-tag">EN</span></a>
+    </div>
+
+    <div class="section">
+        <h2>Tricks to Remember</h2>
+
+        <div class="trick-box">
+            <p><strong>Mnemonic — "JPA = Just Plain Amazing":</strong> Remember the four key JPA annotations with <b>E</b>ntity, <b>T</b>able, <b>I</b>d, <b>C</b>olumn = <b>ETIC</b> (pronounced "E-TIC"). Or: <b>E</b>very <b>T</b>able <b>I</b>dentifies <b>C</b>olumns.</p>
+        </div>
+
+        <div class="trick-box">
+            <p><strong>Derived Query Trick — "Subject Verb Object":</strong> Query methods read like English: <code>findBy[Subject] [Verb] [Object]</code>. Example: <code>findByGpa GreaterThan Equal(8.0)</code> = "Find students where GPA &gt;= 8.0". Capital letters = new keyword.</p>
+        </div>
+
+        <div class="trick-box">
+            <p><strong>@Transactional = "ACID Shield":</strong> Think of it as a force field around your code. If anything throws an exception inside, the shield rolls everything back. All-or-nothing. Perfect for bank transfers (debit + credit must both succeed).</p>
+        </div>
+
+        <div class="trick-box">
+            <p><strong>Cascade Types — "PERSIST MERGE REMOVE REFRESH DETACH":</strong> Mnemonic: <b>P</b>lease <b>M</b>ake <b>R</b>oom <b>R</b>eally <b>D</b>etailed. Or just remember: if parent is saved/deleted, should children be too? That's PERSIST and REMOVE.</p>
+        </div>
+
+        <div class="trick-box">
+            <p><strong>GenerationType — "I See Sequence Tables":</strong> <b>I</b>DENTITY (DB auto-increment), <b>S</b>EQUENCE (DB sequence), <b>T</b>ABLE (simulated sequence table). IDENTITY is simplest, SEQUENCE is most performant for batch inserts.</p>
+        </div>
+
+        <div class="trick-box">
+            <p><strong>ddl-auto values — "Create, Update, Validate, None":</strong> Dev: create-drop (auto create/destroy). Test: update (auto evolve schema). Prod: validate (check schema matches entities) or none (use Flyway/Liquibase). Never update in production!</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Conclusion</h2>
+        <p>Successfully integrated Spring Boot with Spring Data JPA using H2 in-memory database. Implemented entity mapping with @Entity and @Column, derived query methods (findByNameContainingIgnoreCase, findByGpaGreaterThanEqual), custom JPQL queries with @Query, and full REST CRUD operations through a layered architecture (Controller → Service → Repository). This pattern is the gold standard for database-backed Spring Boot applications.</p>
+    </div>
+
+</div>
+</body>
+</html>

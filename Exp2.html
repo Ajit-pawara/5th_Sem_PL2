@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exp 2 - Spring Boot REST API | IT3508</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .header {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 30px 35px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        .header .sub { color: #94a3b8; font-size: 0.95rem; }
+        .header .sub strong { color: #cbd5e1; }
+        .co-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #1e40af, #7c3aed);
+            color: #fff;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+        .section {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 25px 30px;
+            margin-bottom: 20px;
+        }
+        .section h2 {
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #334155;
+        }
+        .section h3 {
+            color: #93c5fd;
+            margin: 18px 0 10px;
+            font-size: 1.1rem;
+        }
+        .section p { color: #cbd5e1; line-height: 1.7; margin-bottom: 10px; }
+        .section ul { color: #cbd5e1; padding-left: 22px; line-height: 1.8; }
+        .section ul li { margin-bottom: 5px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 18px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        table th {
+            background: #1e40af;
+            color: #fff;
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 600;
+        }
+        table td {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 10px 14px;
+            border-bottom: 1px solid #1e293b;
+        }
+        table tr:nth-child(even) td { background: #1a2332; }
+        pre {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 16px 20px;
+            overflow-x: auto;
+            margin: 10px 0 15px;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+        code { font-family: 'Consolas', 'Courier New', monospace; }
+        .example, .highlight, .hack, .qa, .trick-box {
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+        .example {
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 4px solid #22c55e;
+        }
+        .example p { color: #86efac; }
+        .highlight {
+            background: rgba(234, 179, 8, 0.1);
+            border-left: 4px solid #eab308;
+        }
+        .highlight p { color: #fde047; }
+        .hack {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid #ef4444;
+        }
+        .hack p { color: #fca5a5; }
+        .qa {
+            background: rgba(99, 102, 241, 0.08);
+            border-left: 4px solid #6366f1;
+        }
+        .qa .q { color: #fbbf24; font-weight: 600; }
+        .qa .a { color: #4ade80; font-weight: 600; }
+        .qa p { color: #cbd5e1; margin-bottom: 6px; }
+        .trick-box {
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid #f59e0b;
+            border-radius: 12px;
+        }
+        .trick-box p { color: #fbbf24; }
+        .video-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #4338ca, #6366f1);
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin: 4px 6px 4px 0;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+        .video-link.hindi {
+            background: linear-gradient(135deg, #6b21a8, #9333ea);
+        }
+        .video-link.hindi:hover {
+            box-shadow: 0 4px 15px rgba(147, 51, 234, 0.4);
+        }
+        .video-link::before { content: "▶ "; }
+        .tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .tag.hindi-tag { background: #6b21a8; color: #e9d5ff; }
+        .tag.eng-tag { background: #4338ca; color: #c7d2fe; }
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            .header { padding: 20px; }
+            .header h1 { font-size: 1.5rem; }
+            .section { padding: 18px 16px; }
+            table { font-size: 0.85rem; }
+            pre { font-size: 0.8rem; padding: 12px; }
+            .video-link { display: block; margin: 6px 0; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>Experiment 2: Spring Boot REST API</h1>
+        <p class="sub"><strong>Course:</strong> IT3508 — Programming Lab II</p>
+        <span class="co-badge">CO2: Build RESTful web services using Spring Boot</span>
+    </div>
+
+    <div class="section">
+        <h2>Objective</h2>
+        <p>To build RESTful web services using Spring Boot with proper HTTP method mappings (GET, POST, PUT, DELETE), request parameter handling, and JSON response formatting.</p>
+    </div>
+
+    <div class="section">
+        <h2>Theory</h2>
+        <p>Spring Boot provides a powerful set of annotations to build REST APIs with minimal configuration. The framework handles JSON serialization/deserialization automatically via Jackson. Key annotations used:</p>
+        <table>
+            <tr><th>Annotation / Class</th><th>HTTP Method</th><th>Purpose</th></tr>
+            <tr><td>@RestController</td><td>—</td><td>Combines @Controller + @ResponseBody — every method returns JSON/XML directly</td></tr>
+            <tr><td>@GetMapping</td><td>GET</td><td>Retrieve resources (READ)</td></tr>
+            <tr><td>@PostMapping</td><td>POST</td><td>Create new resources (CREATE)</td></tr>
+            <tr><td>@PutMapping</td><td>PUT</td><td>Update/replace existing resources (UPDATE)</td></tr>
+            <tr><td>@DeleteMapping</td><td>DELETE</td><td>Remove resources (DELETE)</td></tr>
+            <tr><td>@PathVariable</td><td>—</td><td>Extract values from URI template: /api/products/{id}</td></tr>
+            <tr><td>@RequestParam</td><td>—</td><td>Extract query string parameters: ?category=Electronics</td></tr>
+            <tr><td>@RequestBody</td><td>—</td><td>Bind HTTP request JSON body to a Java object</td></tr>
+            <tr><td>ResponseEntity</td><td>—</td><td>Full control over HTTP response (status, headers, body)</td></tr>
+        </table>
+
+        <div class="highlight">
+            <p><strong>Key Insight:</strong> REST is about resources — each endpoint represents a noun (e.g., /api/products), and the HTTP verb represents the action (GET, POST, PUT, DELETE). Spring Boot maps this beautifully with annotation shortcuts.</p>
+        </div>
+
+        <div class="example">
+            <p><strong>Example:</strong> <code>@GetMapping("/products/{id}")</code> maps GET requests to <code>/api/products/5</code> where <code>5</code> is extracted via <code>@PathVariable Long id</code>.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Program Code — Product REST API</h2>
+
+        <h3>1. Product.java (Model)</h3>
+        <pre>
+public class Product {
+    private Long id;
+    private String name;
+    private double price;
+    private String category;
+
+    public Product() {}
+
+    public Product(Long id, String name, double price, String category) {
+        this.id = id; this.name = name; this.price = price; this.category = category;
+    }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public double getPrice() { return price; }
+    public void setPrice(double price) { this.price = price; }
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
+}</pre>
+
+        <h3>2. ProductController.java</h3>
+        <pre>
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
+
+@RestController
+@RequestMapping("/api/products")
+public class ProductController {
+
+    private final Map&lt;Long, Product&gt; products = new ConcurrentHashMap&lt;&gt;();
+    private final AtomicLong idCounter = new AtomicLong(1);
+
+    public ProductController() {
+        Product p1 = new Product(idCounter.getAndIncrement(), "Laptop", 75000.0, "Electronics");
+        Product p2 = new Product(idCounter.getAndIncrement(), "Keyboard", 1500.0, "Accessories");
+        products.put(p1.getId(), p1);
+        products.put(p2.getId(), p2);
+    }
+
+    @GetMapping
+    public List&lt;Product&gt; getAllProducts() {
+        return new ArrayList&lt;&gt;(products.values());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity&lt;Product&gt; getProductById(@PathVariable Long id) {
+        Product product = products.get(id);
+        if (product == null) return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(product);
+    }
+
+    @PostMapping
+    public ResponseEntity&lt;Product&gt; createProduct(@RequestBody Product product) {
+        product.setId(idCounter.getAndIncrement());
+        products.put(product.getId(), product);
+        return ResponseEntity.status(HttpStatus.CREATED).body(product);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity&lt;Product&gt; updateProduct(@PathVariable Long id, @RequestBody Product p) {
+        if (!products.containsKey(id)) return ResponseEntity.notFound().build();
+        p.setId(id);
+        products.put(id, p);
+        return ResponseEntity.ok(p);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity&lt;Void&gt; deleteProduct(@PathVariable Long id) {
+        if (products.remove(id) == null) return ResponseEntity.notFound().build();
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/search")
+    public List&lt;Product&gt; searchByCategory(@RequestParam String category) {
+        return products.values().stream()
+                .filter(p -> p.getCategory().equalsIgnoreCase(category))
+                .toList();
+    }
+}</pre>
+
+        <h3>3. ProductApplication.java (Main)</h3>
+        <pre>
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class ProductApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(ProductApplication.class, args);
+    }
+}</pre>
+
+        <h3>4. application.yml</h3>
+        <pre>
+server:
+  port: 8080
+
+spring:
+  application:
+    name: product-rest-api</pre>
+
+        <h3>5. Testing with curl</h3>
+        <pre>
+# Get all products
+curl http://localhost:8080/api/products
+
+# Get by ID
+curl http://localhost:8080/api/products/1
+
+# Create (POST)
+curl -X POST http://localhost:8080/api/products \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Mouse","price":800,"category":"Accessories"}'
+
+# Update (PUT)
+curl -X PUT http://localhost:8080/api/products/1 \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Gaming Laptop","price":95000,"category":"Electronics"}'
+
+# Delete
+curl -X DELETE http://localhost:8080/api/products/2
+
+# Search by category (query param)
+curl "http://localhost:8080/api/products/search?category=Electronics"</pre>
+
+        <div class="hack">
+            <p><strong>Security Tip:</strong> Never expose ConcurrentHashMap-based in-memory stores in production! Use a real database with Spring Data JPA. Also add validation (@Valid, @NotBlank) on @RequestBody to reject malformed input early.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Output</h2>
+        <pre>
+GET /api/products
+[
+  {"id":1,"name":"Laptop","price":75000.0,"category":"Electronics"},
+  {"id":2,"name":"Keyboard","price":1500.0,"category":"Accessories"}
+]
+
+POST /api/products -> 201 Created
+{"id":3,"name":"Mouse","price":800.0,"category":"Accessories"}
+
+PUT /api/products/1 -> 200 OK
+{"id":1,"name":"Gaming Laptop","price":95000.0,"category":"Electronics"}
+
+DELETE /api/products/2 -> 204 No Content
+
+GET /api/products/search?category=Electronics -> 200 OK
+[{"id":1,"name":"Gaming Laptop","price":95000.0,"category":"Electronics"}]</pre>
+
+        <div class="example">
+            <p><strong>Observation:</strong> Each HTTP verb maps to the appropriate status code: 200 OK for success, 201 Created for POST, 204 No Content for DELETE, 404 Not Found for missing resources. Spring's ResponseEntity makes this explicit.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Use in Real Life</h2>
+        <p>REST APIs are the backbone of modern web, mobile, and cloud applications. Every major platform exposes RESTful interfaces.</p>
+        <table>
+            <tr><th>Platform / Company</th><th>REST API Usage</th></tr>
+            <tr><td>Twitter API</td><td>CRUD operations on tweets, users, timelines — REST endpoints like /api/tweets, /api/users</td></tr>
+            <tr><td>GitHub API</td><td>Repos, issues, pull requests — e.g., GET /repos/{owner}/{repo}/issues</td></tr>
+            <tr><td>Stripe Payments</td><td>Charges, customers, subscriptions — POST /v1/charges, GET /v1/customers</td></tr>
+            <tr><td>Amazon AWS</td><td>S3 buckets, EC2 instances — REST APIs for cloud resource management</td></tr>
+            <tr><td>E-commerce platforms</td><td>Product catalog, cart, checkout — all REST-based microservices</td></tr>
+            <tr><td>Banking &amp; Fintech</td><td>Account balance, transaction history, fund transfers via secure REST endpoints</td></tr>
+        </table>
+
+        <div class="highlight">
+            <p><strong>Did you know?</strong> Spring Boot is the #1 framework for building microservices in the Java ecosystem. Companies like Netflix, Uber (legacy), and countless enterprises use it for their REST API layer.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Viva Questions &amp; Answers</h2>
+
+        <div class="qa">
+            <p class="q">Q1: What is the difference between @Controller and @RestController?</p>
+            <p class="a">A: @Controller returns view names (MVC) and requires @ResponseBody on each method to return JSON. @RestController is a convenience annotation that combines @Controller + @ResponseBody — every method returns JSON/XML directly without extra annotation.</p>
+        </div>
+
+        <div class="qa">
+            <p class="q">Q2: What HTTP status codes should a REST API return for CRUD?</p>
+            <p class="a">A: GET → 200 OK (found) or 404 (not found). POST → 201 Created. PUT → 200 OK. DELETE → 204 No Content. For validation errors → 400 Bad Request. For server errors → 500 Internal Server Error.</p>
+        </div>
+
+        <div class="qa">
+            <p class="q">Q3: What is the purpose of ResponseEntity?</p>
+            <p class="a">A: ResponseEntity gives full control over the HTTP response — status code, headers, and body. You can set custom headers (like Location for POST), status codes (201, 404), and wrap the body. It's more expressive than just returning the object.</p>
+        </div>
+
+        <div class="qa">
+            <p class="q">Q4: How is @PathVariable different from @RequestParam?</p>
+            <p class="a">A: @PathVariable extracts values from the URI path: /api/products/5 → id=5. @RequestParam extracts query parameters: /api/products/search?category=Electronics → category="Electronics". Path variables are mandatory by default; request params have defaults.</p>
+        </div>
+
+        <div class="qa">
+            <p class="q">Q5: How does Spring Boot automatically convert Java objects to JSON?</p>
+            <p class="a">A: Spring Boot auto-configures Jackson's ObjectMapper. When a controller method returns an object, Spring's HttpMessageConverter (MappingJackson2HttpMessageConverter) serializes it to JSON. The @ResponseBody annotation (implicit in @RestController) triggers this conversion.</p>
+        </div>
+
+        <div class="qa">
+            <p class="q">Q6: What is idempotency in REST? Which methods are idempotent?</p>
+            <p class="a">A: Idempotent = making the same request multiple times has the same effect as once. GET, PUT, DELETE are idempotent. POST is NOT idempotent — calling POST /api/products twice creates two resources. PUT replaces the resource at the given URI, so repeated calls give the same result.</p>
+        </div>
+
+        <div class="qa">
+            <p class="q">Q7: How would you handle versioning of REST APIs?</p>
+            <p class="a">A: Common approaches: 1) URI versioning — /api/v1/products, /api/v2/products. 2) Header versioning — Accept: application/vnd.company.v1+json. 3) Query param versioning — /api/products?version=1. Each approach has trade-offs between URL cleanliness and cacheability.</p>
+        </div>
+
+        <div class="qa">
+            <p class="q">Q8: What happens when a @RequestMapping is used at both class and method level?</p>
+            <p class="a">A: The class-level path is a prefix. So @RequestMapping("/api/products") on the class and @GetMapping("/{id}") on the method results in the full path /api/products/{id}. The class annotation narrows the base path for all methods.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>YouTube Reference Links</h2>
+        <p style="margin-bottom:12px; color:#94a3b8;">Watch these tutorials for deeper understanding:</p>
+
+        <a class="video-link" href="https://www.youtube.com/watch?v=MS0_viIqxuY" target="_blank">Spring Boot REST API Full Tutorial <span class="tag eng-tag">EN</span></a>
+        <a class="video-link" href="https://www.youtube.com/watch?v=0S4M9FgMZB0" target="_blank">Building REST APIs with Spring Boot <span class="tag eng-tag">EN</span></a>
+        <a class="video-link" href="https://www.youtube.com/watch?v=JxN2gF7Eak0" target="_blank">Spring Boot @RestController Explained <span class="tag eng-tag">EN</span></a>
+        <a class="video-link hindi" href="https://www.youtube.com/watch?v=0n2fOpTBpcI" target="_blank">Spring Boot REST API Hindi <span class="tag hindi-tag">HI</span></a>
+        <a class="video-link hindi" href="https://www.youtube.com/watch?v=37TvxVEhZwc" target="_blank">REST API CRUD Spring Boot Hindi <span class="tag hindi-tag">HI</span></a>
+        <a class="video-link" href="https://www.youtube.com/watch?v=6UEWn5HXueA" target="_blank">ResponseEntity Best Practices <span class="tag eng-tag">EN</span></a>
+        <a class="video-link hindi" href="https://www.youtube.com/watch?v=WvYo1gz8Aoo" target="_blank">Spring Boot @PathVariable &amp; @RequestParam Hindi <span class="tag hindi-tag">HI</span></a>
+    </div>
+
+    <div class="section">
+        <h2>Tricks to Remember</h2>
+
+        <div class="trick-box">
+            <p><strong>Mnemonic — "GET POST PUT DELETE = CRUD":</strong> <b>G</b>ET = <b>R</b>ead, <b>P</b>OST = <b>C</b>reate, <b>P</b>UT = <b>U</b>pdate, <b>D</b>ELETE = <b>D</b>elete. Remember: <b>G</b>oogle (GET), <b>P</b>ost-office (POST = send new), <b>P</b>ut-away (PUT = replace), <b>D</b>elete = trash.</p>
+        </div>
+
+        <div class="trick-box">
+            <p><strong>@RestController = @Controller on steroids:</strong> Think of it as a "JSON factory" — every method output is automatically packaged as JSON. No @ResponseBody needed per method!</p>
+        </div>
+
+        <div class="trick-box">
+            <p><strong>ResponseEntity = "Gift Box":</strong> The body is the gift, status code is the label ("FRAGILE" = 400, "HANDLE WITH CARE" = 201), and headers are the decorative ribbon.</p>
+        </div>
+
+        <div class="trick-box">
+            <p><strong>Path vs Query — "Address vs Instructions":</strong> @PathVariable = the street address (where to go: /house/5). @RequestParam = instructions on how to deliver (?urgent=true&signature=required).</p>
+        </div>
+
+        <div class="trick-box">
+            <p><strong>HTTP Status Shortcut:</strong> 2xx = success, 3xx = redirect, 4xx = client error (you messed up), 5xx = server error (we messed up). 200 = OK, 201 = Created, 204 = No Content (DELETE), 400 = Bad Request, 404 = Not Found, 500 = Internal Error.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Conclusion</h2>
+        <p>Successfully developed a RESTful web service using Spring Boot with full CRUD operations (GET, POST, PUT, DELETE), proper HTTP status codes via ResponseEntity, JSON serialization via Jackson, and query parameter-based search. This pattern is the foundation of all modern REST APIs in production today.</p>
+    </div>
+
+</div>
+</body>
+</html>

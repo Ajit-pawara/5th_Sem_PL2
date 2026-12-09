@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 11 - Hibernate Query Language (HQL)</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #0f172a, #1e293b); color: #e2e8f0; line-height: 1.7; padding: 20px; }
+.container { max-width: 1200px; margin: 0 auto; }
+.header { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 30px; margin-bottom: 30px; text-align: center; }
+.header h1 { font-size: 2.2rem; background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 10px; }
+.header .sub { color: #94a3b8; font-size: 1rem; }
+.header .co { display: inline-block; background: #1e40af; color: #e2e8f0; padding: 6px 18px; border-radius: 20px; font-size: 0.9rem; margin-top: 10px; }
+.section { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 25px 30px; margin-bottom: 25px; }
+.section h2 { font-size: 1.5rem; color: #60a5fa; margin-bottom: 18px; border-bottom: 2px solid #334155; padding-bottom: 10px; }
+.section h3 { font-size: 1.15rem; color: #a78bfa; margin: 20px 0 12px 0; }
+.section p { color: #cbd5e1; margin-bottom: 12px; }
+.section ul { color: #cbd5e1; padding-left: 25px; margin-bottom: 15px; }
+.section ul li { margin-bottom: 6px; }
+pre { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 18px; overflow-x: auto; font-family: 'Consolas', 'Monaco', 'Courier New', monospace; font-size: 0.85rem; color: #e2e8f0; margin: 12px 0; white-space: pre-wrap; word-break: break-word; }
+code { background: #334155; color: #fbbf24; padding: 2px 7px; border-radius: 4px; font-size: 0.9rem; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th { background: #1e40af; color: #e2e8f0; padding: 12px 15px; text-align: left; font-weight: 600; }
+td { padding: 10px 15px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+tr:nth-child(even) td { background: #0f172a40; }
+.example { border-left: 4px solid #22c55e; background: #22c55e10; padding: 15px 20px; border-radius: 0 10px 10px 0; margin: 15px 0; }
+.example strong { color: #22c55e; }
+.highlight { border-left: 4px solid #f59e0b; background: #f59e0b10; padding: 15px 20px; border-radius: 0 10px 10px 0; margin: 15px 0; }
+.highlight strong { color: #f59e0b; }
+.hack { border-left: 4px solid #ef4444; background: #ef444410; padding: 15px 20px; border-radius: 0 10px 10px 0; margin: 15px 0; }
+.hack strong { color: #ef4444; }
+.qa-box { border-left: 4px solid #818cf8; background: #818cf810; padding: 15px 20px; border-radius: 0 10px 10px 0; margin: 15px 0; }
+.qa-box .q { color: #fbbf24; font-weight: 600; margin-bottom: 5px; }
+.qa-box .a { color: #86efac; }
+.trick-box { border: 2px solid #f59e0b; border-radius: 12px; padding: 15px 20px; background: #f59e0b08; margin: 15px 0; }
+.trick-box strong { color: #f59e0b; }
+.video-link { display: inline-block; background: #4338ca; color: #e2e8f0; padding: 10px 20px; border-radius: 8px; text-decoration: none; margin: 5px 8px 5px 0; font-weight: 500; transition: all 0.3s; }
+.video-link:hover { background: #6366f1; transform: translateY(-2px); }
+.video-link.hindi { background: #7c3aed; }
+.video-link.hindi:hover { background: #8b5cf6; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media(max-width:768px){ .grid-2 { grid-template-columns: 1fr; } }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0; }
+.toc a { background: #334155; color: #cbd5e1; padding: 6px 14px; border-radius: 6px; text-decoration: none; font-size: 0.85rem; transition: 0.2s; }
+.toc a:hover { background: #1e40af; color: #e2e8f0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+<h1>Experiment 11: Hibernate Query Language (HQL)</h1>
+<p class="sub">Course: IT3508 - Programming Lab II | Spring Boot &amp; Hibernate</p>
+<span class="co">CO3 &amp; CO4 - Design database-driven applications &amp; Apply HQL for query optimization</span>
+</div>
+
+<div class="toc">
+<a href="#objective">Objective</a>
+<a href="#theory">Theory</a>
+<a href="#ref-table">HQL Reference</a>
+<a href="#program">Program Code</a>
+<a href="#output">Output</a>
+<a href="#reallife">Real Life Use</a>
+<a href="#viva">Viva Q&A</a>
+<a href="#videos">YouTube Links</a>
+<a href="#tricks">Tricks</a>
+<a href="#conclusion">Conclusion</a>
+</div>
+
+<div class="section" id="objective">
+<h2>Objective</h2>
+<p>To understand and implement Hibernate Query Language (HQL) for performing advanced database operations including CRUD, aggregation, pagination, joins (inner, left, fetch), subqueries, GROUP BY/HAVING, bulk DML operations, and dynamic query building.</p>
+</div>
+
+<div class="section" id="theory">
+<h2>Theory</h2>
+<p>HQL (Hibernate Query Language) is an <strong>object-oriented query language</strong> similar to SQL but operates on <em>persistent Java objects</em> rather than database tables. HQL is case-insensitive for keywords (SELECT, FROM) but case-sensitive for Java class and property names.</p>
+
+<table>
+<tr><th>HQL Clause</th><th>Description</th><th>Example</th></tr>
+<tr><td>FROM</td><td>Query entity class (table equivalent)</td><td><code>FROM Employee</code></td></tr>
+<tr><td>SELECT</td><td>Project specific properties</td><td><code>SELECT e.name, e.salary FROM Employee e</code></td></tr>
+<tr><td>WHERE</td><td>Filter with named parameters (:param)</td><td><code>WHERE e.department = :dept</code></td></tr>
+<tr><td>JOIN / LEFT JOIN / FETCH JOIN</td><td>Join related entities</td><td><code>JOIN e.department d</code></td></tr>
+<tr><td>GROUP BY</td><td>Group results for aggregation</td><td><code>GROUP BY e.department</code></td></tr>
+<tr><td>HAVING</td><td>Filter groups after aggregation</td><td><code>HAVING AVG(e.salary) > :min</code></td></tr>
+<tr><td>ORDER BY</td><td>Sort results</td><td><code>ORDER BY e.salary DESC</code></td></tr>
+<tr><td>Subqueries</td><td>Nested queries in WHERE clause</td><td><code>WHERE salary > (SELECT AVG(...))</code></td></tr>
+<tr><td>Bulk UPDATE/DELETE</td><td>Mass DML operations</td><td><code>UPDATE Employee SET ...</code></td></tr>
+</table>
+
+<div class="highlight">
+<strong>Key Difference — HQL vs SQL:</strong> SQL queries table and column names (e.g., "SELECT * FROM employees WHERE salary > 50000"). HQL queries <em>entity class names</em> and <em>Java property names</em> (e.g., "FROM Employee WHERE salary > 50000"). HQL is database-independent; the Hibernate engine translates it to the appropriate SQL dialect.
+</div>
+</div>
+
+<div class="section" id="ref-table">
+<h2>HQL Reference Table — All Query Types</h2>
+<table>
+<tr><th>#</th><th>Query Type</th><th>HQL Syntax</th><th>Return Type</th></tr>
+<tr><td>1</td><td>Select All</td><td><code>FROM Employee</code></td><td>List&lt;Employee&gt;</td></tr>
+<tr><td>2</td><td>Projection</td><td><code>SELECT e.name, e.salary FROM Employee e</code></td><td>List&lt;Object[]&gt;</td></tr>
+<tr><td>3</td><td>Named Parameter</td><td><code>FROM Employee WHERE dept = :dept</code></td><td>List&lt;Employee&gt;</td></tr>
+<tr><td>4</td><td>Range Query</td><td><code>FROM Employee WHERE salary BETWEEN :min AND :max</code></td><td>List&lt;Employee&gt;</td></tr>
+<tr><td>5</td><td>Pattern Match</td><td><code>FROM Employee WHERE name LIKE :pattern</code></td><td>List&lt;Employee&gt;</td></tr>
+<tr><td>6</td><td>Aggregation</td><td><code>SELECT COUNT(e), AVG(e.salary) FROM Employee e</code></td><td>Object[]</td></tr>
+<tr><td>7</td><td>Group By</td><td><code>SELECT e.dept, COUNT(e) FROM Employee e GROUP BY e.dept</code></td><td>List&lt;Object[]&gt;</td></tr>
+<tr><td>8</td><td>Having</td><td><code>GROUP BY e.dept HAVING AVG(e.salary) > :val</code></td><td>List&lt;Object[]&gt;</td></tr>
+<tr><td>9</td><td>Inner Join</td><td><code>FROM Employee e JOIN e.department d</code></td><td>List&lt;Object[]&gt;</td></tr>
+<tr><td>10</td><td>Left Join</td><td><code>FROM Employee e LEFT JOIN e.department d</code></td><td>List&lt;Object[]&gt;</td></tr>
+<tr><td>11</td><td>Fetch Join</td><td><code>FROM Department d LEFT JOIN FETCH d.employees</code></td><td>List&lt;Department&gt;</td></tr>
+<tr><td>12</td><td>Subquery</td><td><code>FROM Employee WHERE salary > (SELECT AVG(salary) FROM Employee)</code></td><td>List&lt;Employee&gt;</td></tr>
+<tr><td>13</td><td>Subquery with IN</td><td><code>FROM Employee WHERE dept IN (SELECT ... HAVING AVG(salary) > ...)</code></td><td>List&lt;Employee&gt;</td></tr>
+<tr><td>14</td><td>Pagination</td><td><code>query.setFirstResult(n).setMaxResults(size)</code></td><td>List&lt;Employee&gt;</td></tr>
+<tr><td>15</td><td>Bulk Update</td><td><code>UPDATE Employee SET salary = :val WHERE dept = :d</code></td><td>int (rows affected)</td></tr>
+<tr><td>16</td><td>Bulk Delete</td><td><code>DELETE FROM Employee WHERE active = false</code></td><td>int (rows affected)</td></tr>
+<tr><td>17</td><td>Native SQL</td><td><code>session.createNativeQuery("SELECT * FROM employees WHERE ...", Employee.class)</code></td><td>List&lt;Employee&gt;</td></tr>
+<tr><td>18</td><td>Dynamic Search</td><td><code>StringBuilder HQL with conditional WHERE clauses</code></td><td>List&lt;Employee&gt;</td></tr>
+<tr><td>19</td><td>Distinct</td><td><code>SELECT DISTINCT e.department FROM Employee e</code></td><td>List&lt;String&gt;</td></tr>
+<tr><td>20</td><td>Constructor Expression</td><td><code>SELECT new com.example.EmployeeDTO(e.name, e.salary) FROM Employee e</code></td><td>List&lt;EmployeeDTO&gt;</td></tr>
+</table>
+</div>
+
+<div class="section" id="program">
+<h2>Program Code</h2>
+
+<h3>1. Employee.java (Entity)</h3>
+<pre>
+import jakarta.persistence.*;
+import java.util.Date;
+
+@Entity @Table(name = "employees")
+public class Employee {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @Column(nullable = false)
+    private String name;
+    private String email;
+    private String department;
+    private String designation;
+    private Double salary;
+    @Temporal(TemporalType.DATE)
+    private Date joinDate;
+    private boolean active = true;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "dept_id")
+    private Department dept;
+
+    public Employee() {}
+    public Employee(String name, String email, String department, String designation,
+                    Double salary, Date joinDate) {
+        this.name = name; this.email = email; this.department = department;
+        this.designation = designation; this.salary = salary; this.joinDate = joinDate;
+    }
+    @Override
+    public String toString() {
+        return String.format("%-3d %-20s %-15s %-12s $%-8.2f", id, name, department, designation, salary);
+    }
+    // getters and setters omitted for brevity
+}
+</pre>
+
+<h3>2. Department.java (Entity for JOIN)</h3>
+<pre>
+import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity @Table(name = "departments")
+public class Department {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @Column(unique = true)
+    private String name;
+    private String location;
+
+    @OneToMany(mappedBy = "dept")
+    private List&lt;Employee&gt; employees = new ArrayList&lt;&gt;();
+
+    public Department() {}
+    public Department(String name, String location) { this.name = name; this.location = location; }
+    // getters and setters omitted
+}
+</pre>
+
+<h3>3. HQLDemo.java — All 17+ Query Types</h3>
+<pre>
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.query.Query;
+import org.hibernate.query.NativeQuery;
+import java.util.List;
+
+public class HQLDemo {
+    private Session session;
+
+    public HQLDemo(Session session) { this.session = session; }
+
+    // ===== BASIC SELECT =====
+    public void selectAll() {
+        System.out.println("\n--- 1. All Employees ---");
+        session.createQuery("FROM Employee", Employee.class).list().forEach(System.out::println);
+    }
+
+    public void selectSpecificColumns() {
+        System.out.println("\n--- 2. Names and Salaries ---");
+        for (Object[] row : session.createQuery("SELECT e.name, e.salary FROM Employee e", Object[].class).list())
+            System.out.printf("  %-20s $%.2f%n", row[0], row[1]);
+    }
+
+    // ===== WHERE =====
+    public void selectByDepartment(String department) {
+        System.out.println("\n--- 3. Department: " + department + " ---");
+        Query&lt;Employee&gt; q = session.createQuery("FROM Employee WHERE department = :dept", Employee.class);
+        q.setParameter("dept", department);
+        q.list().forEach(System.out::println);
+    }
+
+    public void selectBySalaryRange(double min, double max) {
+        System.out.println("\n--- 4. Salary Range $" + min + " - $" + max + " ---");
+        Query&lt;Employee&gt; q = session.createQuery("FROM Employee WHERE salary BETWEEN :min AND :max ORDER BY salary DESC", Employee.class);
+        q.setParameter("min", min); q.setParameter("max", max);
+        q.list().forEach(System.out::println);
+    }
+
+    // ===== AGGREGATE =====
+    public void aggregateFunctions() {
+        System.out.println("\n--- 5. Aggregate Functions ---");
+        Object[] r = session.createQuery("SELECT COUNT(e), AVG(e.salary), MAX(e.salary), MIN(e.salary), SUM(e.salary) FROM Employee e", Object[].class).uniqueResult();
+        System.out.printf("  Count: %d | Avg: $%.2f | Max: $%.2f | Min: $%.2f | Total: $%.2f%n",
+            ((Long)r[0]), (Double)r[1], (Double)r[2], (Double)r[3], (Double)r[4]);
+    }
+
+    // ===== GROUP BY / HAVING =====
+    public void groupByDepartment() {
+        System.out.println("\n--- 6. Count by Department ---");
+        for (Object[] r : session.createQuery("SELECT e.department, COUNT(e), AVG(e.salary) FROM Employee e GROUP BY e.department", Object[].class).list())
+            System.out.printf("  %-15s Count: %d  Avg: $%.2f%n", r[0], (Long)r[1], (Double)r[2]);
+    }
+
+    public void havingClause() {
+        System.out.println("\n--- 7. HAVING (Avg Salary > 60000) ---");
+        Query&lt;Object[]&gt; q = session.createQuery("SELECT e.department, AVG(e.salary) FROM Employee e GROUP BY e.department HAVING AVG(e.salary) > :min", Object[].class);
+        q.setParameter("min", 60000.0);
+        for (Object[] r : q.list()) System.out.printf("  %-15s Avg: $%.2f%n", r[0], r[1]);
+    }
+
+    // ===== JOINS =====
+    public void innerJoin() {
+        System.out.println("\n--- 8. INNER JOIN ---");
+        for (Object[] r : session.createQuery("SELECT e.name, d.name, d.location FROM Employee e JOIN e.dept d", Object[].class).list())
+            System.out.printf("  %-20s Dept: %-15s Loc: %s%n", r[0], r[1], r[2]);
+    }
+
+    public void leftJoin() {
+        System.out.println("\n--- 9. LEFT JOIN (includes employees without dept) ---");
+        for (Object[] r : session.createQuery("SELECT e.name, COALESCE(d.name, 'No Dept') FROM Employee e LEFT JOIN e.dept d", Object[].class).list())
+            System.out.printf("  %-20s Dept: %s%n", r[0], r[1]);
+    }
+
+    public void fetchJoin() {
+        System.out.println("\n--- 10. FETCH JOIN (solves N+1) ---");
+        for (Department d : session.createQuery("SELECT DISTINCT d FROM Department d LEFT JOIN FETCH d.employees", Department.class).list())
+            System.out.printf("  %s (%d employees)%n", d.getName(), d.getEmployees().size());
+    }
+
+    // ===== SUBQUERIES =====
+    public void subquery() {
+        System.out.println("\n--- 11. Employees above average salary ---");
+        session.createQuery("FROM Employee WHERE salary > (SELECT AVG(salary) FROM Employee)", Employee.class).list().forEach(System.out::println);
+    }
+
+    public void subqueryWithIn() {
+        System.out.println("\n--- 12. Employees in high-paying departments ---");
+        Query&lt;Employee&gt; q = session.createQuery("FROM Employee WHERE department IN (SELECT e.department FROM Employee e GROUP BY e.department HAVING AVG(e.salary) > :th)", Employee.class);
+        q.setParameter("th", 70000.0);
+        q.list().forEach(System.out::println);
+    }
+
+    // ===== PAGINATION =====
+    public void pagination(int page, int size) {
+        System.out.println("\n--- 13. Page " + page + " (size " + size + ") ---");
+        Query&lt;Employee&gt; q = session.createQuery("FROM Employee ORDER BY id", Employee.class);
+        q.setFirstResult((page - 1) * size);
+        q.setMaxResults(size);
+        q.list().forEach(System.out::println);
+    }
+
+    // ===== BULK DML =====
+    public void bulkUpdate(double percentage, String department) {
+        Transaction tx = session.beginTransaction();
+        Query&lt;?&gt; q = session.createQuery("UPDATE Employee SET salary = salary + (salary * :pct / 100) WHERE department = :dept");
+        q.setParameter("pct", percentage); q.setParameter("dept", department);
+        int updated = q.executeUpdate();
+        tx.commit();
+        System.out.println("\n--- 14. Bulk Update: " + updated + " employees in " + department + " raised by " + percentage + "% ---");
+    }
+
+    public void bulkDeleteInactive() {
+        Transaction tx = session.beginTransaction();
+        int deleted = session.createQuery("DELETE FROM Employee WHERE active = false").executeUpdate();
+        tx.commit();
+        System.out.println("\n--- 15. Bulk Delete: " + deleted + " inactive employees removed ---");
+    }
+
+    // ===== NATIVE SQL =====
+    public void nativeSQL() {
+        System.out.println("\n--- 16. Native SQL (salary > 50000) ---");
+        NativeQuery&lt;Employee&gt; q = session.createNativeQuery("SELECT * FROM employees WHERE salary > ?", Employee.class);
+        q.setParameter(1, 50000);
+        q.list().forEach(System.out::println);
+    }
+
+    // ===== DYNAMIC QUERY =====
+    public void searchEmployees(String name, String dept, Double minSal) {
+        System.out.println("\n--- 17. Dynamic Search ---");
+        StringBuilder hql = new StringBuilder("FROM Employee WHERE 1=1");
+        if (name != null && !name.isEmpty()) hql.append(" AND name LIKE :name");
+        if (dept != null && !dept.isEmpty()) hql.append(" AND department = :dept");
+        if (minSal != null) hql.append(" AND salary >= :minSal");
+        hql.append(" ORDER BY name");
+        Query&lt;Employee&gt; q = session.createQuery(hql.toString(), Employee.class);
+        if (name != null && !name.isEmpty()) q.setParameter("name", "%" + name + "%");
+        if (dept != null && !dept.isEmpty()) q.setParameter("dept", dept);
+        if (minSal != null) q.setParameter("minSal", minSal);
+        q.list().forEach(System.out::println);
+    }
+
+    // Constructor Expression
+    public void constructorExpression() {
+        System.out.println("\n--- 18. Constructor Expression (DTO) ---");
+        session.createQuery("SELECT new com.example.EmployeeSummary(e.name, e.department, e.salary) FROM Employee e", Object.class).list().forEach(System.out::println);
+    }
+
+    public static void main(String[] args) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            HQLDemo demo = new HQLDemo(session);
+            demo.selectAll();
+            demo.selectSpecificColumns();
+            demo.selectByDepartment("IT");
+            demo.selectBySalaryRange(50000, 80000);
+            demo.aggregateFunctions();
+            demo.groupByDepartment();
+            demo.havingClause();
+            demo.innerJoin();
+            demo.leftJoin();
+            demo.fetchJoin();
+            demo.subquery();
+            demo.subqueryWithIn();
+            demo.pagination(1, 3);
+            demo.bulkUpdate(10.0, "IT");
+            demo.bulkDeleteInactive();
+            demo.nativeSQL();
+            demo.searchEmployees("John", null, 40000.0);
+        } catch (Exception e) { e.printStackTrace(); }
+        finally { HibernateUtil.shutdown(); }
+    }
+}
+</pre>
+</div>
+
+<div class="section" id="output">
+<h2>Sample Output</h2>
+<pre>
+--- 1. All Employees ---
+1   John Smith            IT              Developer     $75000.00
+2   Sarah Johnson         HR              Manager       $65000.00
+3   Mike Brown            IT              Senior Dev    $95000.00
+4   Lisa Davis            Finance         Analyst       $55000.00
+5   Robert Wilson         IT              Architect     $110000.00
+
+--- 2. Names and Salaries ---
+John Smith           $75000.00
+Sarah Johnson        $65000.00
+Mike Brown           $95000.00
+Lisa Davis           $55000.00
+Robert Wilson        $110000.00
+
+--- 3. Department: IT ---
+1   John Smith            IT              Developer     $75000.00
+3   Mike Brown            IT              Senior Dev    $95000.00
+5   Robert Wilson         IT              Architect     $110000.00
+
+--- 4. Salary Range $50000 - $80000 ---
+1   John Smith            IT              Developer     $75000.00
+2   Sarah Johnson         HR              Manager       $65000.00
+4   Lisa Davis            Finance         Analyst       $55000.00
+
+--- 5. Aggregate Functions ---
+Count: 5 | Avg: $80000.00 | Max: $110000.00 | Min: $55000.00 | Total: $400000.00
+
+--- 6. Count by Department ---
+Finance          Count: 1  Avg: $55000.00
+HR               Count: 1  Avg: $65000.00
+IT               Count: 3  Avg: $93333.33
+
+--- 7. HAVING (Avg Salary > 60000) ---
+HR               Avg: $65000.00
+IT               Avg: $93333.33
+
+--- 8. INNER JOIN ---
+John Smith           Dept: Engineering      Loc: Building A
+Mike Brown           Dept: Engineering      Loc: Building A
+Robert Wilson        Dept: Engineering      Loc: Building A
+
+--- 9. LEFT JOIN ---
+John Smith           Dept: Engineering
+Sarah Johnson        Dept: No Dept
+Mike Brown           Dept: Engineering
+...
+
+--- 11. Employees above average salary ---
+1   John Smith            IT              Developer     $75000.00
+3   Mike Brown            IT              Senior Dev    $95000.00
+5   Robert Wilson         IT              Architect     $110000.00
+
+--- 13. Page 1 (size 3) ---
+1   John Smith            IT              Developer     $75000.00
+2   Sarah Johnson         HR              Manager       $65000.00
+3   Mike Brown            IT              Senior Dev    $95000.00
+
+--- 14. Bulk Update: 3 employees in IT raised by 10.0% ---
+</pre>
+
+<div class="highlight">
+<strong>Key Insight:</strong> HQL automatically translates to the appropriate SQL dialect. The same HQL works for MySQL, PostgreSQL, Oracle, or H2 without modification — making it <em>database-agnostic</em>.
+</div>
+</div>
+
+<div class="section" id="reallife">
+<h2>Use in Real Life</h2>
+<table>
+<tr><th>Industry</th><th>Use Case</th><th>HQL Feature Used</th></tr>
+<tr><td>Banking</td><td>Transaction reports with totals per account</td><td>Aggregation, GROUP BY, HAVING</td></tr>
+<tr><td>E-Commerce</td><td>Search products by price range and category</td><td>Named parameters, BETWEEN, dynamic queries</td></tr>
+<tr><td>Analytics Dashboards</td><td>Real-time sales metrics and KPIs</td><td>COUNT, SUM, AVG — aggregate functions</td></tr>
+<tr><td>HR Systems</td><td>Employee directory with department filters</td><td>JOIN, WHERE, named parameters</td></tr>
+<tr><td>Data Export</td><td>Generate CSV reports with specific columns</td><td>SELECT projection, Constructor Expression</td></tr>
+<tr><td>Social Media</td><td>Paginated news feed</td><td>Pagination setFirstResult/setMaxResults</td></tr>
+<tr><td>Inventory</td><td>Bulk price updates</td><td>Bulk UPDATE</td></tr>
+<tr><td>Admin Panels</td><td>Purge inactive users</td><td>Bulk DELETE</td></tr>
+</table>
+
+<div class="example">
+<strong>Example:</strong> A reporting dashboard uses HQL like <code>SELECT e.department, COUNT(e), AVG(e.salary) FROM Employee e GROUP BY e.department HAVING COUNT(e) > 5</code> to show departments with more than 5 employees and their average salary.
+</div>
+</div>
+
+<div class="section" id="viva">
+<h2>Viva Questions &amp; Answers</h2>
+
+<div class="qa-box">
+<div class="q">Q1: What is the difference between HQL and SQL?</div>
+<div class="a">A: HQL operates on <strong>entity objects and their properties</strong> (e.g., FROM Employee WHERE salary > 50000) while SQL operates on <strong>table and column names</strong> (e.g., SELECT * FROM employees WHERE salary > 50000). HQL is database-agnostic; SQL is database-specific. HQL supports polymorphism, lazy loading, and caching automatically.</div>
+</div>
+
+<div class="qa-box">
+<div class="q">Q2: What are named parameters in HQL? Why use them instead of positional parameters?</div>
+<div class="a">A: Named parameters use <code>:paramName</code> syntax (e.g., <code>WHERE salary = :sal</code>). They are <strong>more readable</strong>, allow <strong>reuse</strong> of the same parameter in multiple places, and are <strong>order-independent</strong>. Positional parameters (<code>?</code>) are error-prone when the query changes. Named parameters also support auto-completion in IDEs.</div>
+</div>
+
+<div class="qa-box">
+<div class="q">Q3: How does pagination work in HQL?</div>
+<div class="a">A: Use <code>query.setFirstResult(int startPosition)</code> to skip records and <code>query.setMaxResults(int maxResults)</code> to limit the result set. For example, setFirstResult(10).setMaxResults(5) returns records 11-15. Hibernate translates this to appropriate SQL (LIMIT/OFFSET for MySQL, ROWNUM for Oracle, OFFSET/FETCH for PostgreSQL).</div>
+</div>
+
+<div class="qa-box">
+<div class="q">Q4: What is the difference between INNER JOIN, LEFT JOIN, and FETCH JOIN in HQL?</div>
+<div class="a">A: <strong>INNER JOIN</strong> returns only matching records from both entities. <strong>LEFT JOIN</strong> returns all records from the left entity, with NULL for non-matching right side. <strong>FETCH JOIN</strong> (used with JOIN or LEFT JOIN) <strong>eagerly loads</strong> the associated collection/entity in a single SELECT, solving the N+1 query problem. FETCH JOIN can only be used in SELECT or FROM clauses.</div>
+</div>
+
+<div class="qa-box">
+<div class="q">Q5: How do you execute a bulk UPDATE or DELETE in HQL? Do they affect the persistence context?</div>
+<div class="a">A: Use <code>session.createQuery("UPDATE/DELETE ...").executeUpdate()</code> with a Transaction. <strong>Bulk operations bypass the persistence context</strong> — they execute directly on the database and do not update entities already loaded in the session. Always <strong>clear()</strong> the session after bulk DML to avoid stale data issues.</div>
+</div>
+
+<div class="qa-box">
+<div class="q">Q6: What is the N+1 query problem and how does FETCH JOIN solve it?</div>
+<div class="a">A: N+1 occurs when you load N parent entities and Hibernate executes 1 query for the parents + N queries for children. FETCH JOIN solves this by loading parents AND children in a <strong>single SQL query</strong> using a JOIN. Example: <code>SELECT d FROM Department d JOIN FETCH d.employees</code> loads departments with their employees in one query instead of N+1.</div>
+</div>
+
+<div class="qa-box">
+<div class="q">Q7: Can you use subqueries in the FROM clause of HQL?</div>
+<div class="a">A: No, HQL does <strong>not support subqueries in the FROM clause</strong>. Subqueries are only supported in the <strong>WHERE clause</strong> (with comparison operators, IN, EXISTS). For advanced subquery needs, use Native SQL queries or multiple HQL queries combined programmatically.</div>
+</div>
+
+<div class="qa-box">
+<div class="q">Q8: What is a Constructor Expression in HQL and when would you use it?</div>
+<div class="a">A: Constructor expression uses <code>SELECT NEW com.example.MyDTO(e.name, e.salary) FROM Employee e</code> to directly create <strong>DTO objects</strong> from query results. Use it when you need only specific fields (not full entities) — it reduces data transfer size and avoids mapping Object[] arrays manually.</div>
+</div>
+</div>
+
+<div class="section" id="videos">
+<h2>YouTube Reference Links</h2>
+<a class="video-link" href="https://www.youtube.com/watch?v=JR7Jx1P2i6A" target="_blank">HQL Crash Course</a>
+<a class="video-link" href="https://www.youtube.com/watch?v=2Egrr1yHRrQ" target="_blank">HQL Queries Explained</a>
+<a class="video-link" href="https://www.youtube.com/watch?v=5YPl0AWDNtQ" target="_blank">HQL Joins (Inner, Left, Fetch)</a>
+<a class="video-link" href="https://www.youtube.com/watch?v=MaI3PJAL7ik" target="_blank">HQL Aggregate + Group By</a>
+<a class="video-link" href="https://www.youtube.com/watch?v=1xCgJk5BtvM" target="_blank">HQL Pagination &amp; Subqueries</a>
+<a class="video-link" href="https://www.youtube.com/watch?v=Z_UTBIOJsr8" target="_blank">HQL Bulk Operations</a>
+<a class="video-link hindi" href="https://www.youtube.com/watch?v=0iEHBdD1gDs" target="_blank">HQL Full Tutorial (Hindi)</a>
+<a class="video-link hindi" href="https://www.youtube.com/watch?v=IK3sZ5vwUJw" target="_blank">HQL Joins in Hindi</a>
+</div>
+
+<div class="section" id="tricks">
+<h2>Tricks to Remember</h2>
+
+<div class="trick-box">
+<strong>Mnemonic: "HQL = OO-SQL"</strong><br>
+HQL is <strong>O</strong>bject <strong>O</strong>riented <strong>SQL</strong> — think Java class names, not table names. E.g., "FROM Employee" (not "FROM employees"), "WHERE salary" (not "WHERE emp_salary").
+</div>
+
+<div class="trick-box">
+<strong>Quick Tip — Named Parameters:</strong> Always use <code>:param</code> instead of <code>?</code>. Named parameters are <strong>safe from SQL injection</strong> and make queries self-documenting. Hibernate handles proper escaping automatically.
+</div>
+
+<div class="trick-box">
+<strong>Memory Aid — Join Types:</strong><br>
+INNER → <strong>I</strong> only matched rows<br>
+LEFT → <strong>L</strong> all left rows (null for right)<br>
+FETCH → <strong>F</strong> fill eagerly (solves N+1)<br>
+Think: "I <strong>L</strong>ove <strong>F</strong>etch"
+</div>
+
+<div class="trick-box">
+<strong>Pro Tip — Bulk Operations:</strong> After any bulk UPDATE or DELETE, always call <code>session.clear()</code> to refresh the persistence context. Otherwise, cached entities will have <strong>stale data</strong> and your application will behave unpredictably.
+</div>
+
+<div class="trick-box">
+<strong>Analogy:</strong> HQL is to SQL what <strong>Java Streams</strong> are to raw loops — higher abstraction, less boilerplate, database-independent, and more maintainable.
+</div>
+</div>
+
+<div class="section" id="conclusion">
+<h2>Conclusion</h2>
+<p>Successfully implemented comprehensive HQL queries covering 18+ query types including <strong>basic SELECT</strong>, <strong>projection</strong>, <strong>named parameters</strong>, <strong>WHERE conditions</strong>, <strong>aggregate functions</strong> (COUNT, AVG, MAX, MIN, SUM), <strong>GROUP BY/HAVING</strong>, <strong>joins</strong> (INNER, LEFT, FETCH), <strong>subqueries</strong> (basic, with IN), <strong>pagination</strong>, <strong>bulk UPDATE/DELETE</strong>, <strong>native SQL</strong>, and <strong>dynamic query building</strong>. HQL's object-oriented approach makes database interactions portable, type-safe, and maintainable across different database systems.</p>
+</div>
+
+</div>
+</body>
+</html>

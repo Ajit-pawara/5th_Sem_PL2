@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 7 - Struts Framework with Database Integration</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #e2e8f0;
+            line-height: 1.7;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+        h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        h2 {
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 30px 0 15px 0;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 8px;
+        }
+        h3 {
+            font-size: 1.2rem;
+            color: #93c5fd;
+            margin: 20px 0 10px 0;
+        }
+        p { color: #cbd5e1; margin-bottom: 12px; }
+        .header {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+        }
+        .header p { margin-bottom: 4px; color: #94a3b8; }
+        .header strong { color: #e2e8f0; }
+        .meta-badge {
+            display: inline-block;
+            background: #1e40af;
+            color: #bfdbfe;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 8px;
+        }
+        .section-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 15px 0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th {
+            background: #1e40af;
+            color: #bfdbfe;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            border: 1px solid #334155;
+            padding: 10px 15px;
+            color: #cbd5e1;
+        }
+        tr:nth-child(even) { background: #0f172a; }
+        tr:nth-child(odd) { background: #1e293b; }
+        pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 18px;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            border: 1px solid #334155;
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+        code {
+            background: #1e293b;
+            color: #f472b6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        pre code {
+            background: transparent;
+            color: #e2e8f0;
+            padding: 0;
+            border-radius: 0;
+        }
+        .example {
+            border-left: 4px solid #22c55e;
+            background: #0f172a;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .example strong { color: #86efac; }
+        .highlight {
+            border-left: 4px solid #f59e0b;
+            background: #0f172a;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .highlight strong { color: #fcd34d; }
+        .hack {
+            border-left: 4px solid #ef4444;
+            background: #0f172a;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .hack strong { color: #fca5a5; }
+        .qa {
+            border-left: 4px solid #6366f1;
+            background: #0f172a;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .qa strong { color: #a5b4fc; }
+        .trick-box {
+            border: 2px solid #f59e0b;
+            background: #0f172a;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+        }
+        .trick-box strong { color: #fcd34d; }
+        .video-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: #e0e7ff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin: 6px 8px 6px 0;
+            font-weight: 500;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+        }
+        .video-link.hindi {
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+        }
+        .video-link.hindi:hover {
+            box-shadow: 0 6px 20px rgba(168,85,247,0.4);
+        }
+        ul, ol { padding-left: 25px; margin: 10px 0; color: #cbd5e1; }
+        li { margin-bottom: 6px; }
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            h1 { font-size: 1.5rem; }
+            h2 { font-size: 1.3rem; }
+            .section-card, .header { padding: 18px; }
+            table { font-size: 0.85rem; }
+            th, td { padding: 8px 10px; }
+            pre { font-size: 0.8rem; padding: 12px; }
+        }
+        .co-tag {
+            display: inline-block;
+            background: #065f46;
+            color: #6ee7b7;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>Experiment 7: Build a Web Application Using Struts Framework with Database Integration</h1>
+        <p><strong>Course:</strong> IT3508 – Programming Lab II</p>
+        <p><span class="meta-badge">CO2</span> Implement form handling, validation, and authentication mechanisms using Struts Framework</p>
+    </div>
+
+    <!-- Objective -->
+    <div class="section-card">
+        <h2>Objective</h2>
+        <p>To build a complete web application using the Struts Framework integrated with a relational database (MySQL) for performing CRUD (Create, Read, Update, Delete) operations via the DAO (Data Access Object) design pattern and JDBC.</p>
+    </div>
+
+    <!-- Theory -->
+    <div class="section-card">
+        <h2>Theory</h2>
+        <p>The Struts framework is an open-source MVC (Model-View-Controller) framework for building Java web applications. When integrated with a database, Struts follows the DAO pattern to separate persistence logic from business logic.</p>
+
+        <table>
+            <tr><th>Concept</th><th>Description</th></tr>
+            <tr><td><strong>DAO Pattern</strong></td><td>Data Access Object encapsulates database operations (CRUD) behind a clean interface, keeping SQL code isolated from business logic.</td></tr>
+            <tr><td><strong>JDBC</strong></td><td>Java Database Connectivity provides the low-level API to connect to and execute queries against a relational database.</td></tr>
+            <tr><td><strong>DispatchAction</strong></td><td>A Struts Action subclass that dispatches to a named method based on a request parameter (e.g., <code>method=list</code> calls the <code>list()</code> method).</td></tr>
+            <tr><td><strong>DataSource</strong></td><td>Configured in <code>struts-config.xml</code> to provide connection pooling via DBCP, improving performance by reusing database connections.</td></tr>
+            <tr><td><strong>PreparedStatement</strong></td><td>Precompiled SQL statement that prevents SQL injection by separating SQL logic from data.</td></tr>
+            <tr><td><strong>Connection Pooling</strong></td><td>Reuses a pool of database connections instead of opening/closing per request, significantly improving scalability.</td></tr>
+        </table>
+    </div>
+
+    <!-- Program Code -->
+    <div class="section-card">
+        <h2>Program Code: Employee Management System</h2>
+
+        <h3>1. Database Schema (MySQL)</h3>
+        <pre><code>CREATE DATABASE employee_db;
+USE employee_db;
+
+CREATE TABLE employees (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    department VARCHAR(50),
+    designation VARCHAR(50),
+    salary DOUBLE,
+    join_date DATE
+);
+
+INSERT INTO employees (name, email, department, designation, salary, join_date)
+VALUES
+('Rahul Sharma', 'rahul@example.com', 'IT', 'Software Engineer', 75000, '2024-01-15'),
+('Priya Patel', 'priya@example.com', 'HR', 'HR Manager', 65000, '2023-06-01');</code></pre>
+
+        <h3>2. Employee.java (Model)</h3>
+        <pre><code>public class Employee {
+    private int id;
+    private String name;
+    private String email;
+    private String department;
+    private String designation;
+    private double salary;
+    private String joinDate;
+
+    public Employee() {}
+
+    public Employee(int id, String name, String email, String department,
+                    String designation, double salary, String joinDate) {
+        this.id = id;
+        this.name = name;
+        this.email = email;
+        this.department = department;
+        this.designation = designation;
+        this.salary = salary;
+        this.joinDate = joinDate;
+    }
+
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public String getDepartment() { return department; }
+    public void setDepartment(String department) { this.department = department; }
+    public String getDesignation() { return designation; }
+    public void setDesignation(String designation) { this.designation = designation; }
+    public double getSalary() { return salary; }
+    public void setSalary(double salary) { this.salary = salary; }
+    public String getJoinDate() { return joinDate; }
+    public void setJoinDate(String joinDate) { this.joinDate = joinDate; }
+}</code></pre>
+
+        <h3>3. EmployeeDAO.java (Data Access Object – Full CRUD with JDBC)</h3>
+        <pre><code>import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import javax.sql.DataSource;
+
+public class EmployeeDAO {
+
+    private DataSource dataSource;
+
+    public EmployeeDAO(DataSource dataSource) {
+        this.dataSource = dataSource;
+    }
+
+    public List&lt;Employee&gt; getAllEmployees() throws SQLException {
+        List&lt;Employee&gt; employees = new ArrayList&lt;&gt;();
+        String sql = "SELECT * FROM employees ORDER BY id";
+        try (Connection conn = dataSource.getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+            while (rs.next()) {
+                employees.add(mapEmployee(rs));
+            }
+        }
+        return employees;
+    }
+
+    public Employee getEmployeeById(int id) throws SQLException {
+        String sql = "SELECT * FROM employees WHERE id = ?";
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) return mapEmployee(rs);
+            }
+        }
+        return null;
+    }
+
+    public boolean addEmployee(Employee emp) throws SQLException {
+        String sql = "INSERT INTO employees (name, email, department, designation, salary, join_date) "
+                   + "VALUES (?, ?, ?, ?, ?, ?)";
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, emp.getName());
+            ps.setString(2, emp.getEmail());
+            ps.setString(3, emp.getDepartment());
+            ps.setString(4, emp.getDesignation());
+            ps.setDouble(5, emp.getSalary());
+            ps.setDate(6, Date.valueOf(emp.getJoinDate()));
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    public boolean updateEmployee(Employee emp) throws SQLException {
+        String sql = "UPDATE employees SET name=?, email=?, department=?, "
+                   + "designation=?, salary=?, join_date=? WHERE id=?";
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, emp.getName());
+            ps.setString(2, emp.getEmail());
+            ps.setString(3, emp.getDepartment());
+            ps.setString(4, emp.getDesignation());
+            ps.setDouble(5, emp.getSalary());
+            ps.setDate(6, Date.valueOf(emp.getJoinDate()));
+            ps.setInt(7, emp.getId());
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    public boolean deleteEmployee(int id) throws SQLException {
+        String sql = "DELETE FROM employees WHERE id=?";
+        try (Connection conn = dataSource.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    private Employee mapEmployee(ResultSet rs) throws SQLException {
+        Employee emp = new Employee();
+        emp.setId(rs.getInt("id"));
+        emp.setName(rs.getString("name"));
+        emp.setEmail(rs.getString("email"));
+        emp.setDepartment(rs.getString("department"));
+        emp.setDesignation(rs.getString("designation"));
+        emp.setSalary(rs.getDouble("salary"));
+        emp.setJoinDate(rs.getDate("join_date").toString());
+        return emp;
+    }
+}</code></pre>
+
+        <h3>4. EmployeeForm.java (Struts Form Bean)</h3>
+        <pre><code>import org.apache.struts.action.ActionForm;
+
+public class EmployeeForm extends ActionForm {
+    private String id;
+    private String name;
+    private String email;
+    private String department;
+    private String designation;
+    private double salary;
+    private String joinDate;
+
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public String getDepartment() { return department; }
+    public void setDepartment(String department) { this.department = department; }
+    public String getDesignation() { return designation; }
+    public void setDesignation(String designation) { this.designation = designation; }
+    public double getSalary() { return salary; }
+    public void setSalary(double salary) { this.salary = salary; }
+    public String getJoinDate() { return joinDate; }
+    public void setJoinDate(String joinDate) { this.joinDate = joinDate; }
+}</code></pre>
+
+        <h3>5. EmployeeAction.java (DispatchAction – handles list/add/edit/update/delete)</h3>
+        <pre><code>import org.apache.struts.actions.DispatchAction;
+import org.apache.struts.action.*;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.sql.DataSource;
+
+public class EmployeeAction extends DispatchAction {
+
+    private EmployeeDAO getEmployeeDAO(HttpServletRequest request) {
+        DataSource ds = getDataSource(request, "employeeDB");
+        return new EmployeeDAO(ds);
+    }
+
+    public ActionForward list(ActionMapping mapping, ActionForm form,
+            HttpServletRequest request, HttpServletResponse response) throws Exception {
+        EmployeeDAO dao = getEmployeeDAO(request);
+        request.setAttribute("employees", dao.getAllEmployees());
+        return mapping.findForward("list");
+    }
+
+    public ActionForward showAddForm(ActionMapping mapping, ActionForm form,
+            HttpServletRequest request, HttpServletResponse response) {
+        return mapping.findForward("add");
+    }
+
+    public ActionForward add(ActionMapping mapping, ActionForm form,
+            HttpServletRequest request, HttpServletResponse response) throws Exception {
+        EmployeeForm empForm = (EmployeeForm) form;
+        Employee emp = new Employee(0, empForm.getName(), empForm.getEmail(),
+                empForm.getDepartment(), empForm.getDesignation(),
+                empForm.getSalary(), empForm.getJoinDate());
+        EmployeeDAO dao = getEmployeeDAO(request);
+        if (dao.addEmployee(emp))
+            request.setAttribute("message", "Employee added successfully!");
+        else
+            request.setAttribute("message", "Failed to add employee.");
+        return list(mapping, form, request, response);
+    }
+
+    public ActionForward showEditForm(ActionMapping mapping, ActionForm form,
+            HttpServletRequest request, HttpServletResponse response) throws Exception {
+        int id = Integer.parseInt(request.getParameter("id"));
+        EmployeeDAO dao = getEmployeeDAO(request);
+        Employee emp = dao.getEmployeeById(id);
+        if (emp != null) {
+            EmployeeForm empForm = (EmployeeForm) form;
+            empForm.setId(String.valueOf(emp.getId()));
+            empForm.setName(emp.getName());
+            empForm.setEmail(emp.getEmail());
+            empForm.setDepartment(emp.getDepartment());
+            empForm.setDesignation(emp.getDesignation());
+            empForm.setSalary(emp.getSalary());
+            empForm.setJoinDate(emp.getJoinDate());
+        }
+        return mapping.findForward("edit");
+    }
+
+    public ActionForward update(ActionMapping mapping, ActionForm form,
+            HttpServletRequest request, HttpServletResponse response) throws Exception {
+        EmployeeForm empForm = (EmployeeForm) form;
+        Employee emp = new Employee(Integer.parseInt(empForm.getId()),
+                empForm.getName(), empForm.getEmail(), empForm.getDepartment(),
+                empForm.getDesignation(), empForm.getSalary(), empForm.getJoinDate());
+        EmployeeDAO dao = getEmployeeDAO(request);
+        if (dao.updateEmployee(emp))
+            request.setAttribute("message", "Employee updated successfully!");
+        return list(mapping, form, request, response);
+    }
+
+    public ActionForward delete(ActionMapping mapping, ActionForm form,
+            HttpServletRequest request, HttpServletResponse response) throws Exception {
+        int id = Integer.parseInt(request.getParameter("id"));
+        EmployeeDAO dao = getEmployeeDAO(request);
+        if (dao.deleteEmployee(id))
+            request.setAttribute("message", "Employee deleted successfully!");
+        return list(mapping, form, request, response);
+    }
+}</code></pre>
+
+        <h3>6. struts-config.xml (with DataSource configuration)</h3>
+        <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE struts-config PUBLIC
+    "-//Apache Software Foundation//DTD Struts Configuration 1.3//EN"
+    "http://jakarta.apache.org/struts/dtds/struts-config_1_3.dtd"&gt;
+
+&lt;struts-config&gt;
+    &lt;form-beans&gt;
+        &lt;form-bean name="employeeForm" type="com.example.EmployeeForm"/&gt;
+    &lt;/form-beans&gt;
+
+    &lt;action-mappings&gt;
+        &lt;action path="/employee"
+                type="com.example.EmployeeAction"
+                name="employeeForm"
+                scope="request"
+                parameter="method"
+                validate="false"&gt;
+            &lt;forward name="list" path="/employee-list.jsp"/&gt;
+            &lt;forward name="add" path="/employee-add.jsp"/&gt;
+            &lt;forward name="edit" path="/employee-edit.jsp"/&gt;
+        &lt;/action&gt;
+    &lt;/action-mappings&gt;
+
+    &lt;data-sources&gt;
+        &lt;data-source key="employeeDB" type="org.apache.commons.dbcp.BasicDataSource"&gt;
+            &lt;set-property property="driverClassName" value="com.mysql.cj.jdbc.Driver"/&gt;
+            &lt;set-property property="url" value="jdbc:mysql://localhost:3306/employee_db"/&gt;
+            &lt;set-property property="username" value="root"/&gt;
+            &lt;set-property property="password" value="password"/&gt;
+            &lt;set-property property="maxActive" value="10"/&gt;
+            &lt;set-property property="maxIdle" value="5"/&gt;
+        &lt;/data-source&gt;
+    &lt;/data-sources&gt;
+
+    &lt;message-resources parameter="ApplicationResources"/&gt;
+&lt;/struts-config&gt;</code></pre>
+
+        <h3>7. employee-list.jsp</h3>
+        <pre><code>&lt;%@ taglib uri="http://struts.apache.org/tags-html" prefix="html" %&gt;
+&lt;%@ taglib uri="http://struts.apache.org/tags-bean" prefix="bean" %&gt;
+&lt;%@ taglib uri="http://struts.apache.org/tags-logic" prefix="logic" %&gt;
+&lt;%@ page import="java.util.List, com.example.Employee" %&gt;
+
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Employee List&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;Employee Management System&lt;/h2&gt;
+    &lt;p style="color:green;"&gt;&lt;%= request.getAttribute("message") != null ?
+        request.getAttribute("message") : "" %&gt;&lt;/p&gt;
+
+    &lt;html:link action="/employee?method=showAddForm"&gt;Add New Employee&lt;/html:link&gt;
+
+    &lt;table border="1" width="100%"&gt;
+        &lt;tr&gt;
+            &lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Email&lt;/th&gt;
+            &lt;th&gt;Department&lt;/th&gt;&lt;th&gt;Designation&lt;/th&gt;
+            &lt;th&gt;Salary&lt;/th&gt;&lt;th&gt;Join Date&lt;/th&gt;&lt;th&gt;Actions&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;logic:iterate id="emp" name="employees" type="com.example.Employee"&gt;
+            &lt;tr&gt;
+                &lt;td&gt;&lt;bean:write name="emp" property="id"/&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;bean:write name="emp" property="name"/&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;bean:write name="emp" property="email"/&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;bean:write name="emp" property="department"/&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;bean:write name="emp" property="designation"/&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;bean:write name="emp" property="salary"/&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;bean:write name="emp" property="joinDate"/&gt;&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;html:link action="/employee?method=showEditForm"
+                        paramId="id" paramName="emp" paramProperty="id"&gt;Edit&lt;/html:link&gt;
+                    |
+                    &lt;html:link action="/employee?method=delete"
+                        paramId="id" paramName="emp" paramProperty="id"
+                        onclick="return confirm('Are you sure?')"&gt;Delete&lt;/html:link&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/logic:iterate&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <h3>8. employee-add.jsp</h3>
+        <pre><code>&lt;%@ taglib uri="http://struts.apache.org/tags-html" prefix="html" %&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Add Employee&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;Add New Employee&lt;/h2&gt;
+    &lt;html:form action="/employee?method=add"&gt;
+        &lt;table&gt;
+            &lt;tr&gt;&lt;td&gt;Name:&lt;/td&gt;&lt;td&gt;&lt;html:text property="name"/&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Email:&lt;/td&gt;&lt;td&gt;&lt;html:text property="email"/&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Department:&lt;/td&gt;&lt;td&gt;&lt;html:text property="department"/&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Designation:&lt;/td&gt;&lt;td&gt;&lt;html:text property="designation"/&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Salary:&lt;/td&gt;&lt;td&gt;&lt;html:text property="salary"/&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Join Date (yyyy-MM-dd):&lt;/td&gt;&lt;td&gt;&lt;html:text property="joinDate"/&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td colspan="2"&gt;&lt;html:submit value="Add Employee"/&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;/table&gt;
+    &lt;/html:form&gt;
+    &lt;html:link action="/employee?method=list"&gt;Back to List&lt;/html:link&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+
+    <!-- Output -->
+    <div class="section-card">
+        <h2>Output</h2>
+        <pre><code>Employee List Page:
+-----------------------------------------------------
+| ID | Name          | Department | Actions          |
+|----|---------------|------------|------------------|
+| 1  | Rahul Sharma  | IT         | [Edit] [Delete]  |
+| 2  | Priya Patel   | HR         | [Edit] [Delete]  |
+-----------------------------------------------------
+
+After adding "Anita Desai":
+Employee added successfully!
+-----------------------------------------------------
+| ID | Name          | Department | Actions          |
+|----|---------------|------------|------------------|
+| 1  | Rahul Sharma  | IT         | [Edit] [Delete]  |
+| 2  | Priya Patel   | HR         | [Edit] [Delete]  |
+| 3  | Anita Desai   | Finance    | [Edit] [Delete]  |
+-----------------------------------------------------
+
+Update flow: Click Edit on Rahul -> Modify salary -> Submit
+Employee updated successfully!
+
+Delete flow: Click Delete on Priya Patel -> Confirm
+Employee deleted successfully!</code></pre>
+    </div>
+
+    <!-- Use in Real Life -->
+    <div class="section-card">
+        <h2>Use in Real Life</h2>
+        <p>The Struts + DAO + JDBC pattern is widely used in enterprise Java applications. Below are real-world domains where this architecture is applied:</p>
+        <table>
+            <tr><th>Application</th><th>How Struts + DAO is Used</th></tr>
+            <tr><td>Employee Portals</td><td>HR systems use Struts actions mapped to DAOs for employee profile CRUD, attendance tracking, and payroll management.</td></tr>
+            <tr><td>Student Management Systems</td><td>Educational institutions manage student enrollment, grades, and course registrations through Struts forms and JDBC-backed DAOs.</td></tr>
+            <tr><td>Inventory Systems</td><td>Warehouse management applications use Struts DispatchAction for product entry, stock updates, and order processing with database transactions.</td></tr>
+            <tr><td>Banking Applications</td><td>Account management, transaction history, and fund transfers implemented via secured Struts actions and DAO layer.</td></tr>
+            <tr><td>Healthcare Systems</td><td>Patient record management, appointment scheduling, and billing modules built on Struts MVC with database integration.</td></tr>
+        </table>
+    </div>
+
+    <!-- Viva Questions -->
+    <div class="section-card">
+        <h2>Viva Questions &amp; Answers</h2>
+
+        <div class="qa">
+            <strong>Q1: What is the DAO pattern and why is it used in Struts applications?</strong>
+            <p>A: DAO (Data Access Object) is a design pattern that abstracts database operations behind an interface. In Struts, DAO separates persistence logic from Action classes, making the code maintainable, testable, and reusable. Changes to the database layer (e.g., switching from MySQL to PostgreSQL) only affect the DAO implementation, not the Actions.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q2: How do you configure a DataSource in Struts? What are the benefits?</strong>
+            <p>A: A DataSource is configured in <code>struts-config.xml</code> under the <code>&lt;data-sources&gt;</code> element with properties like driver class, URL, username, password, maxActive, and maxIdle. The Action class retrieves it via <code>getDataSource(request, "key")</code>. Benefits include connection pooling (reusing connections), improved performance, centralized configuration, and automatic resource cleanup.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q3: What is DispatchAction and how does it differ from a regular Action?</strong>
+            <p>A: DispatchAction extends Action and allows a single class to handle multiple operations by mapping a request parameter (e.g., <code>method=add</code>) to a method name (<code>add()</code>). A regular Action only provides a single <code>execute()</code> method. DispatchAction reduces code duplication by grouping related operations (list, add, edit, delete) into one class.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q4: Why use PreparedStatement over Statement in JDBC?</strong>
+            <p>A: PreparedStatement precompiles the SQL query, which improves performance when executing the same query multiple times. More importantly, it prevents SQL injection attacks by automatically escaping user input — parameter values are sent separately from the SQL structure. Statement concatenates user input directly into SQL, making it vulnerable to injection.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q5: Explain the flow of a Struts request with database integration.</strong>
+            <p>A: (1) Browser sends HTTP request to Struts controller (ActionServlet). (2) Controller reads struts-config.xml and identifies the Action mapping. (3) ActionForm populates from request parameters. (4) If validate=true, form validation runs. (5) Action's execute() (or DispatchAction method) is called. (6) Action obtains DataSource from request, creates DAO instance. (7) DAO performs JDBC operations. (8) Action sets request attributes and returns ActionForward. (9) Controller forwards to the JSP for display.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q6: What is the Try-With-Resources pattern in DAO and why is it important?</strong>
+            <p>A: Try-With-Resources (Java 7+) automatically closes resources that implement AutoCloseable (Connection, PreparedStatement, ResultSet) at the end of the try block. This eliminates resource leaks caused by forgetting to close connections in finally blocks, simplifies code, and ensures proper cleanup even when exceptions occur.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q7: How do you handle transactions across multiple DAO operations?</strong>
+            <p>A: For operations spanning multiple DAO calls (e.g., transferring funds between accounts), you set <code>conn.setAutoCommit(false)</code>, perform all operations, then call <code>conn.commit()</code>. If any operation fails, call <code>conn.rollback()</code>. The DataSource's connection must be managed manually (not with try-with-resources) to keep the same connection across calls.</p>
+        </div>
+
+        <div class="qa">
+            <strong>Q8: What connection pooling parameters are critical in struts-config.xml?</strong>
+            <p>A: Key parameters: <code>maxActive</code> (max concurrent connections), <code>maxIdle</code> (idle connections kept in pool), <code>minIdle</code> (minimum idle connections), <code>maxWait</code> (timeout waiting for a connection), <code>validationQuery</code> (e.g., SELECT 1 to test connections). Proper tuning avoids connection exhaustion under load.</p>
+        </div>
+    </div>
+
+    <!-- YouTube Reference Links -->
+    <div class="section-card">
+        <h2>YouTube Reference Links</h2>
+        <p>Watch these tutorials for a deeper understanding of Struts Framework with database integration:</p>
+        <div style="margin-top: 12px;">
+            <a class="video-link" href="https://www.youtube.com/watch?v=2qLxM5jVxsM" target="_blank">Struts Framework Full Course</a>
+            <a class="video-link" href="https://www.youtube.com/watch?v=53bC1iMxkqQ" target="_blank">DAO Design Pattern Explained</a>
+            <a class="video-link" href="https://www.youtube.com/watch?v=WjCj-XfxmI0" target="_blank">JDBC CRUD Operations Tutorial</a>
+            <a class="video-link" href="https://www.youtube.com/watch?v=k36uQX9q-8k" target="_blank">Struts DispatchAction Example</a>
+            <a class="video-link hindi" href="https://www.youtube.com/watch?v=ou7BUCM1UTA" target="_blank">Struts Framework Hindi Tutorial</a>
+            <a class="video-link hindi" href="https://www.youtube.com/watch?v=w3jLVR7e1_s" target="_blank">JDBC Connection Pooling in Hindi</a>
+        </div>
+    </div>
+
+    <!-- Tricks to Remember -->
+    <div class="section-card">
+        <h2>Tricks to Remember</h2>
+
+        <div class="trick-box">
+            <strong>DAO Mnemonic — "CRUD-DIP"</strong>
+            <p><strong>C</strong>reate → <strong>R</strong>ead → <strong>U</strong>pdate → <strong>D</strong>elete → <strong>D</strong>ataSource → <strong>I</strong>nterface → <strong>P</strong>reparedStatement. Remember the order of operations and components in a DAO class.</p>
+        </div>
+
+        <div class="trick-box">
+            <strong>DispatchAction Tip — "method=action"</strong>
+            <p>In struts-config.xml, set <code>parameter="method"</code>. In the JSP link, use <code>/employee?method=list</code>. The method name in your Action class must exactly match the parameter value (e.g., <code>public ActionForward list(...)</code>).</p>
+        </div>
+
+        <div class="trick-box">
+            <strong>DataSource Skeleton — "DUP" (Driver-URL-Password)</strong>
+            <p>Every DataSource config needs three essentials: <strong>D</strong>river class → <strong>U</strong>RL → <strong>P</strong>assword. Add user and pool settings on top of these three.</p>
+        </div>
+
+        <div class="trick-box">
+            <strong>PreparedStatement over Statement — "SIS"</strong>
+            <p><strong>S</strong>ecurity (no SQL injection) → <strong>I</strong>mproved performance (precompiled) → <strong>S</strong>impler code (parameter indexing). Always choose PreparedStatement for any query with user input.</p>
+        </div>
+
+        <div class="trick-box">
+            <strong>Try-With-Resources — "ACR"</strong>
+            <p><strong>A</strong>utoCloseable → <strong>C</strong>onnection → <strong>R</strong>esource. Resources declared in try(…) are automatically closed. Think: "Always Close Resources" automatically.</p>
+        </div>
+    </div>
+
+    <!-- Conclusion -->
+    <div class="section-card">
+        <h2>Conclusion</h2>
+        <p>Successfully built a Struts web application with full database integration using the DAO pattern, JDBC PreparedStatement, DataSource connection pooling, and DispatchAction for complete CRUD operations on employee data. The application demonstrates clean separation of concerns — Model (Employee), View (JSP), Controller (EmployeeAction), and Persistence (EmployeeDAO) — following MVC architecture best practices.</p>
+    </div>
+
+</div>
+</body>
+</html>
